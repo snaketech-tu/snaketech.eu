@@ -26,11 +26,11 @@
   --glass-hi: rgba(255, 255, 255, 0.95);
   --shadow: rgba(0, 0, 0, 0.13);
   --azure: var(--bs-primary);
-  --azure-hi: #0976e0; // azure for text on light backgrounds
+  --azure-hi: #0767c7; // azure for text on light backgrounds, contrast 5:1
   --azure-lift: #74c6ff; // hover
   --glow: rgba(var(--bs-primary-rgb), 0.25);
-  --warn: #a86200;
-  --ok: #0a8f55;
+  --warn: #9a5800;
+  --ok: #08784a;
   --ink: #05070a;
   --amber: #ffb02e;
   --rail: 64px;

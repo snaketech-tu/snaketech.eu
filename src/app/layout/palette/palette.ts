@@ -83,7 +83,10 @@ export class Palette {
         title: t.palLang,
         run: () => {
           store.set('lang', other);
-          void this.router.navigateByUrl(this.i18n.alternate(other));
+          // on the home page the section in view stays in view
+          void this.router.navigate([this.i18n.alternate(other)], {
+            fragment: this.i18n.page().kind === 'home' ? this.nav.section() : undefined,
+          });
         },
       },
       {

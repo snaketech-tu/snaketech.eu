@@ -14,20 +14,43 @@
         if (localStorage.getItem('st-theme') === 'dark')
           document.documentElement.setAttribute('data-bs-theme', 'dark');
       } catch (e) {}
-      // Plays the short boot screen once per browser session, never with reduced motion.
-      try {
-        if (
-          !sessionStorage.getItem('st-boot') &&
-          !navigator.webdriver &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches
-        ) {
-          sessionStorage.setItem('st-boot', '1');
-          document.documentElement.classList.add('boot');
-        }
-      } catch (e) {}
     </script>
   </head>
   <body>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        // First visit with a non-German browser: go straight to the English version of this
+        // page, before anything is painted. Its address is the hreflang link in the head.
+        try {
+          var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
+          if (
+            english &&
+            root.lang === 'de' &&
+            !localStorage.getItem('st-lang') &&
+            !navigator.webdriver &&
+            !/bot|crawl|spider|preview/i.test(navigator.userAgent) &&
+            !/^de/i.test(navigator.language || 'de')
+          ) {
+            localStorage.setItem('st-lang', 'en');
+            var base = new URL(document.baseURI).pathname;
+            location.replace(base + new URL(english.href).pathname.slice(1) + location.hash);
+            return;
+          }
+        } catch (e) {}
+        // Plays the short boot screen once per browser session, never with reduced motion.
+        try {
+          if (
+            !sessionStorage.getItem('st-boot') &&
+            !navigator.webdriver &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches
+          ) {
+            sessionStorage.setItem('st-boot', '1');
+            root.classList.add('boot');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <div class="bootscreen" aria-hidden="true">
       <div class="bootbox">
         <svg viewBox="0 0 32 32" fill="none">

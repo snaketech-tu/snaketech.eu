@@ -1,3 +1,24 @@
+// first stop for keyboard users: jumps past the menu
+.skip {
+  position: fixed;
+  z-index: 80;
+  top: 10px;
+  left: 10px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--plate);
+  color: var(--plate-fg);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+main:focus {
+  outline: none;
+}
+
 .dev {
   position: fixed;
   z-index: 55;

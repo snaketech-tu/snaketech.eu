@@ -21,11 +21,12 @@
       class="ri"
       [class.on]="nav.active() === item.id"
       [attr.href]="nav.href(item.id)"
+      [attr.aria-label]="i18n.t()[item.label]"
       [attr.aria-current]="nav.active() === item.id ? 'true' : null"
       (click)="nav.go($event, item.id)"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
-      <span class="tt lb">{{ i18n.t()[item.label] }}</span>
+      <span class="tt lb" aria-hidden="true">{{ i18n.t()[item.label] }}</span>
     </a>
   }
 
@@ -40,7 +41,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21" />
     </svg>
-    <span class="tt lb">{{ i18n.t().palOpen }} · Ctrl K</span>
+    <span class="tt lb" aria-hidden="true">{{ i18n.t().palOpen }} · Ctrl K</span>
   </button>
   <button
     type="button"
@@ -51,7 +52,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path [attr.d]="appearance.dark() ? sun : moon" />
     </svg>
-    <span class="tt lb">{{ appearance.dark() ? i18n.t().themeLight : i18n.t().themeDark }}</span>
+    <span class="tt lb" aria-hidden="true">{{
+      appearance.dark() ? i18n.t().themeLight : i18n.t().themeDark
+    }}</span>
   </button>
 
   <div class="lang" role="group" [attr.aria-label]="i18n.t().language">
@@ -61,10 +64,9 @@
       (click)="remember('de')"
       hreflang="de"
       lang="de"
-      aria-label="Deutsch"
       [class.on]="i18n.lang() === 'de'"
       [attr.aria-current]="i18n.lang() === 'de' ? 'true' : null"
-      >DE</a
+      >DE<span class="visually-hidden"> Deutsch</span></a
     >
     <a
       [routerLink]="i18n.alternate('en')"
@@ -72,10 +74,9 @@
       (click)="remember('en')"
       hreflang="en"
       lang="en"
-      aria-label="English"
       [class.on]="i18n.lang() === 'en'"
       [attr.aria-current]="i18n.lang() === 'en' ? 'true' : null"
-      >EN</a
+      >EN<span class="visually-hidden"> English</span></a
     >
   </div>
 

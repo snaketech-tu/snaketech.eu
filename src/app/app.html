@@ -1,12 +1,14 @@
+<button type="button" class="skip lb" (click)="main.focus()">{{ i18n.t().skip }}</button>
+
 <app-rail />
 
 @if (site.underConstruction) {
-  <div class="dev">
+  <aside class="dev" aria-label="Status">
     <div class="note">{{ i18n.t().note }}</div>
-  </div>
+  </aside>
 }
 
-<main>
+<main #main tabindex="-1">
   <router-outlet />
 </main>
 

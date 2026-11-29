@@ -94,6 +94,7 @@
                     [width]="shot.width"
                     [height]="shot.height"
                     [alt]="shot.alt[i18n.lang()]"
+                    fetchpriority="high"
                   />
                 </button>
               } @else if (p.status === 'locked') {
@@ -159,6 +160,8 @@
         <a [routerLink]="i18n.path({ kind: 'project', id: next().id })">{{ next().name }} ›</a>
       </nav>
 
+      <!-- The click only catches the dimmed area around the picture. From the keyboard, Esc closes it. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
       <dialog
         #lightbox
         class="lightbox"
@@ -167,11 +170,13 @@
       >
         @if (zoomed(); as shot) {
           <figure>
+            <!-- lazy: the full-size picture is only fetched once the lightbox opens -->
             <img
               [src]="shot.src"
               [width]="shot.width"
               [height]="shot.height"
               [alt]="shot.alt[i18n.lang()]"
+              loading="lazy"
             />
             <figcaption>{{ shot.alt[i18n.lang()] }}</figcaption>
           </figure>

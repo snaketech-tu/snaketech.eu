@@ -79,6 +79,13 @@ const EYE = ['.KK.', 'KWKK', 'KKKK', 'KEEK', '.KK.'];
 const SHUT = ['....', '....', 'KKKK', '....', '....'];
 const HAPPY = ['....', '.KK.', 'K..K', '....', '....'];
 
+/** The sprite, for other places that draw the cat (the game on the 404 page). */
+export const CAT_SPRITE = {
+  rows: ROWS,
+  colors: COLORS,
+  eyes: { open: EYE, shut: SHUT, happy: HAPPY },
+};
+
 type Point = [number, number];
 
 const TAIL: Point[][] = [

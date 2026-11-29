@@ -1,3 +1,5 @@
+<!-- The click only catches the dimmed area around the panel. From the keyboard, Esc closes it. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <dialog
   #dialog
   class="pal"
@@ -32,6 +34,8 @@
       </div>
       <ul id="pal-list" role="listbox" [attr.aria-label]="i18n.t().palTitle">
         @for (command of results(); track command.id; let i = $index) {
+          <!-- Options are picked from the search field: arrow keys move, Enter runs. -->
+          <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
           <li
             role="option"
             [id]="'pal-' + i"

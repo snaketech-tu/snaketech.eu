@@ -59,3 +59,31 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Code and page quality. Reports problems but never holds back a deploy.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run build
+
+      # Lighthouse on the built pages (see lighthouserc.json): fails below 95 for
+      # accessibility or SEO, warns about performance and best practices.
+      - run: npx --yes @lhci/cli@0.16.1 autorun
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          if-no-files-found: ignore

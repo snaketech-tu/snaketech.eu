@@ -48,8 +48,10 @@ export class Companion {
   protected readonly i18n = inject(I18n);
   private readonly nav = inject(Nav);
 
-  /** On the home screen the big cat is on stage, so the small one stays away. */
-  protected readonly visible = computed(() => this.nav.active() !== 'home');
+  /** On the home screen and in the 404 game the cat is on stage itself. */
+  protected readonly visible = computed(
+    () => this.nav.active() !== 'home' && this.i18n.page().kind !== 'notFound',
+  );
 
   protected readonly mood = computed<CatMood>(() => {
     if (this.i18n.page().kind !== 'home') return 'idle';

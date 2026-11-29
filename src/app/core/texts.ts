@@ -4,7 +4,7 @@ const de = {
   metaTitle: 'snake.tech · Senior Software Engineer',
   metaDescription:
     'Portfolio von snake.tech: Senior Software Engineer für Spring Boot, Docker und Kubernetes. In der Freizeit Software, die anderen hilft.',
-  note: 'Im Aufbau · Texte, Werte und E-Mail sind Platzhalter',
+  note: 'Im Aufbau · Impressum und E-Mail fehlen noch',
   menu: 'Hauptmenü',
   language: 'Sprache',
   nHome: 'Start',
@@ -74,6 +74,15 @@ const de = {
   nfTitle: 'Seite nicht gefunden',
   nfText: 'Hier ist nichts. Die Katze hat schon gesucht.',
   nfBack: 'Zur Startseite',
+  gameTitle: 'Wenn du schon hier bist: Fische fangen',
+  gameHow: 'Maus, Finger oder Pfeiltasten bewegen die Katze. Fische fangen, Bugs ausweichen.',
+  gameLabel: 'Minispiel: Die Katze fängt Fische',
+  gameStart: 'Spiel starten',
+  gameAgain: 'Nochmal',
+  gameOver: 'Game over',
+  gameScore: 'Fische',
+  gameBest: 'Rekord',
+  gameLives: 'Leben',
 };
 
 export type Texts = typeof de;
@@ -82,7 +91,7 @@ const en: Texts = {
   metaTitle: 'snake.tech · Senior Software Engineer',
   metaDescription:
     'Portfolio of snake.tech: senior software engineer for Spring Boot, Docker and Kubernetes. Software that helps others in my free time.',
-  note: 'Under construction · texts, values and email are placeholders',
+  note: 'Under construction · legal details and e-mail still missing',
   menu: 'Main menu',
   language: 'Language',
   nHome: 'Home',
@@ -152,6 +161,15 @@ const en: Texts = {
   nfTitle: 'Page not found',
   nfText: 'Nothing here. The cat already looked.',
   nfBack: 'Back to home',
+  gameTitle: 'While you are here: catch some fish',
+  gameHow: 'Mouse, finger or arrow keys move the cat. Catch the fish, dodge the bugs.',
+  gameLabel: 'Mini game: the cat catches fish',
+  gameStart: 'Start game',
+  gameAgain: 'Again',
+  gameOver: 'Game over',
+  gameScore: 'Fish',
+  gameBest: 'Best',
+  gameLives: 'Lives',
 };
 
 export const TEXTS: Record<Lang, Texts> = { de, en };

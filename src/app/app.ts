@@ -49,6 +49,7 @@ export class App {
     });
 
     // First visit with a non-German browser: open the English version of the same page.
+    // Prerendered pages do this earlier, in index.html; this covers pages without prerendering.
     afterNextRender(() => {
       const visitor = navigator.language?.toLowerCase() ?? 'de';
       const isBot = navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent);
