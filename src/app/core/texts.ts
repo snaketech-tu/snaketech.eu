@@ -17,6 +17,7 @@ const de = {
   petLabel: 'Katze streicheln',
   say: ['miau!', 'prrr…', 'nochmal!', 'sudo snack', '404: Leckerli fehlt', 'git purr'],
   cheat: 'Cheat aktiviert: unendlich Kaffee',
+  unlockHat: 'Freigeschaltet: Zylinder. Die Katze trägt jetzt Hut.',
   pick: 'Projekt wählen',
   prevProject: 'Vorheriges Projekt',
   nextProject: 'Nächstes Projekt',
@@ -41,7 +42,6 @@ const de = {
   kSpec: 'Spezial',
   kPetK: 'Begleiter',
   kPetV: 'Graue Tigerkatze im Smoking, 8 Bit',
-  meterNote: 'Werte sind Platzhalter.',
   quest:
     'In meiner Freizeit baue ich Software, von der vor allem andere etwas haben. Hier zeige ich eine Auswahl davon, dazu meine Arbeit im Job, öffentlich und privat.',
   back: 'Zurück',
@@ -82,6 +82,7 @@ const en: Texts = {
   petLabel: 'Pet the cat',
   say: ['meow!', 'prrr…', 'again!', 'sudo snack', '404: treat not found', 'git purr'],
   cheat: 'Cheat enabled: infinite coffee',
+  unlockHat: 'Unlocked: top hat. The cat is dressed up now.',
   pick: 'Choose a project',
   prevProject: 'Previous project',
   nextProject: 'Next project',
@@ -106,7 +107,6 @@ const en: Texts = {
   kSpec: 'Special',
   kPetK: 'Companion',
   kPetV: 'Grey tabby in a tuxedo, 8 bit',
-  meterNote: 'Values are placeholders.',
   quest:
     'In my free time I build software that mostly benefits others. This site shows a selection of it along with my work at my job, public and private.',
   back: 'Back',

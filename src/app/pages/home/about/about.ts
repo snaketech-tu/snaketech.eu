@@ -9,7 +9,8 @@ import {
 } from '@angular/core';
 import { I18n } from '../../../core/i18n';
 import { animate, fitCanvas, onWindow } from '../../../core/motion';
-import { SITE, SKILLS } from '../../../core/site';
+import { PROJECTS, ProjectContext } from '../../../core/projects';
+import { SITE } from '../../../core/site';
 import { AZURE_RGB } from '../../../core/theme';
 
 const SLIDES = 3;
@@ -22,6 +23,17 @@ interface Particle {
   s: number;
 }
 
+/** Every technology of the projects in one context, with the projects that use it. */
+function techsOf(context: ProjectContext): { name: string; projects: string[] }[] {
+  const byTech = new Map<string, string[]>();
+  for (const project of PROJECTS) {
+    if (project.context !== context) continue;
+    for (const tech of project.stack ?? [])
+      byTech.set(tech, [...(byTech.get(tech) ?? []), project.name]);
+  }
+  return [...byTech].map(([name, projects]) => ({ name, projects }));
+}
+
 /** About: a black section with a slowly turning particle cloud and a three-slide carousel. */
 @Component({
   selector: 'app-about',
@@ -31,7 +43,11 @@ interface Particle {
 export class About {
   protected readonly i18n = inject(I18n);
   protected readonly site = SITE;
-  protected readonly skills = SKILLS;
+  /** Technologies by where they are used, taken from the projects. No invented scores. */
+  protected readonly loadout = (['work', 'side'] as const).map((context) => ({
+    context,
+    techs: techsOf(context),
+  }));
   protected readonly slides = Array.from({ length: SLIDES }, (_, i) => i);
   protected readonly slide = signal(0);
 

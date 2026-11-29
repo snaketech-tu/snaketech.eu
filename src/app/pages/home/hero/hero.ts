@@ -7,6 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CatState, HAT_AT } from '../../../core/cat-state';
 import { I18n } from '../../../core/i18n';
 import { onWindow, prefersReducedMotion } from '../../../core/motion';
 import { Nav } from '../../../core/nav';
@@ -39,7 +40,7 @@ export class Hero {
   protected readonly nav = inject(Nav);
   protected readonly site = SITE;
 
-  protected readonly pets = signal(0);
+  protected readonly pets = inject(CatState).pets;
   protected readonly bubble = signal('');
   protected readonly bubbleOn = signal(false);
   protected readonly clock = signal('--:--');
@@ -60,7 +61,7 @@ export class Hero {
 
   protected onPet(count: number): void {
     const lines = this.i18n.t().say;
-    this.pets.set(count);
+    if (count === HAT_AT) this.toast.show(this.i18n.t().unlockHat, 4200);
     this.bubble.set(lines[(count - 1) % lines.length]);
     this.bubbleOn.set(true);
     clearTimeout(this.bubbleTimer);

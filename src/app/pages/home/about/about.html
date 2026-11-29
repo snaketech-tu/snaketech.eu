@@ -62,15 +62,17 @@
             @case (1) {
               <div class="as">
                 <h2 class="atitle">Loadout</h2>
-                @for (skill of skills; track skill.name) {
-                  <div class="skill">
-                    <div class="d-flex justify-content-between lb">
-                      <span>{{ skill.name }}</span><b>{{ skill.value }}</b>
-                    </div>
-                    <div class="meter"><i [style.--v]="skill.value + '%'"></i></div>
-                  </div>
+                @for (group of loadout; track group.context) {
+                  <h3 class="lb">{{ i18n.t().context[group.context] }}</h3>
+                  <ul class="techs">
+                    @for (tech of group.techs; track tech.name) {
+                      <li>
+                        <b>{{ tech.name }}</b>
+                        <span>{{ tech.projects.join(' · ') }}</span>
+                      </li>
+                    }
+                  </ul>
                 }
-                <p class="fine">{{ i18n.t().meterNote }}</p>
               </div>
             }
             @case (2) {

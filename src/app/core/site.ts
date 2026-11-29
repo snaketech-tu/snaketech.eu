@@ -21,11 +21,3 @@ export const SITE = {
     country: 'Deutschland',
   },
 } as const;
-
-/** Skill meters on the "Loadout" slide. Values are placeholders. */
-export const SKILLS: readonly { name: string; value: number }[] = [
-  { name: 'Spring Boot', value: 95 },
-  { name: 'Docker', value: 92 },
-  { name: 'Kubernetes', value: 90 },
-  { name: 'Java', value: 94 },
-];
