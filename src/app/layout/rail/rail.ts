@@ -1,7 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Appearance } from '../../core/appearance';
 import { I18n } from '../../core/i18n';
 import { Nav, SectionId } from '../../core/nav';
+import { PaletteControl } from '../../core/palette-control';
 import { SITE } from '../../core/site';
 import { Lang } from '../../core/texts';
 import { store } from '../../core/store';
@@ -23,7 +25,13 @@ interface RailItem {
 export class Rail {
   protected readonly i18n = inject(I18n);
   protected readonly nav = inject(Nav);
+  protected readonly appearance = inject(Appearance);
+  protected readonly palette = inject(PaletteControl);
   protected readonly site = SITE;
+
+  protected readonly moon = 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z';
+  protected readonly sun =
+    'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8';
 
   /** On the home page the language switch keeps the section in view. */
   protected readonly fragment = computed(() =>

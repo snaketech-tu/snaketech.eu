@@ -7,11 +7,12 @@ import { SITE } from './core/site';
 import { store } from './core/store';
 import { Toast } from './core/toast';
 import { Companion } from './layout/companion/companion';
+import { Palette } from './layout/palette/palette';
 import { Rail } from './layout/rail/rail';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Rail, Companion],
+  imports: [RouterOutlet, Rail, Companion, Palette],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

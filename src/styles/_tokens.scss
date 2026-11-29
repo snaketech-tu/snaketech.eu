@@ -60,3 +60,19 @@
   --ok: #48e39a;
   color: var(--fg);
 }
+
+// The dark design for the whole page: the same flip, plus the surfaces.
+html[data-bs-theme='dark'] {
+  --bg: #0d0f13;
+  --bg2: #15181e;
+  --bg3: #050608;
+  --home-glow: #1b2029;
+  --rail-bg: rgba(13, 15, 19, 0.86);
+  --tile-bg: #f4f5f7;
+  --tile-fg: #0c0d10;
+  --th-bg: #15181e;
+  --glass-a: rgba(34, 39, 48, 0.82);
+  --glass-b: rgba(20, 23, 29, 0.55);
+  --glass-hi: rgba(255, 255, 255, 0.09);
+  --shadow: rgba(0, 0, 0, 0.5);
+}

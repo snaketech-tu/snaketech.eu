@@ -1,6 +1,6 @@
 <section class="sec contact" id="contact">
   <div class="container-xxl">
-    <div class="glass cbox d-flex flex-wrap justify-content-between align-items-center">
+    <div class="glass cbox d-flex flex-wrap justify-content-between align-items-center" data-reveal>
       <div>
         <span class="shead lb">{{ i18n.t().coLabel }}</span>
         <h2>{{ i18n.t().coTitle }}</h2>
@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <footer class="lb d-flex flex-wrap justify-content-between">
+    <footer class="lb d-flex flex-wrap justify-content-between" data-reveal style="--i: 1">
       <span>© {{ year }} {{ site.brand }}</span>
       <span>
         <a [routerLink]="i18n.path({ kind: 'legal' })">{{ i18n.t().legalNotice }}</a> ·

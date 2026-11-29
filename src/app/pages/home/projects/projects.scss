@@ -387,15 +387,17 @@
 // phones: the thumbs are enough, arrow keys and taps still work
 @media (max-width: 575.98px) {
   .psel {
-    gap: 10px;
+    gap: 6px;
+    padding-inline: 12px;
   }
 
   .arr {
     display: none;
   }
 
+  // six thumbs fit in one row on a 360px screen
   .th {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
   }
 }

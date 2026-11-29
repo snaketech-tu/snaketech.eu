@@ -1,4 +1,5 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { prefersReducedMotion } from '../../core/motion';
 import { Nav, SECTIONS, SectionId } from '../../core/nav';
 import { About } from './about/about';
 import { Contact } from './contact/contact';
@@ -24,6 +25,9 @@ export class HomePage {
 
     // Scroll spy: the section crossing the middle of the screen is the active one.
     afterNextRender(() => {
+      const sections = [...host.nativeElement.querySelectorAll<HTMLElement>('section[id]')];
+      this.revealOnScroll(sections, destroyRef);
+
       const spy = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
@@ -33,8 +37,38 @@ export class HomePage {
         },
         { rootMargin: '-50% 0px -50% 0px' },
       );
-      host.nativeElement.querySelectorAll('section[id]').forEach((section) => spy.observe(section));
+      sections.forEach((section) => spy.observe(section));
       destroyRef.onDestroy(() => spy.disconnect());
+    });
+  }
+
+  /**
+   * The parts of a section marked with data-reveal slide in when the section is first seen.
+   * Sections already on screen count as seen, so nothing that is visible ever hides.
+   */
+  private revealOnScroll(sections: HTMLElement[], destroyRef: DestroyRef): void {
+    if (prefersReducedMotion()) return;
+    const seen = (section: Element) => section.classList.add('seen');
+    for (const section of sections) {
+      const box = section.getBoundingClientRect();
+      if (box.top < innerHeight && box.bottom > 0) seen(section);
+    }
+    const root = document.documentElement;
+    root.classList.add('reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          seen(entry.target);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    sections.forEach((section) => observer.observe(section));
+    destroyRef.onDestroy(() => {
+      observer.disconnect();
+      root.classList.remove('reveal');
     });
   }
 }

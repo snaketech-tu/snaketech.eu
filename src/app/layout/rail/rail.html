@@ -31,6 +31,29 @@
 
   <span class="sp"></span>
 
+  <button
+    type="button"
+    class="ri cmd"
+    [attr.aria-label]="i18n.t().palTitle"
+    (click)="palette.open.set(true)"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21" />
+    </svg>
+    <span class="tt lb">{{ i18n.t().palOpen }} · Ctrl K</span>
+  </button>
+  <button
+    type="button"
+    class="ri"
+    [attr.aria-label]="appearance.dark() ? i18n.t().themeLight : i18n.t().themeDark"
+    (click)="appearance.toggle()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path [attr.d]="appearance.dark() ? sun : moon" />
+    </svg>
+    <span class="tt lb">{{ appearance.dark() ? i18n.t().themeLight : i18n.t().themeDark }}</span>
+  </button>
+
   <div class="lang" role="group" [attr.aria-label]="i18n.t().language">
     <a
       [routerLink]="i18n.alternate('de')"

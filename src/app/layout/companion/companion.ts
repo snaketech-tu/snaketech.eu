@@ -36,11 +36,10 @@ import { CatMood, PixelCat } from '../../shared/pixel-cat';
       }
     }
 
+    // On phones the cat would cover the text, so it stays on the home screen.
     @media (max-width: 767.98px) {
       .spot {
-        right: 12px;
-        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-        width: 60px;
+        display: none;
       }
     }
   `,

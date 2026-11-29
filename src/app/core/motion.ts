@@ -12,13 +12,16 @@ export function fitCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 }
 
-/** Adds a window listener that is removed when the owner is destroyed. */
+/**
+ * Adds a window listener that is removed when the owner is destroyed.
+ * Pointer and scroll listeners are passive; key listeners may call preventDefault.
+ */
 export function onWindow<K extends keyof WindowEventMap>(
   type: K,
   handler: (event: WindowEventMap[K]) => void,
   destroyRef: DestroyRef,
 ): void {
-  addEventListener(type, handler, { passive: true });
+  addEventListener(type, handler, { passive: !type.startsWith('key') });
   destroyRef.onDestroy(() => removeEventListener(type, handler));
 }
 

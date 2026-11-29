@@ -8,8 +8,47 @@
     <meta name="theme-color" content="#f2f3f5" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Applies the saved design before the first paint.
+      try {
+        if (localStorage.getItem('st-theme') === 'dark')
+          document.documentElement.setAttribute('data-bs-theme', 'dark');
+      } catch (e) {}
+      // Plays the short boot screen once per browser session, never with reduced motion.
+      try {
+        if (
+          !sessionStorage.getItem('st-boot') &&
+          !navigator.webdriver &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          sessionStorage.setItem('st-boot', '1');
+          document.documentElement.classList.add('boot');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <div class="bootscreen" aria-hidden="true">
+      <div class="bootbox">
+        <svg viewBox="0 0 32 32" fill="none">
+          <polygon
+            points="16,1.5 30.5,16 16,30.5 1.5,16"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+          <path
+            d="M19.5 12h-5a2.2 2.2 0 0 0 0 4.4h3a2.2 2.2 0 0 1 0 4.4h-5"
+            stroke-width="2.2"
+            stroke-linecap="square"
+          />
+        </svg>
+        <p class="lb">snake.tech // system boot</p>
+        <div class="bootbar"><i></i></div>
+        <p class="bootlog">
+          <span>&gt; wake cat</span><span>&gt; iron tuxedo</span><span>&gt; ready</span>
+        </p>
+      </div>
+    </div>
     <app-root></app-root>
   </body>
 </html>

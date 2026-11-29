@@ -1,0 +1,53 @@
+<dialog
+  #dialog
+  class="pal"
+  [attr.aria-label]="i18n.t().palTitle"
+  (close)="control.open.set(false)"
+  (click)="onBackdrop($event)"
+>
+  @if (control.open()) {
+    <div class="panel glass">
+      <div class="head">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L21 21" />
+        </svg>
+        <input
+          #input
+          type="text"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="pal-list"
+          aria-autocomplete="list"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [attr.aria-label]="i18n.t().palTitle"
+          [attr.aria-activedescendant]="results().length ? 'pal-' + index() : null"
+          [placeholder]="i18n.t().palHint"
+          [value]="query()"
+          (input)="onInput($event)"
+          (keydown)="onKey($event)"
+        />
+        <kbd>Esc</kbd>
+      </div>
+      <ul id="pal-list" role="listbox" [attr.aria-label]="i18n.t().palTitle">
+        @for (command of results(); track command.id; let i = $index) {
+          <li
+            role="option"
+            [id]="'pal-' + i"
+            [class.on]="i === index()"
+            [attr.aria-selected]="i === index()"
+            (click)="run(command)"
+            (pointermove)="index.set(i)"
+          >
+            <span class="grp lb">{{ command.group }}</span>
+            <span class="title">{{ command.title }}</span>
+            <span class="enter lb" aria-hidden="true">Enter ↵</span>
+          </li>
+        } @empty {
+          <li class="none">{{ i18n.t().palEmpty }}</li>
+        }
+      </ul>
+    </div>
+  }
+</dialog>

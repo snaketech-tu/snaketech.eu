@@ -29,18 +29,24 @@ export class Nav {
     return `${this.location.prepareExternalUrl(this.i18n.home())}#${id}`;
   }
 
-  /** Scrolls to a section; from another page it first goes to the home page. */
+  /** Wipes over to a section; from another page it first goes to the home page. */
   go(event: Event | null, id: SectionId): void {
     event?.preventDefault();
     const target = this.doc.getElementById(id);
-    if (target) {
-      target.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    } else {
+    if (!target) {
       void this.router.navigate([this.i18n.home()], { fragment: id });
+      return;
     }
+    const still = prefersReducedMotion();
+    if (still || this.section() === id || !('startViewTransition' in this.doc)) {
+      target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    // Like a game menu: the next screen wipes in (see the view transition in _base.scss).
+    this.doc.startViewTransition(() => {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      this.section.set(id);
+    });
   }
 
   /** Called by the scroll spy. Keeps the #hash in step without adding history entries. */

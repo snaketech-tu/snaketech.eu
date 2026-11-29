@@ -3,7 +3,7 @@
 
   <div class="container-xxl">
     <div class="row align-items-center gx-lg-5 gy-4 stage">
-      <div class="col-lg-auto">
+      <div class="col-lg-auto" data-reveal>
         <div class="psel" role="group" [attr.aria-label]="i18n.t().pick" (keydown)="onKey($event)">
           <button
             type="button"
@@ -36,7 +36,7 @@
         </div>
       </div>
 
-      <div class="col-lg">
+      <div class="col-lg" data-reveal style="--i: 1">
         <div class="pinfo" aria-live="polite" [class.out]="leaving()">
           <span class="shead lb">{{ i18n.t().nProj }}</span>
           <div class="rec lb">
@@ -92,7 +92,7 @@
         </div>
       </div>
 
-      <div class="col-lg">
+      <div class="col-lg" data-reveal style="--i: 2">
         <div class="pvis" [class.out]="leaving()">
           <div class="kframe" data-bs-theme="dark">
             <app-key-art class="art" [art]="project().art" [class.dim]="!!shot()" />
