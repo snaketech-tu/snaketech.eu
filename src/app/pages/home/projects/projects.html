@@ -92,6 +92,9 @@
 
       <div class="col-lg" data-reveal style="--i: 2">
         <div class="pvis" [class.out]="leaving()">
+          <i class="dots" aria-hidden="true"></i>
+          <i class="hatch" aria-hidden="true"></i>
+          <i class="brackets" aria-hidden="true"></i>
           <app-window [title]="title()" [ratio]="ratio()">
             @if (project().status === 'locked') {
               <span bar class="private lb">

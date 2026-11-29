@@ -187,9 +187,63 @@
   }
 }
 
+// small shapes around the window: a dot grid, a hatched block and corner brackets
+.dots,
+.hatch,
+.brackets {
+  position: absolute;
+  pointer-events: none;
+}
+
+.dots {
+  top: -40px;
+  right: -30px;
+  width: 114px;
+  height: 86px;
+  background: radial-gradient(circle, var(--soft2) 1.2px, transparent 1.6px) 0 0 / 14px 14px;
+  z-index: -1;
+}
+
+.hatch {
+  left: -30px;
+  bottom: -30px;
+  width: 132px;
+  height: 46px;
+  background: repeating-linear-gradient(-60deg, var(--azure) 0 4px, transparent 4px 11px);
+  opacity: 0.4;
+  transform: skewX(-14deg);
+  z-index: -1;
+}
+
+.brackets {
+  --c: var(--muted);
+
+  inset: -16px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 20px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 20px,
+    linear-gradient(var(--c), var(--c)) top right / 20px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 20px,
+    linear-gradient(var(--c), var(--c)) bottom left / 20px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 20px,
+    linear-gradient(var(--c), var(--c)) bottom right / 20px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 20px;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+}
+
 @media (max-width: 991.98px) {
   .stage {
     padding-block: 56px;
+  }
+
+  .dots,
+  .hatch {
+    display: none;
+  }
+
+  .brackets {
+    inset: -10px;
   }
 
   .ghostword {

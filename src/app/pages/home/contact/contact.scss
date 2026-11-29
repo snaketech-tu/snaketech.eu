@@ -8,6 +8,20 @@
   gap: 28px;
   padding: clamp(28px, 5vw, 64px);
   border-top: 3px solid var(--azure);
+
+  // hatched corner, as on the other screens
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 150px;
+    height: 34px;
+    background: repeating-linear-gradient(-60deg, var(--azure) 0 4px, transparent 4px 11px);
+    clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
 }
 
 h2 {

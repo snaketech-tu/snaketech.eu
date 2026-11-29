@@ -5,9 +5,44 @@
     preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
+    <defs>
+      <pattern
+        id="hatch"
+        width="14"
+        height="14"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(-60)"
+      >
+        <rect width="5" height="14" class="az-fill" />
+      </pattern>
+      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="2" height="2" fill="currentColor" />
+      </pattern>
+    </defs>
     <g class="par" data-depth="8">
       <polygon points="330,-40 700,-40 330,800 -40,800" fill="currentColor" fill-opacity=".035" />
+      <polygon points="800,-40 870,-40 500,800 430,800" fill="currentColor" fill-opacity=".03" />
       <text class="ghost" x="1190" y="250" text-anchor="end">SNAKE</text>
+    </g>
+    <g class="par deco" data-depth="16">
+      <polygon points="1128,548 1180,548 1180,600" class="az-fill" />
+      <polygon
+        points="1076,548 1114,548 1114,586"
+        fill="none"
+        stroke="currentColor"
+        stroke-opacity=".3"
+      />
+      <rect x="40" y="96" width="128" height="96" fill="url(#dots)" opacity=".35" />
+      <polygon points="930,664 1110,664 1070,724 890,724" fill="url(#hatch)" opacity=".3" />
+    </g>
+    <g class="par deco" data-depth="26">
+      <path
+        d="M560 70v20M550 80h20M1160 420v20M1150 430h20M236 640v20M226 650h20"
+        stroke="currentColor"
+        stroke-opacity=".45"
+      />
+      <text class="tiny" x="40" y="66">BUILD 2026.11 // BACKEND · CLOUD · DEVOPS</text>
+      <text class="tiny" x="1110" y="748" text-anchor="end">52.5200 N / 13.4050 E</text>
     </g>
   </svg>
 
@@ -17,19 +52,40 @@
       <div class="col-lg-6 order-2 order-lg-1">
         <div class="ring">
           <svg class="rings" viewBox="0 0 440 440" aria-hidden="true">
+            <polygon
+              points="220,14 426,220 220,426 14,220"
+              fill="currentColor"
+              fill-opacity=".025"
+              stroke="currentColor"
+              stroke-opacity=".22"
+            />
             <polygon points="232,76 388,232 232,388 76,232" class="az-fill" />
             <polygon class="core" points="220,64 376,220 220,376 64,220" />
             <g class="spin">
               <circle
                 cx="220"
                 cy="220"
-                r="206"
+                r="212"
                 fill="none"
                 stroke="currentColor"
-                stroke-opacity=".3"
+                stroke-opacity=".35"
                 stroke-dasharray="1 10"
               />
             </g>
+            <g class="spin rev">
+              <circle
+                cx="220"
+                cy="220"
+                r="184"
+                fill="none"
+                class="az-stroke"
+                stroke-width="1.5"
+                stroke-dasharray="170 70 16 70"
+              />
+            </g>
+            <polygon points="14,220 30,210 30,230" class="az-fill" />
+            <polygon points="426,220 410,210 410,230" class="az-fill" />
+            <path d="M220 0v20M220 420v20" stroke="currentColor" stroke-opacity=".45" />
           </svg>
           <app-pixel-cat class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
           <span class="bubble lb" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>

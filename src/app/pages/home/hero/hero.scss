@@ -2,7 +2,7 @@
   background: radial-gradient(120% 90% at 20% 30%, var(--home-glow) 0%, var(--bg) 60%);
 }
 
-// ---- background: one soft band and the outlined word ----
+// ---- background: slabs, the outlined word and a few small shapes ----
 .shapes {
   position: absolute;
   inset: 0;
@@ -17,6 +17,12 @@
   fill: none;
   stroke: var(--ghost);
   stroke-width: 1.2;
+}
+
+.tiny {
+  font: 600 10px var(--font-label);
+  letter-spacing: 0.24em;
+  fill: var(--muted);
 }
 
 .par {
@@ -63,6 +69,10 @@
   .spin {
     transform-origin: 220px 220px;
     animation-duration: 140s;
+
+    &.rev {
+      animation-duration: 90s;
+    }
   }
 
   .core {
@@ -200,7 +210,9 @@ h1 {
     width: calc(100% - 56px);
   }
 
-  .ghost {
+  // the small shapes sit at the edges of a wide screen; a narrow one would crop them
+  .ghost,
+  .deco {
     display: none;
   }
 }
