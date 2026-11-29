@@ -1,0 +1,136 @@
+<section class="sec proj" id="projects">
+  <div class="ghostword" aria-hidden="true" [class.out]="leaving()">{{ project().ghost }}</div>
+
+  <div class="container-xxl">
+    <div class="row align-items-center gx-lg-5 gy-4 stage">
+      <div class="col-lg-auto">
+        <div class="psel" role="group" [attr.aria-label]="i18n.t().pick" (keydown)="onKey($event)">
+          <button
+            type="button"
+            class="arr"
+            [attr.aria-label]="i18n.t().prevProject"
+            (click)="show(selected() - 1)"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" /></svg>
+          </button>
+          @for (p of projects; track p.id; let i = $index) {
+            <button
+              #thumb
+              type="button"
+              class="th"
+              [attr.aria-pressed]="selected() === i"
+              [attr.aria-label]="p.name"
+              (click)="show(i)"
+            >
+              {{ p.name[0] }}
+            </button>
+          }
+          <button
+            type="button"
+            class="arr"
+            [attr.aria-label]="i18n.t().nextProject"
+            (click)="show(selected() + 1)"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg">
+        <div class="pinfo" aria-live="polite" [class.out]="leaving()">
+          <span class="shead lb">{{ i18n.t().nProj }}</span>
+          <div class="rec lb">
+            <span class="r"><i></i>REC</span><span class="bar"></span
+            ><span
+              ><b>{{ number() }}</b> / {{ total }}</span
+            >
+          </div>
+          <h2 class="pname">{{ project().name }}</h2>
+          <div class="rule"></div>
+
+          <dl class="attrs">
+            <div>
+              <dt>Status</dt>
+              <dd [class]="project().status">{{ i18n.t().status[project().status] }}</dd>
+            </div>
+            <div>
+              <dt>{{ i18n.t().contextLabel }}</dt>
+              <dd>{{ i18n.t().context[project().context] }}</dd>
+            </div>
+            <div>
+              <dt>Code</dt>
+              <dd>
+                @if (project().repo; as repo) {
+                  <a class="ext" [href]="repo" target="_blank" rel="noopener">GitHub ↗</a>
+                } @else {
+                  {{ i18n.t().code[project().status] }}
+                }
+              </dd>
+            </div>
+            @if (project().stack; as stack) {
+              <div>
+                <dt>Stack</dt>
+                <dd>{{ stack.join(' · ') }}</dd>
+              </div>
+            }
+          </dl>
+
+          <p class="pdesc">
+            {{ description() }}
+            @if (project().status === 'locked' && !project().description) {
+              <span class="redact" aria-hidden="true">{{ i18n.t().redacted }}</span>
+            }
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            @if (project().website; as website) {
+              <a class="btn btn-primary btn-slant" [href]="website" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().website }}</span></a
+              >
+            }
+            <a
+              class="btn btn-slant"
+              [class.btn-primary]="!project().website"
+              [class.btn-ghost]="!!project().website"
+              [href]="site.github"
+              target="_blank"
+              rel="noopener"
+              ><span>{{ i18n.t().all }}</span></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg">
+        <div class="pvis" [class.out]="leaving()">
+          <div class="kframe" data-bs-theme="dark">
+            <canvas #keyart aria-hidden="true" [class.dim]="!!project().screenshot"></canvas>
+            @if (project().screenshot; as shot) {
+              <img
+                class="shot"
+                [src]="shot.src"
+                [width]="shot.width"
+                [height]="shot.height"
+                [alt]="shot.alt[i18n.lang()]"
+                loading="lazy"
+                decoding="async"
+              />
+            } @else if (project().status !== 'locked') {
+              <span class="cap lb">{{ i18n.t().cap }}</span>
+            }
+            <span class="lv lb skew"
+              ><span>LV {{ number() }}</span></span
+            >
+            @if (project().status === 'locked') {
+              @if (project().screenshot) {
+                <span class="tag lb">{{ i18n.t().codePrivate }}</span>
+              } @else {
+                <div class="lock">LOCKED</div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

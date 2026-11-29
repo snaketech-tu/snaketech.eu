@@ -1,0 +1,123 @@
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { I18n } from '../../../core/i18n';
+import { onWindow, prefersReducedMotion } from '../../../core/motion';
+import { Nav } from '../../../core/nav';
+import { SITE } from '../../../core/site';
+import { Toast } from '../../../core/toast';
+import { PixelCat } from '../../../shared/pixel-cat';
+
+const KONAMI = [
+  'ArrowUp',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+  'ArrowLeft',
+  'ArrowRight',
+  'b',
+  'a',
+];
+
+/** Home: key visual with the mascot, the name plate and quick access. */
+@Component({
+  selector: 'app-hero',
+  imports: [PixelCat],
+  templateUrl: './hero.html',
+  styleUrl: './hero.scss',
+})
+export class Hero {
+  protected readonly i18n = inject(I18n);
+  protected readonly nav = inject(Nav);
+  protected readonly site = SITE;
+
+  protected readonly pets = signal(0);
+  protected readonly bubble = signal('');
+  protected readonly bubbleOn = signal(false);
+  protected readonly clock = signal('--:--');
+
+  private readonly cat = viewChild.required(PixelCat);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly toast = inject(Toast);
+  private bubbleTimer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    afterNextRender(() => {
+      this.startClock();
+      this.startParallax();
+      this.listenForCheatCode();
+    });
+  }
+
+  protected onPet(count: number): void {
+    const lines = this.i18n.t().say;
+    this.pets.set(count);
+    this.bubble.set(lines[(count - 1) % lines.length]);
+    this.bubbleOn.set(true);
+    clearTimeout(this.bubbleTimer);
+    this.bubbleTimer = setTimeout(() => this.bubbleOn.set(false), 1500);
+  }
+
+  private startClock(): void {
+    const format = new Intl.DateTimeFormat('de-DE', {
+      timeZone: 'Europe/Berlin',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    const tick = () => this.clock.set(format.format(new Date()));
+    tick();
+    const timer = setInterval(tick, 15000);
+    this.destroyRef.onDestroy(() => clearInterval(timer));
+  }
+
+  /** Background shapes drift against the mouse; deeper layers move further. */
+  private startParallax(): void {
+    if (prefersReducedMotion()) return;
+    const layers = [...this.host.nativeElement.querySelectorAll<SVGGElement>('[data-depth]')];
+    let frame = 0;
+    let mx = 0;
+    let my = 0;
+    onWindow(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        mx = e.clientX / innerWidth - 0.5;
+        my = e.clientY / innerHeight - 0.5;
+        frame ||= requestAnimationFrame(() => {
+          frame = 0;
+          for (const layer of layers) {
+            const depth = Number(layer.dataset['depth']);
+            layer.style.transform = `translate(${(-mx * depth).toFixed(1)}px,${(-my * depth).toFixed(1)}px)`;
+          }
+        });
+      },
+      this.destroyRef,
+    );
+  }
+
+  /** Easter egg: the Konami code pets the cat six times. */
+  private listenForCheatCode(): void {
+    let step = 0;
+    onWindow(
+      'keydown',
+      (e) => {
+        step = e.key === KONAMI[step] ? step + 1 : e.key === KONAMI[0] ? 1 : 0;
+        if (step < KONAMI.length) return;
+        step = 0;
+        for (let i = 0; i < 6; i++) setTimeout(() => this.cat().pet(), i * 220);
+        this.toast.show(this.i18n.t().cheat);
+      },
+      this.destroyRef,
+    );
+  }
+}

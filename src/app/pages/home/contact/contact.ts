@@ -1,0 +1,33 @@
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { I18n } from '../../../core/i18n';
+import { SITE } from '../../../core/site';
+
+/** Contact: the e-mail address with a copy button, and the footer. */
+@Component({
+  selector: 'app-contact',
+  templateUrl: './contact.html',
+  styleUrl: './contact.scss',
+})
+export class Contact {
+  protected readonly i18n = inject(I18n);
+  protected readonly site = SITE;
+  protected readonly year = new Date().getFullYear();
+  protected readonly copied = signal(false);
+
+  private readonly mail = viewChild.required<ElementRef<HTMLElement>>('mail');
+
+  protected async copy(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.site.email);
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 1600);
+    } catch {
+      // No clipboard access: select the address so it can be copied by hand.
+      const range = document.createRange();
+      range.selectNodeContents(this.mail().nativeElement);
+      const selection = getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+    }
+  }
+}

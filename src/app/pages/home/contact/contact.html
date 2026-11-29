@@ -1,0 +1,27 @@
+<section class="sec contact" id="contact">
+  <div class="container-xxl">
+    <div class="glass cbox d-flex flex-wrap justify-content-between align-items-center">
+      <div>
+        <span class="shead lb">{{ i18n.t().coLabel }}</span>
+        <h2>{{ i18n.t().coTitle }}</h2>
+      </div>
+      <div class="chan d-flex flex-wrap align-items-center">
+        <span class="mail"
+          ><span #mail>{{ site.email }}</span>
+          @if (site.emailIsPlaceholder) {
+            <span class="hint"> ({{ i18n.t().example }})</span>
+          }
+        </span>
+        <button type="button" class="btn btn-primary btn-slant" (click)="copy()">
+          <span>{{ copied() ? i18n.t().copied : i18n.t().copy }}</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="lb d-flex flex-wrap justify-content-between">
+      <span>© {{ year }} {{ site.brand }}</span>
+      <span>{{ i18n.t().legal }}</span>
+      <span>{{ i18n.t().made }}</span>
+    </footer>
+  </div>
+</section>

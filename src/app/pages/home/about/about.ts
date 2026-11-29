@@ -1,0 +1,137 @@
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { I18n } from '../../../core/i18n';
+import { animate, fitCanvas, onWindow } from '../../../core/motion';
+import { SITE, SKILLS } from '../../../core/site';
+import { AZURE_RGB } from '../../../core/theme';
+
+const SLIDES = 3;
+const PARTICLES = 2200;
+
+interface Particle {
+  u: number;
+  v: number;
+  r: number;
+  s: number;
+}
+
+/** About: a black section with a slowly turning particle cloud and a three-slide carousel. */
+@Component({
+  selector: 'app-about',
+  templateUrl: './about.html',
+  styleUrl: './about.scss',
+})
+export class About {
+  protected readonly i18n = inject(I18n);
+  protected readonly site = SITE;
+  protected readonly skills = SKILLS;
+  protected readonly slides = Array.from({ length: SLIDES }, (_, i) => i);
+  protected readonly slide = signal(0);
+
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('orb');
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => this.startCloud());
+  }
+
+  protected show(index: number): void {
+    this.slide.set((index + SLIDES) % SLIDES);
+  }
+
+  /** A rounded-square torus of points, rotated in 3D and tilted by the mouse. */
+  private startCloud(): void {
+    const canvas = this.canvas().nativeElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let t = 0;
+    let mx = 0;
+    let my = 0;
+    onWindow(
+      'pointermove',
+      (e) => {
+        mx = e.clientX / innerWidth - 0.5;
+        my = e.clientY / innerHeight - 0.5;
+      },
+      this.destroyRef,
+    );
+    fitCanvas(canvas, ctx);
+
+    const squareCos = (a: number) => Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 0.55);
+    const squareSin = (a: number) => Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 0.55);
+    const points: Particle[] = Array.from({ length: PARTICLES }, () => ({
+      u: Math.random() * 6.283,
+      v: Math.random() * 6.283,
+      r: 0.24 * Math.sqrt(Math.random()),
+      s: Math.random(),
+    }));
+
+    const loop = animate(
+      canvas,
+      () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const radius = Math.min(w, h) * 0.3;
+        ctx.clearRect(0, 0, w, h);
+
+        const ay = t * 0.0035 + mx * 0.8;
+        const ax = 0.75 + my * 0.5;
+        const az = t * 0.0012;
+        const [cy, sy, cx, sx, cz, sz] = [
+          Math.cos(ay),
+          Math.sin(ay),
+          Math.cos(ax),
+          Math.sin(ax),
+          Math.cos(az),
+          Math.sin(az),
+        ];
+
+        for (const p of points) {
+          const k = 1 + p.r * Math.cos(p.v + t * 0.01 * p.s);
+          const x = squareCos(p.u) * k;
+          const y = squareSin(p.u) * k;
+          const z = p.r * Math.sin(p.v + t * 0.01 * p.s);
+          const x1 = x * cz - y * sz;
+          const y1 = x * sz + y * cz;
+          const y2 = y1 * cx - z * sx;
+          const z2 = y1 * sx + z * cx;
+          const x3 = x1 * cy + z2 * sy;
+          const z3 = -x1 * sy + z2 * cy;
+          const perspective = 2.6 / (2.6 + z3);
+          const depth = (1 - z3) / 2;
+          const px = w / 2 + x3 * radius * perspective;
+          const py = h / 2 + y2 * radius * perspective;
+          const size = (0.7 + 1.3 * depth) * perspective;
+
+          ctx.fillStyle =
+            p.s > 0.9
+              ? `rgba(${AZURE_RGB},${0.3 + 0.6 * depth})`
+              : `rgba(255,255,255,${0.1 + 0.62 * depth})`;
+          ctx.fillRect(px, py, size, size);
+          if (p.s > 0.96) {
+            ctx.fillStyle = `rgba(255,255,255,${0.04 + 0.1 * depth})`;
+            ctx.fillRect(px, 0, 0.6, py);
+          }
+        }
+        t++;
+      },
+      this.destroyRef,
+    );
+    onWindow(
+      'resize',
+      () => {
+        fitCanvas(canvas, ctx);
+        loop.redraw();
+      },
+      this.destroyRef,
+    );
+  }
+}

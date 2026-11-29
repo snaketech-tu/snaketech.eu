@@ -1,0 +1,116 @@
+<section class="sec about" id="about" data-bs-theme="dark">
+  <div class="container-xxl">
+    <div class="row align-items-center gx-lg-5 gy-4 stage">
+      <div class="col-lg-6">
+        <div class="cloud">
+          <canvas #orb aria-hidden="true"></canvas>
+          <svg viewBox="0 0 440 440" aria-hidden="true">
+            <g class="spin">
+              <circle
+                cx="220"
+                cy="220"
+                r="210"
+                fill="none"
+                stroke="currentColor"
+                stroke-opacity=".5"
+                stroke-width="5"
+                stroke-dasharray="110 550"
+              />
+            </g>
+            <g class="spin rev">
+              <circle
+                cx="220"
+                cy="220"
+                r="186"
+                fill="none"
+                stroke="currentColor"
+                stroke-opacity=".28"
+                stroke-dasharray="260 80 40 200"
+              />
+            </g>
+            <circle
+              cx="220"
+              cy="220"
+              r="150"
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity=".08"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <span class="shead lb">{{ i18n.t().aLabel }}</span>
+
+        <div class="slidebox" aria-live="polite">
+          @switch (slide()) {
+            @case (0) {
+              <div class="as">
+                <h2 class="atitle">SnakeTech</h2>
+                <p>{{ i18n.t().bio }}</p>
+                <dl class="kv">
+                  <dt class="lb">{{ i18n.t().kClass }}</dt>
+                  <dd>{{ site.role }}</dd>
+                  <dt class="lb">{{ i18n.t().kSpec }}</dt>
+                  <dd>Backend, Cloud Native, DevOps</dd>
+                  <dt class="lb">{{ i18n.t().kPetK }}</dt>
+                  <dd>{{ i18n.t().kPetV }}</dd>
+                </dl>
+              </div>
+            }
+            @case (1) {
+              <div class="as">
+                <h2 class="atitle">Loadout</h2>
+                @for (skill of skills; track skill.name) {
+                  <div class="skill">
+                    <div class="d-flex justify-content-between lb">
+                      <span>{{ skill.name }}</span><b>{{ skill.value }}</b>
+                    </div>
+                    <div class="meter"><i [style.--v]="skill.value + '%'"></i></div>
+                  </div>
+                }
+                <p class="fine">{{ i18n.t().meterNote }}</p>
+              </div>
+            }
+            @case (2) {
+              <div class="as">
+                <h2 class="atitle">Quest</h2>
+                <p>{{ i18n.t().quest }}</p>
+              </div>
+            }
+          }
+        </div>
+
+        <div class="actl lb">
+          <div class="segs">
+            @for (i of slides; track i) {
+              <i [class.on]="i <= slide()"></i>
+            }
+          </div>
+          <span
+            ><b>{{ slide() + 1 }}</b> / {{ slides.length }}</span
+          >
+          <div class="rbs">
+            <button
+              type="button"
+              class="rb"
+              [attr.aria-label]="i18n.t().back"
+              (click)="show(slide() - 1)"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+            </button>
+            <button
+              type="button"
+              class="rb"
+              [attr.aria-label]="i18n.t().next"
+              (click)="show(slide() + 1)"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

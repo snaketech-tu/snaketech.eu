@@ -1,0 +1,13 @@
+<app-rail />
+
+@if (site.underConstruction) {
+  <div class="dev">
+    <div class="note">{{ i18n.t().note }}</div>
+  </div>
+}
+
+<main>
+  <router-outlet />
+</main>
+
+<div class="toast glass lb" role="status" [class.on]="toast.visible()">{{ toast.message() }}</div>

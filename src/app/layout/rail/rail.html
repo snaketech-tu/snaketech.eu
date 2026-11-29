@@ -1,0 +1,58 @@
+<nav class="rail" [attr.aria-label]="i18n.t().menu">
+  <a
+    class="mark"
+    [attr.href]="nav.href('home')"
+    (click)="nav.go($event, 'home')"
+    [attr.aria-label]="site.brand"
+  >
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <polygon points="16,1.5 30.5,16 16,30.5 1.5,16" stroke="currentColor" stroke-width="1.5" />
+      <path
+        d="M19.5 12h-5a2.2 2.2 0 0 0 0 4.4h3a2.2 2.2 0 0 1 0 4.4h-5"
+        class="az-stroke"
+        stroke-width="2.2"
+        stroke-linecap="square"
+      />
+    </svg>
+  </a>
+
+  @for (item of items; track item.id) {
+    <a
+      class="ri"
+      [class.on]="nav.active() === item.id"
+      [attr.href]="nav.href(item.id)"
+      [attr.aria-current]="nav.active() === item.id ? 'true' : null"
+      (click)="nav.go($event, item.id)"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+      <span class="tt lb">{{ i18n.t()[item.label] }}</span>
+    </a>
+  }
+
+  <span class="sp"></span>
+
+  <div class="lang" role="group" [attr.aria-label]="i18n.t().language">
+    <a
+      routerLink="/"
+      [fragment]="nav.active()"
+      hreflang="de"
+      lang="de"
+      aria-label="Deutsch"
+      [class.on]="i18n.lang() === 'de'"
+      [attr.aria-current]="i18n.lang() === 'de' ? 'true' : null"
+      >DE</a
+    >
+    <a
+      routerLink="/en"
+      [fragment]="nav.active()"
+      hreflang="en"
+      lang="en"
+      aria-label="English"
+      [class.on]="i18n.lang() === 'en'"
+      [attr.aria-current]="i18n.lang() === 'en' ? 'true' : null"
+      >EN</a
+    >
+  </div>
+
+  <a class="go" [href]="site.github" target="_blank" rel="noopener">GitHub ↗</a>
+</nav>

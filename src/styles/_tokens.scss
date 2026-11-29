@@ -1,0 +1,62 @@
+// Design tokens. White and black carry the page; azure is the single accent.
+:root {
+  --bg: #f2f3f5;
+  --bg2: #ffffff;
+  --bg3: #0a0b0d;
+  --home-glow: #ffffff;
+  --fg: #0c0d10;
+  --fg-strong: #000;
+  --text2: #3a3e47;
+  --muted: #6a6f79;
+  --line: rgba(0, 0, 0, 0.17);
+  --line2: rgba(0, 0, 0, 0.09);
+  --soft: rgba(0, 0, 0, 0.045);
+  --soft2: rgba(0, 0, 0, 0.1);
+  --ghost: rgba(0, 0, 0, 0.09);
+  --hatch: rgba(0, 0, 0, 0.12);
+  --bar: rgba(0, 0, 0, 0.45);
+  --plate: #0c0d10;
+  --plate-fg: #fff;
+  --rail-bg: rgba(255, 255, 255, 0.86);
+  --tile-bg: #0c0d10;
+  --tile-fg: #fff;
+  --th-bg: #fff;
+  --glass-a: rgba(255, 255, 255, 0.82);
+  --glass-b: rgba(255, 255, 255, 0.5);
+  --glass-hi: rgba(255, 255, 255, 0.95);
+  --shadow: rgba(0, 0, 0, 0.13);
+  --azure: var(--bs-primary);
+  --azure-hi: #0976e0; // azure for text on light backgrounds
+  --azure-lift: #74c6ff; // hover
+  --glow: rgba(var(--bs-primary-rgb), 0.25);
+  --warn: #a86200;
+  --ok: #0a8f55;
+  --ink: #05070a;
+  --amber: #ffb02e;
+  --rail: 64px;
+  --font-display: 'Saira Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Saira Condensed', 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-pixel: 'Pixelify Sans Variable', 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+// Black sections flip the same tokens. Set data-bs-theme="dark" on the section.
+[data-bs-theme='dark'] {
+  --fg: #f4f5f7;
+  --fg-strong: #fff;
+  --text2: #c8cbd2;
+  --muted: #979ba4;
+  --line: rgba(255, 255, 255, 0.2);
+  --line2: rgba(255, 255, 255, 0.1);
+  --soft: rgba(255, 255, 255, 0.06);
+  --soft2: rgba(255, 255, 255, 0.14);
+  --ghost: rgba(255, 255, 255, 0.08);
+  --hatch: rgba(255, 255, 255, 0.16);
+  --bar: rgba(255, 255, 255, 0.4);
+  --plate: #fff;
+  --plate-fg: #0c0d10;
+  --azure-hi: #6cc0ff;
+  --warn: #ffb02e;
+  --ok: #48e39a;
+  color: var(--fg);
+}
