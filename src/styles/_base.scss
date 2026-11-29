@@ -170,6 +170,27 @@ a {
   }
 }
 
+// a background shape that fades in, stays a while and fades out again.
+// --t is the length of one round, --d shifts the start so shapes take turns.
+// With reduced motion the shape simply stays visible.
+.breathe {
+  animation: breathe var(--t, 18s) ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  12%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+
+  38%,
+  62% {
+    opacity: 1;
+  }
+}
+
 @keyframes blink {
   50% {
     opacity: 0.2;

@@ -24,25 +24,30 @@
       <polygon points="800,-40 870,-40 500,800 430,800" fill="currentColor" fill-opacity=".03" />
       <text class="ghost" x="1190" y="250" text-anchor="end">SNAKE</text>
     </g>
+    <!-- small shapes: each one fades in and out on its own rhythm (.breathe in _base.scss) -->
     <g class="par deco" data-depth="16">
-      <polygon points="1128,548 1180,548 1180,600" class="az-fill" />
-      <polygon
-        points="1076,548 1114,548 1114,586"
-        fill="none"
-        stroke="currentColor"
-        stroke-opacity=".3"
-      />
-      <rect x="40" y="96" width="128" height="96" fill="url(#dots)" opacity=".35" />
-      <polygon points="930,664 1110,664 1070,724 890,724" fill="url(#hatch)" opacity=".3" />
+      <g class="breathe" style="--t: 19s; --d: -2s">
+        <polygon points="1128,548 1180,548 1180,600" class="az-fill" />
+        <polygon
+          points="1076,548 1114,548 1114,586"
+          fill="none"
+          stroke="currentColor"
+          stroke-opacity=".3"
+        />
+      </g>
+      <g class="breathe" style="--t: 23s; --d: -9s">
+        <rect x="40" y="96" width="128" height="96" fill="url(#dots)" opacity=".35" />
+        <text class="tiny" x="40" y="66">BUILD 2026.11 // BACKEND · CLOUD · DEVOPS</text>
+      </g>
+      <g class="breathe" style="--t: 17s; --d: -13s">
+        <polygon points="930,664 1110,664 1070,724 890,724" fill="url(#hatch)" opacity=".3" />
+        <text class="tiny" x="1110" y="748" text-anchor="end">52.5200 N / 13.4050 E</text>
+      </g>
     </g>
-    <g class="par deco" data-depth="26">
-      <path
-        d="M560 70v20M550 80h20M1160 420v20M1150 430h20M236 640v20M226 650h20"
-        stroke="currentColor"
-        stroke-opacity=".45"
-      />
-      <text class="tiny" x="40" y="66">BUILD 2026.11 // BACKEND · CLOUD · DEVOPS</text>
-      <text class="tiny" x="1110" y="748" text-anchor="end">52.5200 N / 13.4050 E</text>
+    <g class="par deco" data-depth="26" stroke="currentColor" stroke-opacity=".45">
+      <path class="breathe" style="--t: 13s; --d: -4s" d="M560 70v20M550 80h20" />
+      <path class="breathe" style="--t: 16s; --d: -11s" d="M1160 420v20M1150 430h20" />
+      <path class="breathe" style="--t: 21s; --d: -1s" d="M236 640v20M226 650h20" />
     </g>
   </svg>
 

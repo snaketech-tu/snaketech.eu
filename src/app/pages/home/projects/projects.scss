@@ -200,8 +200,11 @@
   right: -30px;
   width: 114px;
   height: 86px;
-  background: radial-gradient(circle, var(--soft2) 1.2px, transparent 1.6px) 0 0 / 14px 14px;
   z-index: -1;
+
+  i {
+    background: radial-gradient(circle, var(--soft2) 1.2px, transparent 1.6px) 0 0 / 14px 14px;
+  }
 }
 
 .hatch {
@@ -209,10 +212,20 @@
   bottom: -30px;
   width: 132px;
   height: 46px;
-  background: repeating-linear-gradient(-60deg, var(--azure) 0 4px, transparent 4px 11px);
   opacity: 0.4;
   transform: skewX(-14deg);
   z-index: -1;
+
+  i {
+    background: repeating-linear-gradient(-60deg, var(--azure) 0 4px, transparent 4px 11px);
+  }
+}
+
+// the inner element carries the pattern and fades in and out (.breathe in _base.scss)
+.dots i,
+.hatch i {
+  position: absolute;
+  inset: 0;
 }
 
 .brackets {
