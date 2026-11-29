@@ -300,7 +300,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'immersive-chat',
-    icon: 'projects/immersive-chat/icon.webp',
+    icon: 'projects/immersive-chat/icon.svg',
     name: 'Immersive Chat',
     ghost: 'IMMERSIVE',
     art: 'wave',
