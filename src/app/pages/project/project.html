@@ -11,7 +11,12 @@
       <div class="row gx-lg-5 gy-5 align-items-center">
         <div class="col-lg-6">
           <span class="shead lb">{{ i18n.t().nProj }}</span>
-          <h1>{{ p.name }}</h1>
+          <div class="phead">
+            @if (p.icon; as icon) {
+              <img class="picon" [src]="icon" alt="" width="80" height="80" />
+            }
+            <h1>{{ p.name }}</h1>
+          </div>
           <div class="rule"></div>
           <p class="intro">{{ p.description[i18n.lang()] }}</p>
 

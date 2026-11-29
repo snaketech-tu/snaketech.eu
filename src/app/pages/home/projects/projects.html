@@ -22,7 +22,11 @@
               [attr.aria-label]="p.name"
               (click)="show(i)"
             >
-              {{ p.name[0] }}
+              @if (p.icon; as icon) {
+                <img [src]="icon" alt="" width="34" height="34" loading="lazy" decoding="async" />
+              } @else {
+                {{ p.name[0] }}
+              }
             </button>
           }
           <button
@@ -44,7 +48,20 @@
               ><b>{{ number() }}</b> / {{ total }}</span
             >
           </div>
-          <h2 class="pname">{{ project().name }}</h2>
+          <div class="phead">
+            @if (project().icon; as icon) {
+              <img
+                class="picon"
+                [src]="icon"
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+            }
+            <h2 class="pname">{{ project().name }}</h2>
+          </div>
           <div class="rule"></div>
           <p class="pdesc">{{ project().description[i18n.lang()] }}</p>
 

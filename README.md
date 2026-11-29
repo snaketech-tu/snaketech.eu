@@ -26,7 +26,7 @@ Node 22 or newer.
 | Colours and fonts                                 | `src/styles/_tokens.scss`, `src/styles/_bootstrap.scss` |
 | The cat                                           | `src/app/shared/pixel-cat.ts`                           |
 
-To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art.
+To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 

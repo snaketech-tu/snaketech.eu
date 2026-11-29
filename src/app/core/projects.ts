@@ -25,6 +25,8 @@ export interface Screenshot {
 export interface Project {
   id: string;
   name: string;
+  /** The project's own app icon, a file in public/projects/<project>/. Without one, its first letter is shown. */
+  icon?: string;
   /** Large hatched word behind the selector. */
   ghost: string;
   art: KeyArt;
@@ -67,6 +69,7 @@ function shot(
 export const PROJECTS: readonly Project[] = [
   {
     id: 'chronos',
+    icon: 'projects/chronos/icon.svg',
     name: 'Chronos',
     ghost: 'CHRONOS',
     art: 'rings',
@@ -135,6 +138,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'hdrshot',
+    icon: 'projects/hdrshot/icon.svg',
     name: 'Hdrshot',
     ghost: 'HDRSHOT',
     art: 'bars',
@@ -194,6 +198,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'kubri',
+    icon: 'projects/kubri/icon.webp',
     name: 'Kubri',
     ghost: 'KUBRI',
     art: 'cubes',
@@ -295,6 +300,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'immersive-chat',
+    icon: 'projects/immersive-chat/icon.webp',
     name: 'Immersive Chat',
     ghost: 'IMMERSIVE',
     art: 'wave',
@@ -337,6 +343,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'stackline',
+    icon: 'projects/stackline/icon.svg',
     name: 'Stackline',
     ghost: 'STACKLINE',
     art: 'logs',
