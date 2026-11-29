@@ -31,7 +31,7 @@
               />
             </g>
           </svg>
-          <app-mascot class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
+          <app-pixel-cat class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
           <span class="bubble lb" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>
         </div>
       </div>

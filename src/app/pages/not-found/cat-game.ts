@@ -11,7 +11,7 @@ import { CatState } from '../../core/cat-state';
 import { I18n } from '../../core/i18n';
 import { store } from '../../core/store';
 import { AZURE } from '../../core/theme';
-import { CAT_SPRITE } from './cat-sprite';
+import { CAT_SPRITE } from '../../shared/pixel-cat';
 
 // Playing field in art pixels.
 const W = 200;

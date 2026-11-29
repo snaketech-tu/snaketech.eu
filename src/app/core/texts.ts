@@ -54,7 +54,7 @@ const de = {
   kClass: 'Klasse',
   kSpec: 'Spezial',
   kPetK: 'Begleiter',
-  kPetV: 'Graue Tigerkatze im Smoking',
+  kPetV: 'Graue Tigerkatze im Smoking, 8 Bit',
   quest:
     'In meiner Freizeit baue ich Software, von der vor allem andere etwas haben. Hier zeige ich eine Auswahl davon, dazu meine Arbeit im Job, öffentlich und privat.',
   back: 'Zurück',
@@ -141,7 +141,7 @@ const en: Texts = {
   kClass: 'Class',
   kSpec: 'Special',
   kPetK: 'Companion',
-  kPetV: 'Grey tabby in a tuxedo',
+  kPetV: 'Grey tabby in a tuxedo, 8 bit',
   quest:
     'In my free time I build software that mostly benefits others. This site shows a selection of it along with my work at my job, public and private.',
   back: 'Back',

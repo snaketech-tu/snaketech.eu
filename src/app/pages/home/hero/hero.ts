@@ -13,7 +13,7 @@ import { onWindow, prefersReducedMotion } from '../../../core/motion';
 import { Nav } from '../../../core/nav';
 import { SITE } from '../../../core/site';
 import { Toast } from '../../../core/toast';
-import { Mascot } from '../../../shared/mascot';
+import { PixelCat } from '../../../shared/pixel-cat';
 
 const KONAMI = [
   'ArrowUp',
@@ -31,7 +31,7 @@ const KONAMI = [
 /** Home: the mascot, the wordmark and two ways onward. */
 @Component({
   selector: 'app-hero',
-  imports: [Mascot],
+  imports: [PixelCat],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -45,7 +45,7 @@ export class Hero {
   protected readonly bubbleOn = signal(false);
   protected readonly clock = signal('--:--');
 
-  private readonly cat = viewChild.required(Mascot);
+  private readonly cat = viewChild.required(PixelCat);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(Toast);
