@@ -11,7 +11,7 @@ import { CatState } from '../../core/cat-state';
 import { I18n } from '../../core/i18n';
 import { store } from '../../core/store';
 import { AZURE } from '../../core/theme';
-import { CAT_SPRITE } from '../../shared/pixel-cat';
+import { CAT_SPRITE } from './cat-sprite';
 
 // Playing field in art pixels.
 const W = 200;
@@ -155,7 +155,9 @@ type Phase = 'ready' | 'playing' | 'over';
 
     .over {
       margin: 0;
-      font: 500 28px var(--font-pixel);
+      font: 700 26px var(--font-label);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: #fff;
     }
 

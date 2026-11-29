@@ -24,7 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
-      // A new page wipes in (see _base.scss). Switching the language keeps the page, so no wipe.
+      // A new page fades in (see _base.scss). Switching the language keeps the page as it is.
       withViewTransitions({
         skipInitialTransition: true,
         onViewTransitionCreated: ({ transition, from, to }) => {

@@ -21,8 +21,13 @@
     <footer class="lb d-flex flex-wrap justify-content-between" data-reveal style="--i: 1">
       <span>© {{ year }} {{ site.brand }}</span>
       <span>
-        <a [routerLink]="i18n.path({ kind: 'legal' })">{{ i18n.t().legalNotice }}</a> ·
-        <a [routerLink]="i18n.path({ kind: 'privacy' })">{{ i18n.t().privacy }}</a>
+        <a class="link-line" [routerLink]="i18n.path({ kind: 'legal' })">{{
+          i18n.t().legalNotice
+        }}</a>
+        ·
+        <a class="link-line" [routerLink]="i18n.path({ kind: 'privacy' })">{{
+          i18n.t().privacy
+        }}</a>
       </span>
       <span>{{ i18n.t().made }}</span>
     </footer>

@@ -1,13 +1,16 @@
 <section class="sec page">
   <div class="container-xxl">
-    <a class="back lb" [attr.href]="nav.href('projects')" (click)="nav.go($event, 'projects')"
+    <a
+      class="back lb link-line"
+      [attr.href]="nav.href('projects')"
+      (click)="nav.go($event, 'projects')"
       >‹ {{ i18n.t().allProjects }}</a
     >
 
     @if (project(); as p) {
       <div class="row gx-lg-5 gy-5 align-items-center">
         <div class="col-lg-6">
-          <span class="shead lb">{{ i18n.t().nProj }} // LV {{ number() }}</span>
+          <span class="shead lb">{{ i18n.t().nProj }}</span>
           <h1>{{ p.name }}</h1>
           <div class="rule"></div>
           <p class="intro">{{ p.description[i18n.lang()] }}</p>
@@ -76,8 +79,15 @@
 
         <div class="col-lg-6">
           <div class="pvis">
-            <div class="kframe" data-bs-theme="dark">
-              <app-key-art class="art" [art]="p.art" [class.dim]="gallery().length > 0" />
+            <app-window [title]="title()" [ratio]="ratio()">
+              @if (p.status === 'locked') {
+                <span bar class="private lb">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" />
+                  </svg>
+                  {{ i18n.t().codePrivate }}
+                </span>
+              }
               @if (gallery()[0]; as shot) {
                 <button
                   type="button"
@@ -97,12 +107,13 @@
                     fetchpriority="high"
                   />
                 </button>
-              } @else if (p.status === 'locked') {
-                <div class="lock">LOCKED</div>
               } @else {
-                <span class="cap lb">{{ i18n.t().cap }}</span>
+                <app-key-art class="art" [art]="p.art" />
+                @if (p.status !== 'locked') {
+                  <span class="cap lb">{{ i18n.t().cap }}</span>
+                }
               }
-            </div>
+            </app-window>
           </div>
         </div>
       </div>
@@ -154,10 +165,12 @@
       }
 
       <nav class="pager lb" [attr.aria-label]="i18n.t().nProj">
-        <a [routerLink]="i18n.path({ kind: 'project', id: previous().id })"
+        <a class="link-line" [routerLink]="i18n.path({ kind: 'project', id: previous().id })"
           >‹ {{ previous().name }}</a
         >
-        <a [routerLink]="i18n.path({ kind: 'project', id: next().id })">{{ next().name }} ›</a>
+        <a class="link-line" [routerLink]="i18n.path({ kind: 'project', id: next().id })"
+          >{{ next().name }} ›</a
+        >
       </nav>
 
       <!-- The click only catches the dimmed area around the picture. From the keyboard, Esc closes it. -->

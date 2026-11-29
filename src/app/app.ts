@@ -6,13 +6,13 @@ import { Seo } from './core/seo';
 import { SITE } from './core/site';
 import { store } from './core/store';
 import { Toast } from './core/toast';
-import { Companion } from './layout/companion/companion';
+import { Cursor } from './layout/cursor/cursor';
 import { Palette } from './layout/palette/palette';
 import { Rail } from './layout/rail/rail';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Rail, Companion, Palette],
+  imports: [RouterOutlet, Rail, Palette, Cursor],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -6,20 +6,8 @@
 .cbox {
   position: relative;
   gap: 28px;
-  padding: 44px;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    right: -40px;
-    top: 0;
-    bottom: 0;
-    width: 220px;
-    background: repeating-linear-gradient(-60deg, var(--soft2) 0 10px, transparent 10px 24px);
-    transform: skewX(-14deg);
-    pointer-events: none;
-  }
+  padding: clamp(28px, 5vw, 64px);
+  border-top: 3px solid var(--azure);
 }
 
 h2 {
@@ -54,14 +42,12 @@ footer {
     color: var(--fg-strong);
   }
 
+  span {
+    font-size: 12px;
+  }
+
   margin-top: 44px;
   gap: 12px;
   padding-block: 22px;
   border-top: 1px solid var(--line2);
-}
-
-@media (max-width: 575.98px) {
-  .cbox {
-    padding: 28px 22px;
-  }
 }

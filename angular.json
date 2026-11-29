@@ -54,10 +54,9 @@
             ],
             "styles": [
               "node_modules/@fontsource-variable/saira/wght.css",
-              "node_modules/@fontsource/saira-condensed/500.css",
               "node_modules/@fontsource/saira-condensed/600.css",
               "node_modules/@fontsource/saira-condensed/700.css",
-              "node_modules/@fontsource-variable/pixelify-sans/wght.css",
+              "node_modules/@fontsource-variable/inter/wght.css",
               "node_modules/@fontsource-variable/jetbrains-mono/wght.css",
               "src/styles.scss"
             ],

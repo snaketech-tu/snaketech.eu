@@ -5,143 +5,68 @@
     preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
-    <defs>
-      <pattern
-        id="hatch"
-        width="14"
-        height="14"
-        patternUnits="userSpaceOnUse"
-        patternTransform="rotate(-60)"
-      >
-        <rect width="5" height="14" class="az-fill" />
-      </pattern>
-      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-        <rect width="2" height="2" fill="currentColor" />
-      </pattern>
-    </defs>
-    <g class="par" data-depth="10">
-      <g class="slide">
-        <polygon points="330,-40 700,-40 330,800 -40,800" fill="currentColor" fill-opacity=".05" />
-      </g>
-      <g class="slide b">
-        <polygon points="760,-40 830,-40 460,800 390,800" fill="currentColor" fill-opacity=".04" />
-        <polygon points="870,-40 888,-40 518,800 500,800" class="az-fill" />
-      </g>
+    <g class="par" data-depth="8">
+      <polygon points="330,-40 700,-40 330,800 -40,800" fill="currentColor" fill-opacity=".035" />
       <text class="ghost" x="1190" y="250" text-anchor="end">SNAKE</text>
-    </g>
-    <g class="par" data-depth="24">
-      <polygon points="1120,40 1180,40 1180,100" class="az-fill" />
-      <polygon
-        points="1060,40 1104,40 1104,84"
-        fill="none"
-        stroke="currentColor"
-        stroke-opacity=".35"
-      />
-      <rect x="40" y="90" width="140" height="100" fill="url(#dots)" opacity=".5" />
-      <polygon points="620,640 800,640 760,708 580,708" fill="url(#hatch)" opacity=".4" />
-    </g>
-    <g class="par" data-depth="40">
-      <path
-        d="M600 96v20M590 106h20M1150 420v20M1140 430h20M250 600v20M240 610h20"
-        stroke="currentColor"
-        stroke-opacity=".55"
-      />
-      <text class="tiny" x="624" y="110">52.5200 N / 13.4050 E</text>
-      <text class="tiny" x="40" y="60">BUILD 2026.11 // BACKEND · CLOUD · DEVOPS</text>
     </g>
   </svg>
 
   <div class="container-xxl">
     <div class="row align-items-center gx-lg-5 gy-4 stage">
+      <i class="slash" aria-hidden="true"></i>
       <div class="col-lg-6 order-2 order-lg-1">
         <div class="ring">
           <svg class="rings" viewBox="0 0 440 440" aria-hidden="true">
-            <polygon
-              points="220,14 426,220 220,426 14,220"
-              fill="currentColor"
-              fill-opacity=".04"
-              stroke="currentColor"
-              stroke-opacity=".35"
-            />
             <polygon points="232,76 388,232 232,388 76,232" class="az-fill" />
             <polygon class="core" points="220,64 376,220 220,376 64,220" />
             <g class="spin">
               <circle
                 cx="220"
                 cy="220"
-                r="212"
+                r="206"
                 fill="none"
                 stroke="currentColor"
-                stroke-opacity=".45"
-                stroke-dasharray="2 9"
+                stroke-opacity=".3"
+                stroke-dasharray="1 10"
               />
             </g>
-            <g class="spin rev">
-              <circle
-                cx="220"
-                cy="220"
-                r="182"
-                fill="none"
-                class="az-stroke"
-                stroke-width="2.5"
-                stroke-dasharray="170 70 16 70"
-              />
-            </g>
-            <polygon points="14,220 34,208 34,232" class="az-fill" />
-            <polygon points="426,220 406,208 406,232" class="az-fill" />
-            <path d="M220 0v22M220 418v22" stroke="currentColor" stroke-opacity=".5" />
           </svg>
-          <app-pixel-cat class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
-          <span class="bubble" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>
+          <app-mascot class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
+          <span class="bubble lb" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>
         </div>
       </div>
 
       <div class="col-lg-6 order-1 order-lg-2">
-        <span class="kicker lb"
-          ><span class="skew"><span>Portfolio</span></span
-          ><span>2026 // v1</span></span
-        >
+        <span class="kicker lb">Portfolio <i></i> {{ site.role }}</span>
         <h1>snake<span class="dot">.</span>tech</h1>
-        <div class="plate">
-          <span>{{ site.role }}</span>
-        </div>
         <p class="lead-text">{{ i18n.t().lead }}</p>
+        <div class="cta d-flex flex-wrap">
+          <a
+            class="btn btn-primary btn-slant"
+            [attr.href]="nav.href('projects')"
+            (click)="nav.go($event, 'projects')"
+            ><span>{{ i18n.t().cta }}</span></a
+          >
+          <a
+            class="btn btn-ghost btn-slant"
+            [attr.href]="nav.href('contact')"
+            (click)="nav.go($event, 'contact')"
+            ><span>{{ i18n.t().nContact }}</span></a
+          >
+        </div>
       </div>
-    </div>
-  </div>
-
-  <div class="quick glass">
-    <div class="qh lb">
-      <i></i><span>{{ i18n.t().quick }}</span>
-    </div>
-    <div class="row g-2 lb">
-      <div class="col-6">
-        <a [attr.href]="nav.href('projects')" (click)="nav.go($event, 'projects')">{{
-          i18n.t().nProj
-        }}</a>
-      </div>
-      <div class="col-6">
-        <a [attr.href]="nav.href('about')" (click)="nav.go($event, 'about')">{{
-          i18n.t().nAbout
-        }}</a>
-      </div>
-      <div class="col-6">
-        <a [attr.href]="nav.href('contact')" (click)="nav.go($event, 'contact')">{{
-          i18n.t().nContact
-        }}</a>
-      </div>
-      <div class="col-6"><a [href]="site.github" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </div>
 
   <div class="hud lb">
     <span class="scroll">Scroll</span>
-    <span class="online">System online</span>
-    <span
-      >{{ i18n.t().hPets }} <b>{{ pets() }}</b></span
-    >
     <span
       >Berlin <b>{{ clock() }}</b></span
     >
+    @if (pets() > 0) {
+      <span
+        >{{ i18n.t().hPets }} <b>{{ pets() }}</b></span
+      >
+    }
   </div>
 </section>

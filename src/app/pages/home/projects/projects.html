@@ -38,15 +38,15 @@
 
       <div class="col-lg" data-reveal style="--i: 1">
         <div class="pinfo" aria-live="polite" [class.out]="leaving()">
-          <span class="shead lb">{{ i18n.t().nProj }}</span>
-          <div class="rec lb">
-            <span class="r"><i></i>REC</span><span class="bar"></span
-            ><span
+          <div class="top lb">
+            <span class="shead lb">{{ i18n.t().nProj }}</span>
+            <span class="count"
               ><b>{{ number() }}</b> / {{ total }}</span
             >
           </div>
           <h2 class="pname">{{ project().name }}</h2>
           <div class="rule"></div>
+          <p class="pdesc">{{ project().description[i18n.lang()] }}</p>
 
           <dl class="attrs">
             <div>
@@ -71,9 +71,7 @@
             }
           </dl>
 
-          <p class="pdesc">{{ project().description[i18n.lang()] }}</p>
-
-          <div class="d-flex flex-wrap gap-3 mt-4">
+          <div class="d-flex flex-wrap gap-3 actions">
             <a
               class="btn btn-primary btn-slant"
               [routerLink]="i18n.path({ kind: 'project', id: project().id })"
@@ -94,8 +92,15 @@
 
       <div class="col-lg" data-reveal style="--i: 2">
         <div class="pvis" [class.out]="leaving()">
-          <div class="kframe" data-bs-theme="dark">
-            <app-key-art class="art" [art]="project().art" [class.dim]="!!shot()" />
+          <app-window [title]="title()" [ratio]="ratio()">
+            @if (project().status === 'locked') {
+              <span bar class="private lb">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z" />
+                </svg>
+                {{ i18n.t().codePrivate }}
+              </span>
+            }
             @if (shot(); as shot) {
               <img
                 class="shot"
@@ -110,20 +115,13 @@
                 loading="lazy"
                 decoding="async"
               />
-            } @else if (project().status !== 'locked') {
-              <span class="cap lb">{{ i18n.t().cap }}</span>
-            }
-            <span class="lv lb skew"
-              ><span>LV {{ number() }}</span></span
-            >
-            @if (project().status === 'locked') {
-              @if (shot()) {
-                <span class="tag lb">{{ i18n.t().codePrivate }}</span>
-              } @else {
-                <div class="lock">LOCKED</div>
+            } @else {
+              <app-key-art class="art" [art]="project().art" />
+              @if (project().status !== 'locked') {
+                <span class="cap lb">{{ i18n.t().cap }}</span>
               }
             }
-          </div>
+          </app-window>
         </div>
       </div>
     </div>

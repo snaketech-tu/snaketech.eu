@@ -6,28 +6,25 @@
   padding-block: 80px;
 }
 
-// large hatched project name behind everything
+// large outlined project name behind everything
 .ghostword {
   position: absolute;
-  left: 4%;
-  top: 50%;
-  transform: translateY(-58%);
-  font: 800 clamp(130px, 23vw, 330px) / 0.8 var(--font-display);
+  left: 3%;
+  bottom: -0.16em;
+  font: 800 clamp(130px, 21vw, 300px) / 0.8 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
-  background: repeating-linear-gradient(-45deg, var(--hatch) 0 2px, transparent 2px 6px);
-  -webkit-background-clip: text;
-  background-clip: text;
   color: transparent;
+  -webkit-text-stroke: 1px var(--ghost);
   pointer-events: none;
   z-index: -1;
   transition:
     opacity 0.3s,
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &.out {
     opacity: 0;
-    transform: translate(-40px, -58%);
+    transform: translateX(-30px);
   }
 }
 
@@ -90,14 +87,16 @@
   font: 800 20px var(--font-display);
   color: var(--muted);
   transition:
-    transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1),
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s,
     border-color 0.2s,
     color 0.2s,
     background 0.2s;
 
   &:hover {
-    transform: scale(1.08);
+    transform: translateY(-2px);
     color: var(--fg-strong);
+    border-color: var(--fg);
   }
 
   &:focus-visible {
@@ -107,18 +106,11 @@
 
   &[aria-pressed='true'] {
     background: var(--azure);
-    border-color: var(--plate);
+    border-color: var(--azure);
     color: var(--ink);
-    transform: scale(1.12);
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: -9px;
-      border-radius: 50%;
-      border: 2px dotted var(--azure-hi);
-      animation: spin 14s linear infinite;
-    }
+    box-shadow:
+      0 0 0 4px var(--bg2),
+      0 0 0 5px var(--azure);
   }
 }
 
@@ -135,49 +127,16 @@
   }
 }
 
-.rec {
+.top {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 18px;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.count {
   color: var(--muted);
-
-  .r {
-    color: var(--fg-strong);
-
-    &::before {
-      content: '[ ';
-      color: var(--azure-hi);
-    }
-
-    &::after {
-      content: ' ]';
-      color: var(--azure-hi);
-    }
-
-    i {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ff4d6a;
-      margin-right: 8px;
-      animation: blink 1.2s steps(2) infinite;
-    }
-  }
-
-  .bar {
-    flex: 1;
-    height: 6px;
-    max-width: 150px;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--bar) 0 2px,
-      transparent 2px 5px,
-      var(--bar) 5px 6px,
-      transparent 6px 10px
-    );
-  }
 
   b {
     color: var(--fg);
@@ -186,170 +145,45 @@
 }
 
 .pname {
-  font: 800 clamp(40px, 5.6vw, 76px) / 1 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 800 clamp(44px, 5.8vw, 84px) / 1 var(--font-display);
+  letter-spacing: -0.025em;
   margin: 26px 0 0;
   text-wrap: balance;
-
-  &::before {
-    content: '[ ';
-    color: var(--azure);
-    font-weight: 300;
-  }
-
-  &::after {
-    content: ' ]';
-    color: var(--azure);
-    font-weight: 300;
-  }
-}
-
-.rule {
-  height: 3px;
-  margin-top: 16px;
-  max-width: 420px;
-  background: linear-gradient(90deg, var(--azure) 0 55%, var(--azure-hi) 55% 80%, var(--plate) 80%);
-}
-
-.attrs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 16px 0 0;
-
-  div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-  }
-
-  dt {
-    background: var(--plate);
-    color: var(--plate-fg);
-    padding: 0 10px;
-    font: 700 12px var(--font-label);
-    letter-spacing: 0.16em;
-    line-height: 1.9;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin: 0;
-
-    &.open {
-      color: var(--ok);
-    }
-
-    &.locked {
-      color: var(--warn);
-    }
-  }
 }
 
 .pdesc {
+  font-size: 17px;
   color: var(--text2);
   max-width: 46ch;
-  margin: 18px 0 0;
-  min-height: 4.8em;
+  margin: 24px 0 0;
+  min-height: 5em;
+  text-wrap: pretty;
 }
 
-// ---- key art on the azure block ----
+.actions {
+  margin-top: 34px;
+}
+
+// ---- the project's picture in a window, on a soft azure glow ----
 .pvis {
   position: relative;
   min-width: 0;
-  padding: 0 26px 26px 0;
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &::before {
     content: '';
     position: absolute;
-    left: 26px;
-    top: 26px;
-    right: 0;
-    bottom: 0;
-    background: var(--azure);
+    inset: 12% -6% -10% 18%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(30px);
     z-index: -1;
-    transition: clip-path 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    clip-path: inset(0);
   }
 
-  &.out::before {
-    clip-path: inset(0 0 0 100%);
-  }
-
-  &.out .kframe {
-    clip-path: inset(0 100% 0 0);
-  }
-}
-
-.kframe {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: #0a0b0d;
-  border: 1px solid #0a0b0d;
-  overflow: hidden;
-  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  clip-path: inset(0);
-
-  .art {
-    transition: opacity 0.3s;
-
-    &.dim {
-      opacity: 0.35;
-    }
-  }
-
-  // real screenshot, shown whole on top of the animated art
-  .shot {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .tag {
-    position: absolute;
-    left: 14px;
-    bottom: 12px;
-    background: var(--amber);
-    color: #1a1000;
-    padding: 0 10px;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .lv {
-    position: absolute;
-    left: 14px;
-    top: 14px;
-    background: #fff;
-    color: var(--ink);
-    padding: 0 12px;
-    font-weight: 700;
-  }
-
-  .cap {
-    position: absolute;
-    right: 14px;
-    bottom: 12px;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 11px;
-  }
-
-  .lock {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(
-      -60deg,
-      rgba(255, 176, 46, 0.14) 0 14px,
-      transparent 14px 34px
-    );
-    color: var(--amber);
-    font: 800 clamp(26px, 4vw, 48px) var(--font-display);
-    letter-spacing: 0.2em;
+  &.out {
+    opacity: 0;
+    transform: translateX(24px);
   }
 }
 
@@ -358,14 +192,8 @@
     padding-block: 56px;
   }
 
-  // the hatched name moves up, away from the description text
   .ghostword {
-    top: 30px;
-    transform: none;
-
-    &.out {
-      transform: translateX(-40px);
-    }
+    display: none;
   }
 
   .psel {

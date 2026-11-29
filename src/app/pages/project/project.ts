@@ -2,14 +2,15 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n';
 import { Nav } from '../../core/nav';
-import { PROJECTS, findProject } from '../../core/projects';
+import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
 import { statsFor } from '../../core/stats';
 import { KeyArtCanvas } from '../../shared/key-art';
+import { WindowFrame } from '../../shared/window-frame';
 
 /** One project: what it is, what it does, links and a screenshot gallery with a lightbox. */
 @Component({
   selector: 'app-project',
-  imports: [RouterLink, KeyArtCanvas],
+  imports: [RouterLink, KeyArtCanvas, WindowFrame],
   templateUrl: './project.html',
   styleUrl: './project.scss',
 })
@@ -19,13 +20,17 @@ export class ProjectPage {
 
   protected readonly project = computed(() => findProject(this.i18n.page().id));
   protected readonly index = computed(() => PROJECTS.findIndex((p) => p.id === this.project()?.id));
-  protected readonly number = computed(() => String(this.index() + 1).padStart(2, '0'));
   protected readonly previous = computed(
     () => PROJECTS[(this.index() - 1 + PROJECTS.length) % PROJECTS.length],
   );
   protected readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
   protected readonly stats = computed(() => statsFor(this.project()?.repo));
   protected readonly gallery = computed(() => this.project()?.gallery ?? []);
+  protected readonly title = computed(() => {
+    const project = this.project();
+    return project ? windowTitle(project) : '';
+  });
+  protected readonly ratio = computed(() => windowRatio(this.gallery()[0]));
 
   /** Index of the screenshot open in the lightbox. */
   protected readonly open = signal(0);

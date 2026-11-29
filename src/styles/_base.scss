@@ -110,7 +110,8 @@ a {
   text-transform: uppercase;
   transform: skewX(-14deg);
   transition:
-    transform 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s,
     background-color 0.2s,
     color 0.2s;
 
@@ -120,7 +121,13 @@ a {
   }
 
   &:hover {
-    transform: skewX(-14deg) translateX(4px);
+    transform: skewX(-14deg) translateY(-2px);
+    box-shadow: 0 14px 26px -14px var(--shadow);
+  }
+
+  &:active {
+    transform: skewX(-14deg);
+    box-shadow: none;
   }
 
   &:focus-visible {
@@ -182,6 +189,112 @@ a {
   }
 }
 
+// a quiet text link: the underline draws in from the left on hover
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+// short azure rule under a headline
+.rule {
+  width: 56px;
+  height: 3px;
+  margin-top: 22px;
+  background: var(--azure);
+}
+
+// facts of a project: a small label above each value
+.attrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line2);
+
+  dt {
+    font: 600 11px var(--font-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 3px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+
+    &.open {
+      color: var(--ok);
+    }
+
+    &.locked {
+      color: var(--warn);
+    }
+  }
+}
+
+// what sits inside a project window (shared/window-frame)
+app-window {
+  .art {
+    position: absolute;
+    inset: 0;
+  }
+
+  .shot,
+  .zoom img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .zoom {
+    all: unset;
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &:focus-visible {
+      outline: 2px solid var(--azure-hi);
+      outline-offset: -4px;
+    }
+  }
+
+  .cap {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 11px;
+  }
+
+  .private {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--amber);
+    font-size: 10px;
+    white-space: nowrap;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+  }
+}
+
 // ---- motion that needs JavaScript: only active once a script has asked for it ----
 
 // Parts of a home section slide in the first time the section is seen (see HomePage).
@@ -199,137 +312,31 @@ a {
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 
-// A new screen wipes in from the left behind an azure stripe, like a game menu.
-// Used for page changes (router) and for jumps between the home sections (Nav.go).
-::view-transition-image-pair(root) {
-  background: var(--azure);
-}
-
+// A new screen fades in and settles, for page changes (router) and for jumps between
+// the home sections (Nav.go). Quiet on purpose.
 ::view-transition-old(root),
 ::view-transition-new(root) {
   mix-blend-mode: normal;
-  animation: 0.6s cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 ::view-transition-old(root) {
-  animation-name: wipe-out;
+  animation-name: screen-out;
 }
 
 ::view-transition-new(root) {
-  animation-name: wipe-in;
+  animation-name: screen-in;
 }
 
-@keyframes wipe-out {
-  from {
-    clip-path: polygon(0 0, 200% 0, 200% 100%, -18% 100%);
-  }
-
+@keyframes screen-out {
   to {
-    clip-path: polygon(126% 0, 200% 0, 200% 100%, 108% 100%);
-  }
-}
-
-@keyframes wipe-in {
-  from {
-    clip-path: polygon(-30% 0, -8% 0, -26% 100%, -30% 100%);
-  }
-
-  to {
-    clip-path: polygon(-30% 0, 118% 0, 100% 100%, -30% 100%);
-  }
-}
-
-// Boot screen: plain HTML in index.html, shown once per session by the script there.
-.bootscreen {
-  display: none;
-}
-
-.boot .bootscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  background: #0a0b0d;
-  color: #f4f5f7;
-  animation: boot-out 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.95s both;
-}
-
-.bootbox {
-  width: min(320px, 78vw);
-
-  svg {
-    width: 46px;
-    height: 46px;
-    margin-bottom: 18px;
-
-    path {
-      stroke: var(--azure);
-    }
-  }
-
-  p {
-    margin: 0;
-  }
-}
-
-.bootbar {
-  height: 3px;
-  margin: 12px 0 10px;
-  background: rgba(255, 255, 255, 0.14);
-
-  i {
-    display: block;
-    height: 100%;
-    background: var(--azure);
-    transform-origin: left;
-    animation: boot-fill 0.85s cubic-bezier(0.6, 0, 0.3, 1) both;
-  }
-}
-
-.bootlog {
-  display: flex;
-  gap: 16px;
-  font: 500 11px var(--font-mono);
-  color: #979ba4;
-
-  span {
-    animation: boot-line 0.01s both;
-
-    &:nth-child(1) {
-      animation-delay: 0.15s;
-    }
-
-    &:nth-child(2) {
-      animation-delay: 0.42s;
-    }
-
-    &:nth-child(3) {
-      animation-delay: 0.72s;
-      color: #48e39a;
-    }
-  }
-}
-
-@keyframes boot-fill {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes boot-line {
-  from {
     opacity: 0;
   }
 }
 
-@keyframes boot-out {
+@keyframes screen-in {
   from {
-    clip-path: polygon(0 0, 200% 0, 200% 100%, -18% 100%);
-  }
-
-  to {
-    clip-path: polygon(126% 0, 200% 0, 200% 100%, 108% 100%);
-    visibility: hidden;
+    opacity: 0;
+    transform: translateY(14px);
   }
 }

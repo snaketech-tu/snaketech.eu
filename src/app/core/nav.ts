@@ -29,7 +29,7 @@ export class Nav {
     return `${this.location.prepareExternalUrl(this.i18n.home())}#${id}`;
   }
 
-  /** Wipes over to a section; from another page it first goes to the home page. */
+  /** Goes to a section; from another page it first goes to the home page. */
   go(event: Event | null, id: SectionId): void {
     event?.preventDefault();
     const target = this.doc.getElementById(id);
@@ -42,7 +42,7 @@ export class Nav {
       target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
       return;
     }
-    // Like a game menu: the next screen wipes in (see the view transition in _base.scss).
+    // The next screen fades in (see the view transition in _base.scss).
     this.doc.startViewTransition(() => {
       target.scrollIntoView({ behavior: 'instant', block: 'start' });
       this.section.set(id);

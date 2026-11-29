@@ -16,29 +16,10 @@
 }
 
 h1 {
-  font: 800 clamp(44px, 6.4vw, 88px) / 1 var(--font-display);
-  letter-spacing: -0.02em;
-  margin: 18px 0 0;
+  font: 800 clamp(44px, 6.4vw, 92px) / 1 var(--font-display);
+  letter-spacing: -0.025em;
+  margin: 20px 0 0;
   text-wrap: balance;
-
-  &::before {
-    content: '[ ';
-    color: var(--azure);
-    font-weight: 300;
-  }
-
-  &::after {
-    content: ' ]';
-    color: var(--azure);
-    font-weight: 300;
-  }
-}
-
-.rule {
-  height: 3px;
-  margin-top: 16px;
-  max-width: 420px;
-  background: linear-gradient(90deg, var(--azure) 0 55%, var(--azure-hi) 55% 80%, var(--plate) 80%);
 }
 
 .intro {
@@ -48,109 +29,17 @@ h1 {
   margin: 20px 0 0;
 }
 
-.attrs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 22px 0 0;
-
-  div {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-  }
-
-  dt {
-    background: var(--plate);
-    color: var(--plate-fg);
-    padding: 0 10px;
-    font: 700 12px var(--font-label);
-    letter-spacing: 0.16em;
-    line-height: 1.9;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin: 0;
-
-    &.open {
-      color: var(--ok);
-    }
-
-    &.locked {
-      color: var(--warn);
-    }
-  }
-}
-
-// ---- key visual on the azure block ----
+// ---- the project's picture in a window, on a soft azure glow ----
 .pvis {
   position: relative;
-  padding: 0 26px 26px 0;
 
   &::before {
     content: '';
     position: absolute;
-    left: 26px;
-    top: 26px;
-    right: 0;
-    bottom: 0;
-    background: var(--azure);
+    inset: 12% -6% -10% 18%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(30px);
     z-index: -1;
-  }
-}
-
-.kframe {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: #0a0b0d;
-  border: 1px solid #0a0b0d;
-  overflow: hidden;
-
-  .art.dim {
-    opacity: 0.35;
-  }
-
-  .zoom {
-    all: unset;
-    cursor: zoom-in;
-    position: absolute;
-    inset: 0;
-
-    &:focus-visible {
-      outline: 2px solid var(--azure-hi);
-      outline-offset: -4px;
-    }
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-  }
-
-  .cap {
-    position: absolute;
-    right: 14px;
-    bottom: 12px;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 11px;
-  }
-
-  .lock {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(
-      -60deg,
-      rgba(255, 176, 46, 0.14) 0 14px,
-      transparent 14px 34px
-    );
-    color: var(--amber);
-    font: 800 clamp(26px, 4vw, 48px) var(--font-display);
-    letter-spacing: 0.2em;
   }
 }
 
@@ -212,15 +101,19 @@ h2.shead {
   all: unset;
   cursor: zoom-in;
   display: block;
+  overflow: hidden;
+  border-radius: 8px;
   background: #0a0b0d;
-  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px var(--line);
   transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s;
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
 
   &:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 6px 6px 0 var(--azure);
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px var(--azure),
+      0 22px 34px -20px var(--shadow);
   }
 
   &:focus-visible {

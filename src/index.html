@@ -19,14 +19,13 @@
   <body>
     <script>
       (function () {
-        var root = document.documentElement;
         // First visit with a non-German browser: go straight to the English version of this
         // page, before anything is painted. Its address is the hreflang link in the head.
         try {
           var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
           if (
             english &&
-            root.lang === 'de' &&
+            document.documentElement.lang === 'de' &&
             !localStorage.getItem('st-lang') &&
             !navigator.webdriver &&
             !/bot|crawl|spider|preview/i.test(navigator.userAgent) &&
@@ -35,43 +34,10 @@
             localStorage.setItem('st-lang', 'en');
             var base = new URL(document.baseURI).pathname;
             location.replace(base + new URL(english.href).pathname.slice(1) + location.hash);
-            return;
-          }
-        } catch (e) {}
-        // Plays the short boot screen once per browser session, never with reduced motion.
-        try {
-          if (
-            !sessionStorage.getItem('st-boot') &&
-            !navigator.webdriver &&
-            !matchMedia('(prefers-reduced-motion: reduce)').matches
-          ) {
-            sessionStorage.setItem('st-boot', '1');
-            root.classList.add('boot');
           }
         } catch (e) {}
       })();
     </script>
-    <div class="bootscreen" aria-hidden="true">
-      <div class="bootbox">
-        <svg viewBox="0 0 32 32" fill="none">
-          <polygon
-            points="16,1.5 30.5,16 16,30.5 1.5,16"
-            stroke="currentColor"
-            stroke-width="1.5"
-          />
-          <path
-            d="M19.5 12h-5a2.2 2.2 0 0 0 0 4.4h3a2.2 2.2 0 0 1 0 4.4h-5"
-            stroke-width="2.2"
-            stroke-linecap="square"
-          />
-        </svg>
-        <p class="lb">snake.tech // system boot</p>
-        <div class="bootbar"><i></i></div>
-        <p class="bootlog">
-          <span>&gt; wake cat</span><span>&gt; iron tuxedo</span><span>&gt; ready</span>
-        </p>
-      </div>
-    </div>
     <app-root></app-root>
   </body>
 </html>

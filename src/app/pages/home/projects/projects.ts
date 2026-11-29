@@ -2,15 +2,16 @@ import { Component, ElementRef, computed, inject, signal, viewChildren } from '@
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n';
 import { prefersReducedMotion } from '../../../core/motion';
-import { PROJECTS } from '../../../core/projects';
+import { PROJECTS, windowRatio, windowTitle } from '../../../core/projects';
 import { SITE } from '../../../core/site';
 import { statsFor } from '../../../core/stats';
 import { KeyArtCanvas } from '../../../shared/key-art';
+import { WindowFrame } from '../../../shared/window-frame';
 
-/** Projects: a character-select style picker with thumb list, name plate and key art. */
+/** Projects: a picker with a thumb list, the project's name and facts, and its picture. */
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink, KeyArtCanvas],
+  imports: [RouterLink, KeyArtCanvas, WindowFrame],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
@@ -30,6 +31,8 @@ export class Projects {
   protected readonly total = String(PROJECTS.length).padStart(2, '0');
   protected readonly shot = computed(() => this.project().gallery?.[0]);
   protected readonly stats = computed(() => statsFor(this.project().repo));
+  protected readonly title = computed(() => windowTitle(this.project()));
+  protected readonly ratio = computed(() => windowRatio(this.shot()));
 
   private readonly thumbs = viewChildren<ElementRef<HTMLButtonElement>>('thumb');
   private swapTimer?: ReturnType<typeof setTimeout>;

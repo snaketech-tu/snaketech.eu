@@ -38,6 +38,8 @@ export interface Project {
   features?: TextList;
   repo?: string;
   website?: string;
+  /** Set for web apps: the pictures then sit in a window titled with the site's address. */
+  webApp?: boolean;
   demo?: string;
   stack?: readonly string[];
   /** Screenshots; the first one is shown in the selector. */
@@ -71,6 +73,7 @@ export const PROJECTS: readonly Project[] = [
     status: 'locked',
     context: 'side',
     website: 'https://chronosapp.eu',
+    webApp: true,
     description: {
       de: 'Für Künstler, die Aufträge annehmen, und alle Freelancer mit Kunden. Eine Seite, auf der Kunden anfragen, den Fortschritt verfolgen und direkt bezahlen. Dahinter halten Board und Timer jedes Werk und jede Stunde in Ordnung.',
       en: 'For artists who take commissions and every freelancer with clients. One page where clients request, follow the progress and pay directly. Behind it, a board and a timer keep every piece and every hour in order.',
@@ -394,6 +397,18 @@ export const PROJECTS: readonly Project[] = [
     },
   },
 ];
+
+/** Title of the window around a project picture: a web app's address, or the app's name. */
+export function windowTitle(project: Project): string {
+  return project.webApp && project.website
+    ? new URL(project.website).hostname.replace(/^www\./, '')
+    : project.name;
+}
+
+/** Shape of the window's picture area: follows the picture, but never taller than 5:4. */
+export function windowRatio(picture: Screenshot | undefined): number {
+  return picture ? Math.max(picture.width / picture.height, 1.25) : 1.6;
+}
 
 export function findProject(id: string | undefined): Project | undefined {
   return PROJECTS.find((p) => p.id === id);

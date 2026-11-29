@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Snake Wordmark';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./fonts/wordmark.woff2') format('woff2');
+}
+
 // Design tokens. White and black carry the page; azure is the single accent.
 :root {
   --bg: #f2f3f5;
@@ -18,8 +26,6 @@
   --plate: #0c0d10;
   --plate-fg: #fff;
   --rail-bg: rgba(255, 255, 255, 0.86);
-  --tile-bg: #0c0d10;
-  --tile-fg: #fff;
   --th-bg: #fff;
   --glass-a: rgba(255, 255, 255, 0.82);
   --glass-b: rgba(255, 255, 255, 0.5);
@@ -34,10 +40,13 @@
   --ink: #05070a;
   --amber: #ffb02e;
   --rail: 64px;
+  // Three voices: Saira for headlines, Inter for reading, Saira Condensed for small labels.
+  // The big "snake.tech" has its own font, a cut-down Archivo (tools/make-wordmark-font.py).
   --font-display: 'Saira Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-text: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-wordmark: 'Snake Wordmark', 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
   --font-label: 'Saira Condensed', 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-pixel: 'Pixelify Sans Variable', 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 // Black sections flip the same tokens. Set data-bs-theme="dark" on the section.
@@ -68,8 +77,6 @@ html[data-bs-theme='dark'] {
   --bg3: #050608;
   --home-glow: #1b2029;
   --rail-bg: rgba(13, 15, 19, 0.86);
-  --tile-bg: #f4f5f7;
-  --tile-fg: #0c0d10;
   --th-bg: #15181e;
   --glass-a: rgba(34, 39, 48, 0.82);
   --glass-b: rgba(20, 23, 29, 0.55);
