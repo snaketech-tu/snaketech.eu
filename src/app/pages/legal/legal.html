@@ -1,0 +1,44 @@
+<section class="sec legal">
+  <div class="container-xxl">
+    <a class="back lb" [routerLink]="i18n.home()">‹ {{ i18n.t().nfBack }}</a>
+    <span class="shead lb d-flex">snake.tech // {{ doc().title }}</span>
+    <h1>{{ doc().title }}</h1>
+
+    <div class="glass card-box">
+      <h2>{{ kind() === 'legal' ? i18n.t().legalProvider : i18n.t().legalController }}</h2>
+      @if (site.owner.name) {
+        <address>
+          {{ site.owner.name }}<br />
+          {{ site.owner.street }}<br />
+          {{ site.owner.city }}<br />
+          {{ site.owner.country }}
+        </address>
+      } @else {
+        <p class="pending">{{ doc().pending }}</p>
+      }
+      <p>
+        {{ i18n.t().legalContact }}:
+        @if (site.emailIsPlaceholder) {
+          <span class="pending">{{ i18n.t().legalMailPending }}</span>
+        } @else {
+          <a class="mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
+        }
+      </p>
+    </div>
+
+    @for (section of doc().sections; track section.heading) {
+      <h2>{{ section.heading }}</h2>
+      @for (paragraph of section.paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    }
+
+    <p class="other">
+      <a
+        class="mail"
+        [routerLink]="i18n.path({ kind: kind() === 'legal' ? 'privacy' : 'legal' })"
+        >{{ kind() === 'legal' ? i18n.t().privacy : i18n.t().legalNotice }}</a
+      >
+    </p>
+  </div>
+</section>

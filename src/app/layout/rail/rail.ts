@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../core/i18n';
 import { Nav, SectionId } from '../../core/nav';
 import { SITE } from '../../core/site';
+import { Lang } from '../../core/texts';
+import { store } from '../../core/store';
 
 interface RailItem {
   id: SectionId;
@@ -22,6 +24,16 @@ export class Rail {
   protected readonly i18n = inject(I18n);
   protected readonly nav = inject(Nav);
   protected readonly site = SITE;
+
+  /** On the home page the language switch keeps the section in view. */
+  protected readonly fragment = computed(() =>
+    this.i18n.page().kind === 'home' ? this.nav.section() : undefined,
+  );
+
+  /** A language picked by hand wins over the browser language on later visits. */
+  protected remember(lang: Lang): void {
+    store.set('lang', lang);
+  }
 
   protected readonly items: readonly RailItem[] = [
     { id: 'home', label: 'nHome', icon: 'M3 11l9-8 9 8v9h-6v-6H9v6H3z' },

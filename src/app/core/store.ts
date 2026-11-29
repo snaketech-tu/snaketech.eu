@@ -1,0 +1,22 @@
+/**
+ * Small values kept in the browser between visits (language, theme, pet count).
+ * Nothing here leaves the device. All access is guarded: storage can be blocked or absent.
+ */
+const PREFIX = 'st-';
+
+export const store = {
+  get(key: string): string | null {
+    try {
+      return localStorage.getItem(PREFIX + key);
+    } catch {
+      return null;
+    }
+  },
+  set(key: string, value: string): void {
+    try {
+      localStorage.setItem(PREFIX + key, value);
+    } catch {
+      // storage unavailable: the value just lasts for this visit
+    }
+  },
+};

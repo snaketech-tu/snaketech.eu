@@ -57,46 +57,37 @@
               <dt>{{ i18n.t().contextLabel }}</dt>
               <dd>{{ i18n.t().context[project().context] }}</dd>
             </div>
-            <div>
-              <dt>Code</dt>
-              <dd>
-                @if (project().repo; as repo) {
-                  <a class="ext" [href]="repo" target="_blank" rel="noopener">GitHub ↗</a>
-                } @else {
-                  {{ i18n.t().code[project().status] }}
-                }
-              </dd>
-            </div>
             @if (project().stack; as stack) {
               <div>
                 <dt>Stack</dt>
                 <dd>{{ stack.join(' · ') }}</dd>
               </div>
             }
+            @if (stats()?.release; as release) {
+              <div>
+                <dt>Release</dt>
+                <dd>{{ release }}</dd>
+              </div>
+            }
           </dl>
 
-          <p class="pdesc">
-            {{ description() }}
-            @if (project().status === 'locked' && !project().description) {
-              <span class="redact" aria-hidden="true">{{ i18n.t().redacted }}</span>
-            }
-          </p>
+          <p class="pdesc">{{ project().description[i18n.lang()] }}</p>
 
           <div class="d-flex flex-wrap gap-3 mt-4">
+            <a
+              class="btn btn-primary btn-slant"
+              [routerLink]="i18n.path({ kind: 'project', id: project().id })"
+              ><span>{{ i18n.t().details }}</span></a
+            >
             @if (project().website; as website) {
-              <a class="btn btn-primary btn-slant" [href]="website" target="_blank" rel="noopener"
-                ><span>{{ i18n.t().website }}</span></a
+              <a class="btn btn-ghost btn-slant" [href]="website" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().website }} ↗</span></a
+              >
+            } @else if (project().repo; as repo) {
+              <a class="btn btn-ghost btn-slant" [href]="repo" target="_blank" rel="noopener"
+                ><span>GitHub ↗</span></a
               >
             }
-            <a
-              class="btn btn-slant"
-              [class.btn-primary]="!project().website"
-              [class.btn-ghost]="!!project().website"
-              [href]="site.github"
-              target="_blank"
-              rel="noopener"
-              ><span>{{ i18n.t().all }}</span></a
-            >
           </div>
         </div>
       </div>
@@ -104,11 +95,15 @@
       <div class="col-lg">
         <div class="pvis" [class.out]="leaving()">
           <div class="kframe" data-bs-theme="dark">
-            <canvas #keyart aria-hidden="true" [class.dim]="!!project().screenshot"></canvas>
-            @if (project().screenshot; as shot) {
+            <app-key-art class="art" [art]="project().art" [class.dim]="!!shot()" />
+            @if (shot(); as shot) {
               <img
                 class="shot"
                 [src]="shot.src"
+                [attr.srcset]="
+                  shot.small ? shot.small + ' 720w, ' + shot.src + ' ' + shot.width + 'w' : null
+                "
+                sizes="(max-width: 991.98px) 90vw, 560px"
                 [width]="shot.width"
                 [height]="shot.height"
                 [alt]="shot.alt[i18n.lang()]"
@@ -122,7 +117,7 @@
               ><span>LV {{ number() }}</span></span
             >
             @if (project().status === 'locked') {
-              @if (project().screenshot) {
+              @if (shot()) {
                 <span class="tag lb">{{ i18n.t().codePrivate }}</span>
               } @else {
                 <div class="lock">LOCKED</div>

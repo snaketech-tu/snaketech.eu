@@ -1,0 +1,199 @@
+<section class="sec page">
+  <div class="container-xxl">
+    <a class="back lb" [attr.href]="nav.href('projects')" (click)="nav.go($event, 'projects')"
+      >‹ {{ i18n.t().allProjects }}</a
+    >
+
+    @if (project(); as p) {
+      <div class="row gx-lg-5 gy-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="shead lb">{{ i18n.t().nProj }} // LV {{ number() }}</span>
+          <h1>{{ p.name }}</h1>
+          <div class="rule"></div>
+          <p class="intro">{{ p.description[i18n.lang()] }}</p>
+
+          <dl class="attrs">
+            <div>
+              <dt>Status</dt>
+              <dd [class]="p.status">{{ i18n.t().status[p.status] }}</dd>
+            </div>
+            <div>
+              <dt>{{ i18n.t().contextLabel }}</dt>
+              <dd>{{ i18n.t().context[p.context] }}</dd>
+            </div>
+            @if (p.stack; as stack) {
+              <div>
+                <dt>Stack</dt>
+                <dd>{{ stack.join(' · ') }}</dd>
+              </div>
+            }
+            @if (stats(); as stats) {
+              @if (stats.release) {
+                <div>
+                  <dt>Release</dt>
+                  <dd>{{ stats.release }}</dd>
+                </div>
+              }
+              @if (stats.stars !== null) {
+                <div>
+                  <dt>GitHub</dt>
+                  <dd>★ {{ format(stats.stars) }}</dd>
+                </div>
+              }
+              @if (stats.downloads !== null) {
+                <div>
+                  <dt>Downloads</dt>
+                  <dd>{{ format(stats.downloads) }}</dd>
+                </div>
+              }
+            }
+          </dl>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            @if (p.website; as website) {
+              <a class="btn btn-primary btn-slant" [href]="website" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().website }} ↗</span></a
+              >
+            }
+            @if (p.demo; as demo) {
+              <a class="btn btn-primary btn-slant" [href]="demo" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().demo }} ↗</span></a
+              >
+            }
+            @if (p.repo; as repo) {
+              <a
+                class="btn btn-slant"
+                [class.btn-primary]="!p.website && !p.demo"
+                [class.btn-ghost]="!!p.website || !!p.demo"
+                [href]="repo"
+                target="_blank"
+                rel="noopener"
+                ><span>GitHub ↗</span></a
+              >
+            }
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="pvis">
+            <div class="kframe" data-bs-theme="dark">
+              <app-key-art class="art" [art]="p.art" [class.dim]="gallery().length > 0" />
+              @if (gallery()[0]; as shot) {
+                <button
+                  type="button"
+                  class="zoom"
+                  [attr.aria-label]="i18n.t().zoom"
+                  (click)="zoom(0)"
+                >
+                  <img
+                    [src]="shot.src"
+                    [attr.srcset]="
+                      shot.small ? shot.small + ' 720w, ' + shot.src + ' ' + shot.width + 'w' : null
+                    "
+                    sizes="(max-width: 991.98px) 90vw, 560px"
+                    [width]="shot.width"
+                    [height]="shot.height"
+                    [alt]="shot.alt[i18n.lang()]"
+                  />
+                </button>
+              } @else if (p.status === 'locked') {
+                <div class="lock">LOCKED</div>
+              } @else {
+                <span class="cap lb">{{ i18n.t().cap }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gx-lg-5 gy-4 body">
+        @if (p.about; as about) {
+          <div [class]="p.features ? 'col-lg-6' : 'col-lg-8'">
+            <h2 class="shead lb">{{ i18n.t().aboutProject }}</h2>
+            @for (paragraph of about[i18n.lang()]; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+        }
+        @if (p.features; as features) {
+          <div class="col-lg-6">
+            <h2 class="shead lb">{{ i18n.t().features }}</h2>
+            <ul class="feats">
+              @for (feature of features[i18n.lang()]; track $index) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      @if (gallery().length > 1) {
+        <h2 class="shead lb">{{ i18n.t().screenshots }}</h2>
+        <ul class="grid">
+          @for (shot of gallery(); track shot.src; let i = $index) {
+            <li>
+              <button
+                type="button"
+                class="thumb"
+                [attr.aria-label]="i18n.t().zoom"
+                (click)="zoom(i)"
+              >
+                <img
+                  [src]="shot.small ?? shot.src"
+                  [width]="shot.width"
+                  [height]="shot.height"
+                  [alt]="shot.alt[i18n.lang()]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      <nav class="pager lb" [attr.aria-label]="i18n.t().nProj">
+        <a [routerLink]="i18n.path({ kind: 'project', id: previous().id })"
+          >‹ {{ previous().name }}</a
+        >
+        <a [routerLink]="i18n.path({ kind: 'project', id: next().id })">{{ next().name }} ›</a>
+      </nav>
+
+      <dialog
+        #lightbox
+        class="lightbox"
+        (keydown)="onLightboxKey($event)"
+        (click)="onBackdrop($event)"
+      >
+        @if (zoomed(); as shot) {
+          <figure>
+            <img
+              [src]="shot.src"
+              [width]="shot.width"
+              [height]="shot.height"
+              [alt]="shot.alt[i18n.lang()]"
+            />
+            <figcaption>{{ shot.alt[i18n.lang()] }}</figcaption>
+          </figure>
+          <div class="ctl lb">
+            @if (gallery().length > 1) {
+              <button type="button" class="rb" [attr.aria-label]="i18n.t().back" (click)="step(-1)">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+              </button>
+              <span>{{ open() + 1 }} / {{ gallery().length }}</span>
+              <button type="button" class="rb" [attr.aria-label]="i18n.t().next" (click)="step(1)">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+              </button>
+            }
+            <button type="button" class="btn btn-primary btn-slant" (click)="close()">
+              <span>{{ i18n.t().close }}</span>
+            </button>
+          </div>
+        }
+      </dialog>
+    } @else {
+      <h1>404</h1>
+      <p class="intro">{{ i18n.t().noProject }}</p>
+    }
+  </div>
+</section>

@@ -33,8 +33,9 @@
 
   <div class="lang" role="group" [attr.aria-label]="i18n.t().language">
     <a
-      routerLink="/"
-      [fragment]="nav.active()"
+      [routerLink]="i18n.alternate('de')"
+      [fragment]="fragment()"
+      (click)="remember('de')"
       hreflang="de"
       lang="de"
       aria-label="Deutsch"
@@ -43,8 +44,9 @@
       >DE</a
     >
     <a
-      routerLink="/en"
-      [fragment]="nav.active()"
+      [routerLink]="i18n.alternate('en')"
+      [fragment]="fragment()"
+      (click)="remember('en')"
       hreflang="en"
       lang="en"
       aria-label="English"

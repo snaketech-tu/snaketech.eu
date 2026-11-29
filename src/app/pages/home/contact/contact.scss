@@ -49,6 +49,11 @@ h2 {
 
 footer {
   color: var(--muted);
+
+  a:hover {
+    color: var(--fg-strong);
+  }
+
   margin-top: 44px;
   gap: 12px;
   padding-block: 22px;

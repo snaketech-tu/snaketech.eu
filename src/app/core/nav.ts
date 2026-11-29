@@ -1,5 +1,6 @@
 import { DOCUMENT, Location } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { I18n } from './i18n';
 import { prefersReducedMotion } from './motion';
 
@@ -11,26 +12,41 @@ export type SectionId = (typeof SECTIONS)[number];
 export class Nav {
   private readonly doc = inject(DOCUMENT);
   private readonly location = inject(Location);
+  private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
 
-  readonly active = signal<SectionId>('home');
+  /** The home section in view. */
+  readonly section = signal<SectionId>('home');
+
+  /** The menu entry to highlight: the section in view, or "projects" on a project page. */
+  readonly active = computed<SectionId | null>(() => {
+    const kind = this.i18n.page().kind;
+    return kind === 'home' ? this.section() : kind === 'project' ? 'projects' : null;
+  });
 
   /** Real link target of a section, so links also work without JavaScript. */
   href(id: SectionId): string {
     return `${this.location.prepareExternalUrl(this.i18n.home())}#${id}`;
   }
 
-  go(event: Event, id: SectionId): void {
+  /** Scrolls to a section; from another page it first goes to the home page. */
+  go(event: Event | null, id: SectionId): void {
+    event?.preventDefault();
     const target = this.doc.getElementById(id);
-    if (!target) return; // not on the home page: let the link navigate
-    event.preventDefault();
-    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    if (target) {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    } else {
+      void this.router.navigate([this.i18n.home()], { fragment: id });
+    }
   }
 
   /** Called by the scroll spy. Keeps the #hash in step without adding history entries. */
   mark(id: SectionId): void {
-    if (this.active() === id && this.doc.location.hash === `#${id}`) return;
-    this.active.set(id);
+    if (this.section() === id && this.doc.location.hash === `#${id}`) return;
+    this.section.set(id);
     this.location.replaceState(`${this.i18n.home()}#${id}`, '', this.location.getState());
   }
 }

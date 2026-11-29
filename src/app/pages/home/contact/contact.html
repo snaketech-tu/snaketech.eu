@@ -20,7 +20,10 @@
 
     <footer class="lb d-flex flex-wrap justify-content-between">
       <span>© {{ year }} {{ site.brand }}</span>
-      <span>{{ i18n.t().legal }}</span>
+      <span>
+        <a [routerLink]="i18n.path({ kind: 'legal' })">{{ i18n.t().legalNotice }}</a> ·
+        <a [routerLink]="i18n.path({ kind: 'privacy' })">{{ i18n.t().privacy }}</a>
+      </span>
       <span>{{ i18n.t().made }}</span>
     </footer>
   </div>

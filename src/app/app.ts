@@ -1,9 +1,10 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, effect, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import { Component, afterNextRender, effect, inject } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
+import { findProject } from './core/projects';
+import { Seo } from './core/seo';
 import { SITE } from './core/site';
+import { store } from './core/store';
 import { Toast } from './core/toast';
 import { Rail } from './layout/rail/rail';
 
@@ -19,14 +20,40 @@ export class App {
   protected readonly site = SITE;
 
   constructor() {
-    const doc = inject(DOCUMENT);
-    const title = inject(Title);
-    const meta = inject(Meta);
+    const seo = inject(Seo);
+    const router = inject(Router);
+
+    // Head tags follow the page and the language.
     effect(() => {
       const t = this.i18n.t();
-      doc.documentElement.lang = this.i18n.lang();
-      title.setTitle(t.metaTitle);
-      meta.updateTag({ name: 'description', content: t.metaDescription });
+      const lang = this.i18n.lang();
+      const page = this.i18n.page();
+      const project = page.kind === 'project' ? findProject(page.id) : undefined;
+      const [title, description] = project
+        ? [`${project.name} · ${SITE.brand}`, project.description[lang]]
+        : page.kind === 'legal'
+          ? [`${t.legalNotice} · ${SITE.brand}`, t.metaDescription]
+          : page.kind === 'privacy'
+            ? [`${t.privacy} · ${SITE.brand}`, t.metaDescription]
+            : page.kind === 'home'
+              ? [t.metaTitle, t.metaDescription]
+              : [`${t.nfTitle} · ${SITE.brand}`, t.metaDescription];
+      seo.update({
+        title,
+        description,
+        lang,
+        page: page.kind === 'project' && !project ? { kind: 'notFound' } : page,
+      });
+    });
+
+    // First visit with a non-German browser: open the English version of the same page.
+    afterNextRender(() => {
+      const visitor = navigator.language?.toLowerCase() ?? 'de';
+      const isBot = navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent);
+      if (store.get('lang') || isBot || this.i18n.lang() !== 'de' || visitor.startsWith('de'))
+        return;
+      store.set('lang', 'en');
+      void router.navigateByUrl(this.i18n.alternate('en') + location.hash, { replaceUrl: true });
     });
   }
 }
