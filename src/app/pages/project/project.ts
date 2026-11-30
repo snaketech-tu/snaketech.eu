@@ -16,6 +16,7 @@ import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
 import { Seo } from '../../core/seo';
 import { statsFor } from '../../core/stats';
+import { Backdrop } from '../../shared/backdrop';
 import { KeyArtCanvas } from '../../shared/key-art';
 import { WindowFrame } from '../../shared/window-frame';
 
@@ -25,7 +26,7 @@ import { WindowFrame } from '../../shared/window-frame';
  */
 @Component({
   selector: 'app-project',
-  imports: [RouterLink, KeyArtCanvas, WindowFrame],
+  imports: [RouterLink, Backdrop, KeyArtCanvas, WindowFrame],
   templateUrl: './project.html',
   styleUrl: './project.scss',
 })
@@ -39,6 +40,10 @@ export class ProjectPage {
     () => PROJECTS[(this.index() - 1 + PROJECTS.length) % PROJECTS.length],
   );
   protected readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
+  /** Small print in the background, e.g. "snaketech.eu // Project 04 / 06". */
+  protected readonly tag = computed(
+    () => `snaketech.eu // Project ${two(this.index() + 1)} / ${two(PROJECTS.length)}`,
+  );
   protected readonly stats = computed(() => statsFor(this.project()?.repo));
   protected readonly gallery = computed(() => this.project()?.gallery ?? []);
   protected readonly title = computed(() => {
@@ -136,4 +141,8 @@ export class ProjectPage {
   protected format(value: number): string {
     return new Intl.NumberFormat(this.i18n.lang()).format(value);
   }
+}
+
+function two(value: number): string {
+  return String(value).padStart(2, '0');
 }

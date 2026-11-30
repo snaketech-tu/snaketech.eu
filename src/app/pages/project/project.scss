@@ -3,6 +3,8 @@
   padding-block: 96px 72px;
   background: linear-gradient(180deg, var(--bg2), var(--bg));
   scroll-snap-align: none;
+  // clip instead of hidden: the background shapes stay in view while the page scrolls
+  overflow: clip;
 }
 
 .back {
