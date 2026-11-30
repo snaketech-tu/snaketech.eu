@@ -186,6 +186,23 @@
         </ul>
       }
 
+      @if (faq().length) {
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 class="shead lb" id="faq-title">{{ i18n.t().faq }}</h2>
+          <div class="qs">
+            @for (item of faq(); track $index) {
+              <details>
+                <summary>
+                  <h3>{{ item.q[i18n.lang()] }}</h3>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
+                </summary>
+                <p>{{ item.a[i18n.lang()] }}</p>
+              </details>
+            }
+          </div>
+        </section>
+      }
+
       <nav class="pager lb" [attr.aria-label]="i18n.t().nProj">
         <a class="link-line" [routerLink]="i18n.path({ kind: 'project', id: previous().id })"
           >‹ {{ previous().name }}</a

@@ -1,13 +1,27 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FAQ } from '../../core/faq';
 import { I18n } from '../../core/i18n';
 import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
+import { Seo } from '../../core/seo';
 import { statsFor } from '../../core/stats';
 import { KeyArtCanvas } from '../../shared/key-art';
 import { WindowFrame } from '../../shared/window-frame';
 
-/** One project: what it is, what it does, links and a screenshot gallery with a lightbox. */
+/**
+ * One project: what it is, what it does, links, a screenshot gallery with a lightbox and
+ * frequently asked questions.
+ */
 @Component({
   selector: 'app-project',
   imports: [RouterLink, KeyArtCanvas, WindowFrame],
@@ -31,12 +45,24 @@ export class ProjectPage {
     return project ? windowTitle(project) : '';
   });
   protected readonly ratio = computed(() => windowRatio(this.gallery()[0]));
+  protected readonly faq = computed(() => FAQ[this.project()?.id ?? ''] ?? []);
 
   /** Index of the screenshot open in the lightbox. */
   protected readonly open = signal(0);
   protected readonly zoomed = computed(() => this.gallery()[this.open()]);
 
   private readonly lightbox = viewChild<ElementRef<HTMLDialogElement>>('lightbox');
+
+  constructor() {
+    // Search engines get the questions as structured data, in the language of the page.
+    const seo = inject(Seo);
+    effect(() => {
+      const page = this.i18n.page();
+      const lang = this.i18n.lang();
+      seo.faq(page.kind === 'project' ? this.faq() : null, lang, page);
+    });
+    inject(DestroyRef).onDestroy(() => seo.faq(null, this.i18n.lang(), this.i18n.page()));
+  }
 
   protected zoom(index: number): void {
     this.open.set(index);

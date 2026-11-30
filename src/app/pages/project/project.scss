@@ -146,6 +146,89 @@ h2.shead {
   }
 }
 
+// ---- questions and answers: one row each, the answer opens below its question ----
+.faq {
+  margin-top: 56px;
+}
+
+.qs {
+  max-width: 880px;
+  margin-top: 14px;
+  border-top: 1px solid var(--line2);
+}
+
+details {
+  border-bottom: 1px solid var(--line2);
+
+  p {
+    max-width: 68ch;
+    margin: 0;
+    padding: 0 44px 20px 26px;
+    color: var(--text2);
+  }
+
+  &[open] summary svg {
+    transform: rotate(180deg);
+  }
+}
+
+summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 4px 16px 26px;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // the same azure diamond as in the feature list
+  &::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 24px;
+    width: 9px;
+    height: 9px;
+    background: var(--azure);
+    transform: rotate(45deg);
+  }
+
+  h3 {
+    margin: 0;
+    font: 600 17px / 1.45 var(--font-text);
+    letter-spacing: 0;
+    color: var(--fg);
+  }
+
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2.2;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover h3 {
+    color: var(--fg-strong);
+  }
+
+  &:hover svg {
+    stroke: var(--azure-hi);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--azure-hi);
+    outline-offset: 2px;
+  }
+}
+
 .pager {
   display: flex;
   justify-content: space-between;

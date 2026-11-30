@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { Question } from './faq';
 import { Page, pathFor } from './paths';
 import { Project } from './projects';
 import { SITE } from './site';
@@ -75,8 +76,34 @@ export class Seo {
     this.link('alternate', 'x-default', indexed ? pageUrl(pathFor('de', page)) : null);
 
     this.structuredData(
+      'page',
       indexed ? graph({ title, description: summary, lang, page, project }) : null,
     );
+  }
+
+  /**
+   * Tells search engines about the questions and answers on a page. Called by the page that
+   * shows them; null removes the entry again.
+   */
+  faq(questions: readonly Question[] | null, lang: Lang, page: Page): void {
+    if (!questions?.length) {
+      this.structuredData('faq', null);
+      return;
+    }
+    const url = pageUrl(pathFor(lang, page));
+    this.structuredData('faq', [
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang,
+        isPartOf: { '@id': `${url}#page` },
+        mainEntity: questions.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q[lang],
+          acceptedAnswer: { '@type': 'Answer', text: a[lang] },
+        })),
+      },
+    ]);
   }
 
   /** Creates, updates or (with href null) removes a <link> in the head. */
@@ -96,9 +123,10 @@ export class Seo {
     el.setAttribute('href', href);
   }
 
-  /** Writes the page's JSON-LD block into the head, or removes it. */
-  private structuredData(items: object[] | null): void {
-    let el = this.doc.head.querySelector<HTMLScriptElement>('script[type="application/ld+json"]');
+  /** Writes one of the JSON-LD blocks in the head, or removes it. */
+  private structuredData(kind: 'page' | 'faq', items: object[] | null): void {
+    const selector = `script[type="application/ld+json"][data-kind="${kind}"]`;
+    let el = this.doc.head.querySelector<HTMLScriptElement>(selector);
     if (!items) {
       el?.remove();
       return;
@@ -106,6 +134,7 @@ export class Seo {
     if (!el) {
       el = this.doc.createElement('script');
       el.setAttribute('type', 'application/ld+json');
+      el.setAttribute('data-kind', kind);
       this.doc.head.appendChild(el);
     }
     // "<" is escaped so that no text can ever close the script element

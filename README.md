@@ -20,6 +20,7 @@ Node 22 or newer.
 | What                                              | Where                                                   |
 | ------------------------------------------------- | ------------------------------------------------------- |
 | Projects shown in the selector                    | `src/app/core/projects.ts`                              |
+| FAQ of each project                               | `src/app/core/faq.ts`                                   |
 | All texts, German and English                     | `src/app/core/texts.ts`                                 |
 | Contact address, owner, "under construction" chip | `src/app/core/site.ts`                                  |
 | Project screenshots                               | `public/projects/`                                      |
@@ -28,7 +29,7 @@ Node 22 or newer.
 | Titles, descriptions and data for search engines  | `src/app/core/seo.ts`                                   |
 | The cat                                           | `src/app/shared/pixel-cat.ts`                           |
 
-To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button.
+To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. Every project also needs its questions and answers in `src/app/core/faq.ts`; they are shown at the bottom of its page and passed to search engines.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 
