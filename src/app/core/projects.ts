@@ -32,6 +32,8 @@ export interface Project {
   art: KeyArt;
   status: ProjectStatus;
   context: ProjectContext;
+  /** What it is in a few words. Shown in the browser title and in search results. */
+  tagline: Text;
   /** One or two sentences for the selector. */
   description: Text;
   /** Longer paragraphs for the project page. */
@@ -79,6 +81,10 @@ export const PROJECTS: readonly Project[] = [
     context: 'side',
     website: 'https://chronosapp.eu',
     webApp: true,
+    tagline: {
+      de: 'Auftragsverwaltung für Künstler und Freelancer',
+      en: 'Commission management for artists and freelancers',
+    },
     description: {
       de: 'Für Künstler, die Aufträge annehmen, und alle Freelancer mit Kunden. Eine Seite, auf der Kunden anfragen, den Fortschritt verfolgen und direkt bezahlen. Dahinter halten Board und Timer jedes Werk und jede Stunde in Ordnung.',
       en: 'For artists who take commissions and every freelancer with clients. One page where clients request, follow the progress and pay directly. Behind it, a board and a timer keep every piece and every hour in order.',
@@ -150,6 +156,10 @@ export const PROJECTS: readonly Project[] = [
     download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
     website: 'https://snaketech-tu.github.io/hdrshot/',
     stack: ['Rust'],
+    tagline: {
+      de: 'Werkzeug für HDR-Screenshots',
+      en: 'HDR screenshot tool',
+    },
     description: {
       de: 'HDR-Screenshots, die überall richtig aussehen. Konvertiert außerdem die HDR-Bilder, die du schon hast.',
       en: 'HDR screenshots that look right everywhere. Also converts the HDR images you already have.',
@@ -211,6 +221,10 @@ export const PROJECTS: readonly Project[] = [
     download: 'https://github.com/snaketech-tu/kubri/releases/latest',
     demo: 'https://snaketech-tu.github.io/kubri/demo/',
     stack: ['Rust', 'Tauri', 'Svelte'],
+    tagline: {
+      de: 'Kubernetes-GUI für Desktop und Browser',
+      en: 'Kubernetes GUI for desktop and browser',
+    },
     description: {
       de: 'Eine schnelle, hübsche und einfache Kubernetes-Oberfläche für Desktop und Browser, mit allen Funktionen von k9s.',
       en: 'A fast, pretty and simple Kubernetes GUI for desktop and browser, with every k9s feature.',
@@ -313,6 +327,10 @@ export const PROJECTS: readonly Project[] = [
     repo: 'https://github.com/snaketech-tu/immersive-chat',
     download: 'https://github.com/snaketech-tu/immersive-chat/releases/latest',
     stack: ['Rust', 'Tauri'],
+    tagline: {
+      de: 'Stream-Chat als Overlay im Spiel',
+      en: 'Stream chat overlay for games',
+    },
     description: {
       de: 'Der Chat von Twitch, YouTube und Kick als durchsichtiges Overlay direkt über dem Spiel. Nur du siehst es, und per Hotkey antwortest du, ohne das Spiel zu verlassen.',
       en: 'Twitch, YouTube and Kick chat as a see-through overlay right on top of your game. Only you can see it, and a hotkey lets you reply without leaving the game.',
@@ -383,6 +401,10 @@ export const PROJECTS: readonly Project[] = [
     repo: 'https://github.com/snaketech-tu/stackline',
     download: 'https://github.com/snaketech-tu/stackline/releases/latest',
     stack: ['Rust', 'Tauri', 'Svelte'],
+    tagline: {
+      de: 'Dashboard für Docker Swarm und Compose',
+      en: 'Dashboard for Docker Swarm and Compose',
+    },
     description: {
       de: 'Ein Dashboard für Docker Swarm und Compose, das nur liest und nichts verändert, mit Logs, die Stacktraces zusammenhalten.',
       en: 'A dashboard for Docker Swarm and Compose that only reads and changes nothing, with logs that keep stack traces together.',
@@ -424,6 +446,10 @@ export const PROJECTS: readonly Project[] = [
     status: 'locked',
     context: 'work',
     stack: ['Spring Framework', 'Kubernetes', 'Docker'],
+    tagline: {
+      de: 'Mein Job mit Spring, Kubernetes und Docker',
+      en: 'My day job with Spring, Kubernetes and Docker',
+    },
     description: {
       de: 'Mein Job: ein B2B-Shop auf Basis des Spring Framework, betrieben mit Kubernetes und Docker. Der Code gehört meinem Arbeitgeber und bleibt privat.',
       en: 'My day job: a B2B shop built on the Spring Framework and run with Kubernetes and Docker. The code belongs to my employer and stays private.',

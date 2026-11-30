@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n';
@@ -17,6 +18,7 @@ import { WindowFrame } from '../../../shared/window-frame';
 })
 export class Projects {
   protected readonly i18n = inject(I18n);
+  private readonly location = inject(Location);
   protected readonly site = SITE;
   protected readonly projects = PROJECTS;
 
@@ -34,7 +36,7 @@ export class Projects {
   protected readonly title = computed(() => windowTitle(this.project()));
   protected readonly ratio = computed(() => windowRatio(this.shot()));
 
-  private readonly thumbs = viewChildren<ElementRef<HTMLButtonElement>>('thumb');
+  private readonly thumbs = viewChildren<ElementRef<HTMLAnchorElement>>('thumb');
   private swapTimer?: ReturnType<typeof setTimeout>;
 
   protected show(index: number): void {
@@ -50,6 +52,22 @@ export class Projects {
       this.shown.set(next);
       this.leaving.set(false);
     }, 260);
+  }
+
+  /** Address of a project's page, as a plain link target. */
+  protected href(id: string): string {
+    return this.location.prepareExternalUrl(this.i18n.path({ kind: 'project', id }));
+  }
+
+  /**
+   * A thumb is a link to the project's page. A plain click or tap selects the project
+   * instead; with Ctrl, Shift or the middle button the link opens as usual.
+   */
+  protected pick(event: MouseEvent, index: number): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    this.show(index);
   }
 
   /** Arrow keys move through the thumb list. */

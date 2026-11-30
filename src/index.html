@@ -8,6 +8,51 @@
     <meta name="theme-color" content="#f2f3f5" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <style>
+      /* System fonts fitted to the web fonts, shown until those load (see _fonts.scss). */
+      @font-face {
+        font-family: 'Inter Fallback';
+        font-weight: 100 900;
+        src: local('Arial'), local('Roboto'), local('Helvetica Neue'), local('Liberation Sans');
+        size-adjust: 106.6%;
+        ascent-override: 90.9%;
+        descent-override: 22.6%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Saira Fallback';
+        font-weight: 100 900;
+        src:
+          local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
+          local('Helvetica Neue Bold'), local('Liberation Sans Bold'), local('Arial');
+        size-adjust: 100.2%;
+        ascent-override: 113.3%;
+        descent-override: 43.8%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Saira Condensed Fallback';
+        font-weight: 100 900;
+        src: local('Arial'), local('Roboto'), local('Helvetica Neue'), local('Liberation Sans');
+        size-adjust: 70.3%;
+        ascent-override: 161.4%;
+        descent-override: 62.4%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Snake Wordmark Fallback';
+        font-weight: 100 900;
+        src:
+          local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
+          local('Helvetica Neue Bold'), local('Liberation Sans Bold'), local('Arial');
+        size-adjust: 140.5%;
+        ascent-override: 62.5%;
+        descent-override: 15%;
+        line-gap-override: 0%;
+      }
+    </style>
     <script>
       // Applies the saved design before the first paint.
       try {

@@ -24,9 +24,11 @@ Node 22 or newer.
 | Contact address, owner, "under construction" chip | `src/app/core/site.ts`                                  |
 | Project screenshots                               | `public/projects/`                                      |
 | Colours and fonts                                 | `src/styles/_tokens.scss`, `src/styles/_bootstrap.scss` |
+| Font files and their stand-ins                    | `src/styles/_fonts.scss`, `src/index.html`              |
+| Titles, descriptions and data for search engines  | `src/app/core/seo.ts`                                   |
 | The cat                                           | `src/app/shared/pixel-cat.ts`                           |
 
-To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name.
+To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 
@@ -40,11 +42,21 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
 - **Cursor ring** for mouse users: `src/app/layout/cursor/cursor.ts`. It is off on touch screens and with reduced motion.
 
+## Speed and search engines
+
+- **Bootstrap is cut down** to what the site uses (`src/styles/_bootstrap.scss`). A Bootstrap class that does nothing is probably not in the lists there yet.
+- **Fonts**: only the Latin files are bundled. Until a web font has loaded, a system font fitted to its size stands in, so the text does not jump (`src/index.html`; numbers from `python3 tools/font-fallbacks.py`, to be run again when a font or its weight changes).
+- **Each page loads only its own script.** The routes in `src/app/app.routes.ts` load their page on demand; the others follow in the background.
+- **Links end with a slash**, because GitHub Pages serves every page as a folder and would otherwise redirect each click.
+- **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
+- **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former German paths.
+- **Icons** for phones (`public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from `public/favicon.svg` with `tools/make-icons.mjs`.
+
 ## Deploy
 
 Every push to `main` builds the site and publishes it through `.github/workflows/deploy.yml`. In the repository settings, Pages must use the source "GitHub Actions".
 
-The same workflow has a second job, `check`, with ESLint and Lighthouse (settings in `lighthouserc.json`). It reports problems but does not hold back a deploy; the Lighthouse reports are attached to the workflow run.
+The same workflow has a second job, `check`, with ESLint and Lighthouse (settings in `lighthouserc.json`). It reports problems but does not hold back a deploy; the Lighthouse reports are attached to the workflow run. Lighthouse there measures a slow phone, so its performance score is lower than on a desktop.
 
 GitHub Pages has no server, so `tools/postbuild.mjs` copies the client-side app shell to `404.html`. Unknown URLs then load the app and show its "not found" page.
 

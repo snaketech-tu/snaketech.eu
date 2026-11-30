@@ -1,5 +1,6 @@
-// Bootstrap, themed for snake.tech and reduced to the parts the site uses:
-// reboot, containers, grid, buttons, helpers and the utility classes.
+// Bootstrap, themed for snake.tech and reduced to the parts the site uses: reboot,
+// containers, the grid from "lg" up, the primary button and a handful of utility classes.
+// Using a Bootstrap class that is missing here? Add its group to the lists below.
 
 // The accent. Canvas drawing uses the same value from src/app/core/theme.ts.
 $primary: #2fa8ff;
@@ -10,16 +11,17 @@ $body-color: #0c0d10;
 $body-bg-dark: #0a0b0d;
 $body-color-dark: #f4f5f7;
 
+// Only these colours get button styles and --bs-* variables.
+$theme-colors: (
+  'primary': $primary,
+  'light': $light,
+  'dark': $dark,
+);
+
 $enable-rounded: false;
 $enable-shadows: false;
 
-$font-family-sans-serif:
-  'Inter Variable',
-  ui-sans-serif,
-  system-ui,
-  -apple-system,
-  'Segoe UI',
-  sans-serif;
+$font-family-sans-serif: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
 $font-family-monospace: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 $line-height-base: 1.6;
 $headings-font-weight: 800;
@@ -43,10 +45,18 @@ $container-max-widths: (
 @import 'bootstrap/scss/maps';
 @import 'bootstrap/scss/mixins';
 @import 'bootstrap/scss/utilities';
+
+// The utility classes in use: d-flex, flex-wrap, justify-content-*, align-items-*,
+// order-*, mt-* and gap-*.
+$utilities: map-get-multiple(
+  $utilities,
+  ('display', 'flex-wrap', 'justify-content', 'align-items', 'order', 'margin-top', 'gap')
+);
+
 @import 'bootstrap/scss/root';
 @import 'bootstrap/scss/reboot';
 @import 'bootstrap/scss/containers';
 @import 'bootstrap/scss/grid';
 @import 'bootstrap/scss/buttons';
-@import 'bootstrap/scss/helpers';
+@import 'bootstrap/scss/helpers/visually-hidden';
 @import 'bootstrap/scss/utilities/api';

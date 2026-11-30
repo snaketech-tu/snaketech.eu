@@ -1,10 +1,13 @@
+import { TrailingSlashPathLocationStrategy, LocationStrategy } from '@angular/common';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration } from '@angular/platform-browser';
 import {
   ActivatedRouteSnapshot,
+  PreloadAllModules,
   RouteReuseStrategy,
   provideRouter,
   withInMemoryScrolling,
+  withPreloading,
   withViewTransitions,
 } from '@angular/router';
 import { routes } from './app.routes';
@@ -24,6 +27,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      // The other pages' code is fetched in the background, so opening them is instant.
+      withPreloading(PreloadAllModules),
       // A new page fades in (see _base.scss). Switching the language keeps the page as it is.
       withViewTransitions({
         skipInitialTransition: true,
@@ -33,6 +38,9 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     { provide: RouteReuseStrategy, useClass: KeyedRouteReuseStrategy },
+    // GitHub Pages serves every page as a folder. Links ending in "/" reach it directly;
+    // without it each one would first be redirected.
+    { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
     provideClientHydration(),
   ],
 };

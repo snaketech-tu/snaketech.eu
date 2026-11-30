@@ -48,22 +48,24 @@ export class HomePage {
    */
   private revealOnScroll(sections: HTMLElement[], destroyRef: DestroyRef): void {
     if (prefersReducedMotion()) return;
-    const seen = (section: Element) => section.classList.add('seen');
-    for (const section of sections) {
-      const box = section.getBoundingClientRect();
-      if (box.top < innerHeight && box.bottom > 0) seen(section);
-    }
     const root = document.documentElement;
-    root.classList.add('reveal');
+    // The observer's first report says what is on screen right now, without the page having
+    // to measure anything itself. Only after it are the unseen parts hidden.
+    let started = false;
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          seen(entry.target);
+          const visible = started ? entry.intersectionRatio >= 0.3 : entry.isIntersecting;
+          if (!visible) continue;
+          entry.target.classList.add('seen');
           observer.unobserve(entry.target);
         }
+        if (!started) {
+          started = true;
+          root.classList.add('reveal');
+        }
       },
-      { threshold: 0.3 },
+      { threshold: [0, 0.3] },
     );
     sections.forEach((section) => observer.observe(section));
     destroyRef.onDestroy(() => {

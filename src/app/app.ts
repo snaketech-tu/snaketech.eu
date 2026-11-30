@@ -32,11 +32,11 @@ export class App {
       const page = this.i18n.page();
       const project = page.kind === 'project' ? findProject(page.id) : undefined;
       const [title, description] = project
-        ? [`${project.name} · ${SITE.brand}`, project.description[lang]]
+        ? [`${project.name} · ${project.tagline[lang]} · ${SITE.brand}`, project.description[lang]]
         : page.kind === 'legal'
-          ? [`${t.legalNotice} · ${SITE.brand}`, t.metaDescription]
+          ? [`${t.legalNotice} · ${SITE.brand}`, t.metaLegal]
           : page.kind === 'privacy'
-            ? [`${t.privacy} · ${SITE.brand}`, t.metaDescription]
+            ? [`${t.privacy} · ${SITE.brand}`, t.metaPrivacy]
             : page.kind === 'home'
               ? [t.metaTitle, t.metaDescription]
               : [`${t.nfTitle} · ${SITE.brand}`, t.metaDescription];
@@ -45,6 +45,7 @@ export class App {
         description,
         lang,
         page: page.kind === 'project' && !project ? { kind: 'notFound' } : page,
+        project,
       });
     });
 

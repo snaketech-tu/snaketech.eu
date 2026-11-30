@@ -1,9 +1,12 @@
 export type Lang = 'de' | 'en';
 
 const de = {
-  metaTitle: 'snake.tech · Senior Software Engineer',
+  metaTitle: 'snake.tech · Senior Software Engineer · Spring, Kubernetes, Docker',
   metaDescription:
     'Portfolio von snake.tech: Senior Software Engineer für Spring Boot, Docker und Kubernetes. In der Freizeit Software, die anderen hilft.',
+  metaLegal: 'Impressum von snake.tech: wer diese Website betreibt und wie man Kontakt aufnimmt.',
+  metaPrivacy:
+    'Datenschutzerklärung von snake.tech: welche Daten beim Besuch dieser Website anfallen und was mit ihnen geschieht.',
   note: 'Im Aufbau · Impressum und E-Mail fehlen noch',
   menu: 'Hauptmenü',
   language: 'Sprache',
@@ -92,9 +95,12 @@ const de = {
 export type Texts = typeof de;
 
 const en: Texts = {
-  metaTitle: 'snake.tech · Senior Software Engineer',
+  metaTitle: 'snake.tech · Senior Software Engineer · Spring, Kubernetes, Docker',
   metaDescription:
     'Portfolio of snake.tech: senior software engineer for Spring Boot, Docker and Kubernetes. Software that helps others in my free time.',
+  metaLegal: 'Legal notice of snake.tech: who runs this website and how to get in touch.',
+  metaPrivacy:
+    'Privacy policy of snake.tech: which data a visit to this website involves and what happens to it.',
   note: 'Under construction · legal details and e-mail still missing',
   menu: 'Main menu',
   language: 'Language',

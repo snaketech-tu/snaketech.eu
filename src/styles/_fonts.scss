@@ -1,0 +1,73 @@
+// The web fonts, self-hosted from the Fontsource packages. Only the Latin files are listed:
+// the site is German and English, so the Cyrillic, Greek and Vietnamese files and the old
+// .woff copies would only make the stylesheet and the deploy bigger.
+
+$latin:
+  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+  U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+$latin-ext:
+  U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+  U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+  U+A720-A7FF;
+
+@mixin face($family, $weight, $file, $format: 'woff2') {
+  @each $subset, $range in (latin-ext: $latin-ext, latin: $latin) {
+    @font-face {
+      font-family: $family;
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+      src: url('#{str-replace-subset($file, $subset)}') format($format);
+      unicode-range: $range;
+    }
+  }
+}
+
+// "…/inter-SUBSET-wght-normal.woff2" with the subset filled in
+@function str-replace-subset($file, $subset) {
+  $at: str-index($file, 'SUBSET');
+  @return str-slice($file, 1, $at - 1) + $subset + str-slice($file, $at + 6);
+}
+
+@include face(
+  'Inter Variable',
+  100 900,
+  '@fontsource-variable/inter/files/inter-SUBSET-wght-normal.woff2',
+  'woff2-variations'
+);
+@include face(
+  'Saira Variable',
+  100 900,
+  '@fontsource-variable/saira/files/saira-SUBSET-wght-normal.woff2',
+  'woff2-variations'
+);
+@include face(
+  'Saira Condensed',
+  600,
+  '@fontsource/saira-condensed/files/saira-condensed-SUBSET-600-normal.woff2'
+);
+@include face(
+  'Saira Condensed',
+  700,
+  '@fontsource/saira-condensed/files/saira-condensed-SUBSET-700-normal.woff2'
+);
+@include face(
+  'JetBrains Mono Variable',
+  100 800,
+  '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-SUBSET-wght-normal.woff2',
+  'woff2-variations'
+);
+
+@font-face {
+  font-family: 'Snake Wordmark';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./fonts/wordmark.woff2') format('woff2');
+}
+
+// Stand-ins shown until a web font has loaded: the fonts named "… Fallback" in _tokens.scss.
+// Each is a system font stretched to the width and line height of the web font it replaces,
+// so the text does not jump when the real font arrives. They are defined in src/index.html,
+// not here, because the first paint happens before this stylesheet has loaded. The numbers
+// come from tools/font-fallbacks.py.

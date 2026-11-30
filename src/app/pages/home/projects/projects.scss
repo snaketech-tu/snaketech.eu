@@ -111,7 +111,7 @@
   }
 
   // selected: a little larger, with an azure marker at the edge of the list
-  &[aria-pressed='true'] {
+  &[aria-current='true'] {
     transform: scale(1.16);
     filter: drop-shadow(0 6px 12px var(--shadow));
 
@@ -305,7 +305,7 @@
   }
 
   // the list lies flat here, so the marker sits under the icon
-  .th[aria-pressed='true']::after {
+  .th[aria-current='true']::after {
     left: 50%;
     top: auto;
     bottom: -9px;

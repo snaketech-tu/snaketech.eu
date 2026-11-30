@@ -1,11 +1,3 @@
-@font-face {
-  font-family: 'Snake Wordmark';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url('./fonts/wordmark.woff2') format('woff2');
-}
-
 // Design tokens. White and black carry the page; azure is the single accent.
 :root {
   --bg: #f2f3f5;
@@ -41,10 +33,12 @@
   --rail: 64px;
   // Three voices: Saira for headlines, Inter for reading, Saira Condensed for small labels.
   // The big "snake.tech" has its own font, a cut-down Archivo (tools/make-wordmark-font.py).
-  --font-display: 'Saira Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-text: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-wordmark: 'Snake Wordmark', 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-label: 'Saira Condensed', 'Saira Variable', ui-sans-serif, system-ui, sans-serif;
+  // The "… Fallback" names are system fonts fitted to the web font's size, see _fonts.scss.
+  --font-display: 'Saira Variable', 'Saira Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-text: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark:
+    'Snake Wordmark', 'Snake Wordmark Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-label: 'Saira Condensed', 'Saira Condensed Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 

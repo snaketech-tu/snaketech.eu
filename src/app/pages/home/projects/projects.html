@@ -14,20 +14,22 @@
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" /></svg>
           </button>
           @for (p of projects; track p.id; let i = $index) {
-            <button
+            <!-- A real link to the project page, so search engines find every project.
+                 A plain click only selects the project here; "Details" opens the page. -->
+            <a
               #thumb
-              type="button"
               class="th"
-              [attr.aria-pressed]="selected() === i"
+              [attr.href]="href(p.id)"
+              [attr.aria-current]="selected() === i ? 'true' : null"
               [attr.aria-label]="p.name"
-              (click)="show(i)"
+              (click)="pick($event, i)"
             >
               @if (p.icon; as icon) {
                 <img [src]="icon" alt="" width="34" height="34" loading="lazy" decoding="async" />
               } @else {
                 {{ p.name[0] }}
               }
-            </button>
+            </a>
           }
           <button
             type="button"
