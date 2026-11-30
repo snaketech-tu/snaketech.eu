@@ -50,6 +50,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Each page loads only its own script.** The routes in `src/app/app.routes.ts` load their page on demand; the others follow in the background.
 - **Links end with a slash**, because GitHub Pages serves every page as a folder and would otherwise redirect each click.
 - **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
+- **Share cards**: the picture a chat or social network shows next to a link. The home card has the logo and the name; every project page has its own card with icon, name, tagline and first screenshot, in both languages. They are files in `public/share/`, drawn by `node tools/make-share-cards.mjs` (the file explains how to run it). Run it again when a project is added or its name, tagline, icon or first screenshot changes; the build stops with a hint if a page has no card.
 - **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses.
 - **Icons** for phones (`public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from `public/favicon.svg` with `tools/make-icons.mjs`.
 

@@ -64,10 +64,16 @@ export class Seo {
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:locale', content: LOCALES[lang] });
     this.meta.updateTag({ property: 'og:locale:alternate', content: LOCALES[OTHER[lang]] });
-    this.meta.updateTag({ property: 'og:image', content: absolute('og.jpg') });
+    // the share card: one per project and language, the home card everywhere else
+    // (drawn by tools/make-share-cards.mjs)
+    const card = project ? `share/${lang}/${project.id}.jpg` : 'share/home.jpg';
+    this.meta.updateTag({ property: 'og:image', content: absolute(card) });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
-    this.meta.updateTag({ property: 'og:image:alt', content: TEXTS[lang].metaTitle });
+    this.meta.updateTag({
+      property: 'og:image:alt',
+      content: project ? title : TEXTS[lang].metaTitle,
+    });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
     this.link('canonical', null, indexed ? url : null);

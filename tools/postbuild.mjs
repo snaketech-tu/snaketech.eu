@@ -5,7 +5,7 @@
 // 3. Replace the pages of former addresses (English below /en, German words) with redirect
 //    pages that also tell search engines where the page lives now.
 // 4. Give the preload links of each page's script a low priority, so they never hold up
-//    the first paint.
+//    the first paint, and check that the share card each page names exists.
 import { execFileSync } from 'node:child_process';
 import { access, readFile, writeFile } from 'node:fs/promises';
 
@@ -80,6 +80,13 @@ try {
   for (const path of pages) {
     const file = new URL(`.${slash(path)}index.html`, browser);
     const html = await readFile(file, 'utf8');
+    // every page names its share card; a new project needs one drawn first
+    const card = html.match(/property="og:image" content="([^"]+)"/)?.[1]?.replace(`${SITE}/`, '');
+    if (card) {
+      await access(new URL(card, browser)).catch(() => {
+        throw new Error(`${path} has no share card (${card}). Run tools/make-share-cards.mjs.`);
+      });
+    }
     await writeFile(
       file,
       html.replaceAll(
