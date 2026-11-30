@@ -75,6 +75,9 @@ try {
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
   );
 
+  // The base path is "/" on the custom domain and "/<repo>/" on github.io.
+  const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
+
   // The build adds <link rel="modulepreload"> for the script of each page. Fetching it early
   // is right, but text and layout come first: the page is already readable without it.
   for (const path of pages) {
@@ -87,6 +90,17 @@ try {
         throw new Error(`${path} has no share card (${card}). Run tools/make-share-cards.mjs.`);
       });
     }
+    // every picture a page shows has to exist, e.g. the icon and screenshots of a new project
+    const pictures = [...html.matchAll(/<(?:img|source)\b[^>]*>/g)]
+      .flatMap(([tag]) => [...tag.matchAll(/\s(?:src|srcset)="([^"]+)"/g)])
+      .flatMap((match) => match[1].split(',').map((entry) => entry.trim().split(/\s+/)[0]))
+      .filter((src) => src && !/^(?:[a-z]+:|\/\/|#)/i.test(src));
+    for (const src of new Set(pictures)) {
+      const local = src.startsWith('/') ? src.slice(base.length + 1) : src;
+      await access(new URL(local, browser)).catch(() => {
+        throw new Error(`${path} shows a picture that does not exist: ${src}`);
+      });
+    }
     await writeFile(
       file,
       html.replaceAll(
@@ -96,8 +110,7 @@ try {
     );
   }
 
-  // Redirect pages. The base path is "/" on the custom domain and "/<repo>/" on github.io.
-  const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
+  // Redirect pages, with the same base path.
   for (const path of redirects) {
     const to = slash(target(path));
     await writeFile(

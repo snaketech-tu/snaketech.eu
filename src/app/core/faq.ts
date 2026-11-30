@@ -1,3 +1,4 @@
+import { Project } from './projects';
 import { Lang } from './texts';
 
 type Text = Record<Lang, string>;
@@ -8,13 +9,13 @@ export interface Question {
 }
 
 /**
- * Frequently asked questions per project, shown at the bottom of its page and passed to
- * search engines as structured data. The answers repeat what each project's README (or, for
- * Chronos, chronosapp.eu) says. When a project changes, check its answers here.
+ * Questions and answers written by hand, per project. The answers repeat what each project's
+ * README (or, for Chronos, chronosapp.eu) says. When a project changes, check its answers here.
  *
- * The key is the project's id in projects.ts. Every project needs an entry.
+ * The key is the project's id in projects.ts. A project without an entry still gets questions
+ * and answers: faqFor() writes them from the project's own facts.
  */
-export const FAQ: Record<string, readonly Question[]> = {
+const FAQ: Record<string, readonly Question[]> = {
   chronos: [
     {
       q: { de: 'Für wen ist Chronos gedacht?', en: 'Who is Chronos for?' },
@@ -330,3 +331,84 @@ export const FAQ: Record<string, readonly Question[]> = {
     },
   ],
 };
+
+/**
+ * The questions and answers of a project, shown at the bottom of its page and passed to search
+ * engines as structured data: the ones written by hand above, or else a set written from what
+ * the project's entry says (what it is, where to get it, what it is built with, who builds it).
+ */
+export function faqFor(project: Project): readonly Question[] {
+  return FAQ[project.id] ?? fromFacts(project);
+}
+
+function fromFacts(p: Project): Question[] {
+  const list = (lang: Lang, items: readonly string[]) =>
+    new Intl.ListFormat(lang, { type: 'conjunction' }).format(items);
+  const address = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const questions: Question[] = [
+    { q: { en: `What is ${p.name}?`, de: `Was ist ${p.name}?` }, a: p.description },
+  ];
+
+  if (p.status === 'soon') {
+    questions.push({
+      q: { en: `Is ${p.name} finished?`, de: `Ist ${p.name} fertig?` },
+      a: { en: 'Not yet. It is still in progress.', de: 'Noch nicht. Es ist noch in Arbeit.' },
+    });
+  }
+  if (p.download) {
+    questions.push({
+      q: { en: `Where can I download ${p.name}?`, de: `Wo kann ich ${p.name} herunterladen?` },
+      a: {
+        en: `On the page of the latest release: ${address(p.download)}. It lists the files for every supported system.`,
+        de: `Auf der Seite der neuesten Version: ${address(p.download)}. Dort stehen die Dateien für alle unterstützten Systeme.`,
+      },
+    });
+  }
+  const online = p.demo ?? (p.webApp ? p.website : undefined);
+  if (online) {
+    questions.push({
+      q: {
+        en: `Can I use ${p.name} in the browser?`,
+        de: `Kann ich ${p.name} im Browser benutzen?`,
+      },
+      a: {
+        en: `Yes, without installing anything: ${address(online)}.`,
+        de: `Ja, ohne etwas zu installieren: ${address(online)}.`,
+      },
+    });
+  }
+  questions.push({
+    q: { en: 'Is the source code public?', de: 'Ist der Quellcode öffentlich?' },
+    a: p.repo
+      ? {
+          en: `Yes. The code is on GitHub: ${address(p.repo)}.`,
+          de: `Ja. Der Code liegt auf GitHub: ${address(p.repo)}.`,
+        }
+      : p.context === 'work'
+        ? {
+            en: 'No. The code belongs to my employer and stays private.',
+            de: 'Nein. Der Code gehört meinem Arbeitgeber und bleibt privat.',
+          }
+        : { en: 'No, the code is private.', de: 'Nein, der Code ist privat.' },
+  });
+  if (p.stack?.length) {
+    questions.push({
+      q: { en: `What is ${p.name} built with?`, de: `Womit ist ${p.name} gebaut?` },
+      a: { en: `With ${list('en', p.stack)}.`, de: `Mit ${list('de', p.stack)}.` },
+    });
+  }
+  questions.push({
+    q: { en: `Who builds ${p.name}?`, de: `Wer baut ${p.name}?` },
+    a:
+      p.context === 'work'
+        ? {
+            en: 'I work on it in my day job as a software engineer.',
+            de: 'Ich arbeite daran in meinem Job als Softwareentwickler.',
+          }
+        : {
+            en: 'I build it on my own, in my free time.',
+            de: 'Ich baue es allein, in meiner Freizeit.',
+          },
+  });
+  return questions;
+}

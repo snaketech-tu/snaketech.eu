@@ -34,6 +34,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Draw the share cards (the picture shown next to a link), so a new or changed project
+      # gets its own. On failure the pictures in the repository are kept; the build stops
+      # only if a page has none at all.
+      - run: npm install --no-save playwright-core && node tools/make-share-cards.mjs
+        continue-on-error: true
+
       # Gives the base path: "" on the custom domain, "/<repo>" on github.io.
       - id: pages
         if: github.event_name != 'pull_request'

@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FAQ } from '../../core/faq';
+import { faqFor } from '../../core/faq';
 import { I18n } from '../../core/i18n';
 import { prefersReducedMotion } from '../../core/motion';
 import { Nav } from '../../core/nav';
@@ -46,7 +46,10 @@ export class ProjectPage {
     return project ? windowTitle(project) : '';
   });
   protected readonly ratio = computed(() => windowRatio(this.gallery()[0]));
-  protected readonly faq = computed(() => FAQ[this.project()?.id ?? ''] ?? []);
+  protected readonly faq = computed(() => {
+    const project = this.project();
+    return project ? faqFor(project) : [];
+  });
 
   /** Index of the screenshot open in the lightbox. */
   protected readonly open = signal(0);

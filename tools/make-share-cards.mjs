@@ -4,13 +4,16 @@
 //   public/share/<lang>/<id>.jpg   one per project and language
 //
 // The cards are built from the site's own fonts, logo and shapes and from the project list in
-// src/app/core/projects.ts. Run it again when a project is added or its name, tagline, icon
-// or first screenshot changes, and commit the pictures:
+// src/app/core/projects.ts. The deploy workflow runs this before every build, so a new or
+// changed project gets its card without anyone doing anything. The pictures in the repository
+// are what a local build uses; to refresh them by hand:
 //
-//   npm install --no-save playwright   # once; Playwright is not a dependency of the site
+//   npm install --no-save playwright-core   # once; it is not a dependency of the site
 //   node tools/make-share-cards.mjs
 //
-// The build stops with a hint when a page has no card (see tools/postbuild.mjs).
+// It draws with Playwright's own Chromium when there is one, otherwise with the Chrome that
+// is installed on the machine. The build stops with a hint when a page has no card (see
+// tools/postbuild.mjs).
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -20,7 +23,20 @@ import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const file = (path) => pathToFileURL(join(root, path)).href;
-const { chromium } = createRequire(import.meta.url)('playwright');
+
+/** Playwright, whichever package is there: the full one or the one without browsers. */
+function playwright() {
+  const require = createRequire(import.meta.url);
+  for (const name of ['playwright', 'playwright-core']) {
+    try {
+      return require(name);
+    } catch {
+      // try the next one
+    }
+  }
+  throw new Error('Playwright is missing. Run: npm install --no-save playwright-core');
+}
+const { chromium } = playwright();
 
 // The project list is TypeScript: bundle it with the texts into one module and load that.
 const bundle = await build({
@@ -191,7 +207,7 @@ for (const lang of Object.keys(TEXTS))
 
 const out = join(root, 'public/share');
 const work = await mkdtemp(join(tmpdir(), 'share-cards-'));
-const browser = await chromium.launch();
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
 try {
   for (const [name, html] of cards) {

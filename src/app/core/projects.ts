@@ -29,6 +29,7 @@ export interface Project {
   icon?: string;
   /** Large hatched word behind the selector. */
   ghost: string;
+  /** Animated art behind the screenshot, see KeyArt. */
   art: KeyArt;
   status: ProjectStatus;
   context: ProjectContext;
@@ -70,7 +71,22 @@ function shot(
   };
 }
 
-export const PROJECTS: readonly Project[] = [
+/**
+ * A project as it is written down below. Only id, name, status, context, tagline and
+ * description are needed; everything else is optional, and `ghost` and `art` are filled in.
+ */
+type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghost' | 'art'>>;
+
+/**
+ * The projects, in the order of the selector.
+ *
+ * Adding one here is all it takes: it gets its page in both languages, a place in the
+ * selector, the command palette and the sitemap, its data for search engines, questions and
+ * answers (written from the entry by faqFor() in faq.ts unless faq.ts has its own) and a share
+ * card (drawn by tools/make-share-cards.mjs on every deploy). Pictures go into
+ * public/projects/<id>/.
+ */
+const ENTRIES: readonly ProjectEntry[] = [
   {
     id: 'chronos',
     icon: 'projects/chronos/icon.svg',
@@ -462,6 +478,14 @@ export const PROJECTS: readonly Project[] = [
     },
   },
 ];
+
+const ARTS: readonly KeyArt[] = ['rings', 'bars', 'cubes', 'wave', 'nodes', 'logs'];
+
+export const PROJECTS: readonly Project[] = ENTRIES.map((entry, index) => ({
+  ...entry,
+  ghost: entry.ghost ?? entry.name.toUpperCase(),
+  art: entry.art ?? ARTS[index % ARTS.length],
+}));
 
 /** Title of the window around a project picture: a web app's address, or the app's name. */
 export function windowTitle(project: Project): string {

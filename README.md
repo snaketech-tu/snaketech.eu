@@ -20,7 +20,7 @@ Node 22 or newer.
 | What                                              | Where                                                   |
 | ------------------------------------------------- | ------------------------------------------------------- |
 | Projects shown in the selector                    | `src/app/core/projects.ts`                              |
-| FAQ of each project                               | `src/app/core/faq.ts`                                   |
+| Hand-written FAQ of a project (optional)          | `src/app/core/faq.ts`                                   |
 | All texts, German and English                     | `src/app/core/texts.ts`                                 |
 | Contact address, owner, "under construction" chip | `src/app/core/site.ts`                                  |
 | Project screenshots                               | `public/projects/`                                      |
@@ -32,6 +32,21 @@ Node 22 or newer.
 To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. Every project also needs its questions and answers in `src/app/core/faq.ts`; they are shown at the bottom of its page and passed to search engines.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
+
+## Add a project
+
+Add one entry to the list in `src/app/core/projects.ts`. Needed are `id`, `name`, `status`, `context`, `tagline` and `description`; everything else is optional. Pictures (icon, screenshots) go into `public/projects/<id>/`.
+
+Everything else follows from that entry:
+
+- its page in English and German, with the next and previous links
+- its place in the selector on the home page, in the command palette and in the sitemap
+- title, description and structured data for search engines
+- questions and answers at the bottom of its page, written from the entry (what it is, where to get it, whether the code is public, what it is built with). To write your own instead, add them under the project's id in `src/app/core/faq.ts`.
+- its share card in both languages, drawn on every deploy
+- stars, release and downloads, when the entry has a `repo`
+
+The build stops with a clear message when an entry names a picture that does not exist.
 
 ## Extras
 
@@ -50,7 +65,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Each page loads only its own script.** The routes in `src/app/app.routes.ts` load their page on demand; the others follow in the background.
 - **Links end with a slash**, because GitHub Pages serves every page as a folder and would otherwise redirect each click.
 - **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
-- **Share cards**: the picture a chat or social network shows next to a link. The home card has the logo and the name; every project page has its own card with icon, name, tagline and first screenshot, in both languages. They are files in `public/share/`, drawn by `node tools/make-share-cards.mjs` (the file explains how to run it). Run it again when a project is added or its name, tagline, icon or first screenshot changes; the build stops with a hint if a page has no card.
+- **Share cards**: the picture a chat or social network shows next to a link. The home card has the logo and the name; every project page has its own card with icon, name, tagline and first screenshot, in both languages. `tools/make-share-cards.mjs` draws them from the project list into `public/share/`. The deploy does that before every build, so a new or changed project gets its card by itself; the pictures in the repository are what a local build uses (the file explains how to refresh them).
 - **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses.
 - **Icons** for phones (`public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from `public/favicon.svg` with `tools/make-icons.mjs`.
 
