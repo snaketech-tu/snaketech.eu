@@ -14,7 +14,12 @@
 // It draws with Playwright's own Chromium when there is one, otherwise with the Chrome that
 // is installed on the machine. The build stops with a hint when a page has no card (see
 // tools/postbuild.mjs).
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+//
+// It also writes src/app/core/share-cards.json with a fingerprint of every card. The pages
+// put it into the card's address (?v=...), so chats and browsers fetch a changed card anew
+// instead of showing the old one from their cache.
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -209,6 +214,8 @@ const out = join(root, 'public/share');
 const work = await mkdtemp(join(tmpdir(), 'share-cards-'));
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const tab = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+/** Address of each card below public/ and the fingerprint of its picture. */
+const versions = {};
 try {
   for (const [name, html] of cards) {
     // from a file, so the page may load the fonts and pictures from disk
@@ -227,9 +234,17 @@ try {
     const target = join(out, `${name}.jpg`);
     await mkdir(join(target, '..'), { recursive: true });
     await tab.screenshot({ path: target, type: 'jpeg', quality: 90 });
+    const fingerprint = createHash('sha256')
+      .update(await readFile(target))
+      .digest('hex');
+    versions[`share/${name}.jpg`] = fingerprint.slice(0, 8);
   }
 } finally {
   await browser.close();
   await rm(work, { recursive: true, force: true });
 }
+await writeFile(
+  join(root, 'src/app/core/share-cards.json'),
+  `${JSON.stringify(versions, null, 2)}\n`,
+);
 console.log(`share cards: wrote ${cards.length} pictures to public/share`);

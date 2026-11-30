@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Question } from './faq';
 import { Page, pathFor } from './paths';
 import { Project } from './projects';
+import cardVersions from './share-cards.json';
 import { SITE } from './site';
 import { statsFor } from './stats';
 import { Lang, TEXTS } from './texts';
@@ -67,7 +68,7 @@ export class Seo {
     // the share card: one per project and language, the home card everywhere else
     // (drawn by tools/make-share-cards.mjs)
     const card = project ? `share/${lang}/${project.id}.jpg` : 'share/home.jpg';
-    this.meta.updateTag({ property: 'og:image', content: absolute(card) });
+    this.meta.updateTag({ property: 'og:image', content: absolute(versioned(card)) });
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
     this.meta.updateTag({
@@ -251,6 +252,15 @@ export function shorten(text: string, limit = DESCRIPTION_LENGTH): string {
 /** Pages are served as folders by GitHub Pages, so their public address ends with a slash. */
 function pageUrl(path: string): string {
   return SITE.url + (path.endsWith('/') ? path : `${path}/`);
+}
+
+/**
+ * A share card with the fingerprint of its picture in the address. Chats and browsers keep
+ * a card for a long time; a changed card has a new address, so they fetch it again.
+ */
+function versioned(card: string): string {
+  const version = (cardVersions as Record<string, string>)[card];
+  return version ? `${card}?v=${version}` : card;
 }
 
 /** Public address of a file below public/. */

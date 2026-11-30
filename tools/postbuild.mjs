@@ -84,7 +84,8 @@ try {
     const file = new URL(`.${slash(path)}index.html`, browser);
     const html = await readFile(file, 'utf8');
     // every page names its share card; a new project needs one drawn first
-    const card = html.match(/property="og:image" content="([^"]+)"/)?.[1]?.replace(`${SITE}/`, '');
+    // (without the fingerprint that follows the file name)
+    const card = html.match(/property="og:image" content="([^"?]+)/)?.[1]?.replace(`${SITE}/`, '');
     if (card) {
       await access(new URL(card, browser)).catch(() => {
         throw new Error(`${path} has no share card (${card}). Run tools/make-share-cards.mjs.`);
