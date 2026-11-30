@@ -8,9 +8,7 @@ export const SITE = {
   githubUser: 'snaketech-tu',
   /** Discord user name. Discord has no public profile links, so the site offers to copy it. */
   discord: 'snake.tech',
-  /** Placeholder until the real contact address is set. */
-  email: 'hello@snaketech.eu',
-  emailIsPlaceholder: true,
+  email: 'info@snaketech.eu',
   /** Shows the small "under construction" chip while texts are still placeholders. */
   underConstruction: true,
   /**

@@ -146,13 +146,11 @@ h2 {
   font: 500 clamp(15px, 1.6vw, 18px) var(--font-mono);
   color: var(--azure-hi);
   overflow-wrap: anywhere;
-}
 
-.hint {
-  color: var(--muted);
-  user-select: none;
-  word-break: normal;
-  white-space: nowrap;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 }
 
 footer {

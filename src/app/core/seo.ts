@@ -176,6 +176,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     alternateName: SITE.githubUser,
     url: `${SITE.url}/`,
     jobTitle: SITE.role,
+    email: SITE.email,
     description: shorten(t.metaDescription),
     sameAs: [SITE.github],
     knowsAbout: KNOWS_ABOUT,

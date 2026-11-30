@@ -39,12 +39,7 @@
 
       <div class="chan d-flex flex-wrap align-items-center">
         <span class="lb">{{ i18n.t().coMail }}</span>
-        <span class="mail"
-          ><span #mail>{{ site.email }}</span>
-          @if (site.emailIsPlaceholder) {
-            <span class="hint"> ({{ i18n.t().example }})</span>
-          }
-        </span>
+        <a #mail class="mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
         <button type="button" class="btn btn-ghost btn-slant" (click)="copy()">
           <span>{{ copied() ? i18n.t().copied : i18n.t().copy }}</span>
         </button>
