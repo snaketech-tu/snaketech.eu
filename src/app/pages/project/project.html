@@ -58,21 +58,38 @@
           </dl>
 
           <div class="d-flex flex-wrap gap-3 mt-4">
+            @if (p.download; as download) {
+              <a class="btn btn-primary btn-slant" [href]="download" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().download }} ↗</span></a
+              >
+            }
             @if (p.website; as website) {
-              <a class="btn btn-primary btn-slant" [href]="website" target="_blank" rel="noopener"
+              <a
+                class="btn btn-slant"
+                [class.btn-primary]="!p.download"
+                [class.btn-ghost]="!!p.download"
+                [href]="website"
+                target="_blank"
+                rel="noopener"
                 ><span>{{ i18n.t().website }} ↗</span></a
               >
             }
             @if (p.demo; as demo) {
-              <a class="btn btn-primary btn-slant" [href]="demo" target="_blank" rel="noopener"
+              <a
+                class="btn btn-slant"
+                [class.btn-primary]="!p.download"
+                [class.btn-ghost]="!!p.download"
+                [href]="demo"
+                target="_blank"
+                rel="noopener"
                 ><span>{{ i18n.t().demo }} ↗</span></a
               >
             }
             @if (p.repo; as repo) {
               <a
                 class="btn btn-slant"
-                [class.btn-primary]="!p.website && !p.demo"
-                [class.btn-ghost]="!!p.website || !!p.demo"
+                [class.btn-primary]="!p.download && !p.website && !p.demo"
+                [class.btn-ghost]="!!p.download || !!p.website || !!p.demo"
                 [href]="repo"
                 target="_blank"
                 rel="noopener"

@@ -94,7 +94,11 @@
               [routerLink]="i18n.path({ kind: 'project', id: project().id })"
               ><span>{{ i18n.t().details }}</span></a
             >
-            @if (project().website; as website) {
+            @if (project().download; as download) {
+              <a class="btn btn-ghost btn-slant" [href]="download" target="_blank" rel="noopener"
+                ><span>{{ i18n.t().download }} ↗</span></a
+              >
+            } @else if (project().website; as website) {
               <a class="btn btn-ghost btn-slant" [href]="website" target="_blank" rel="noopener"
                 ><span>{{ i18n.t().website }} ↗</span></a
               >

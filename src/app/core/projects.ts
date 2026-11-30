@@ -43,6 +43,8 @@ export interface Project {
   /** Set for web apps: the pictures then sit in a window titled with the site's address. */
   webApp?: boolean;
   demo?: string;
+  /** Where to download the app: the page of its latest release, which lists every platform. */
+  download?: string;
   stack?: readonly string[];
   /** Screenshots; the first one is shown in the selector. */
   gallery?: readonly Screenshot[];
@@ -145,6 +147,7 @@ export const PROJECTS: readonly Project[] = [
     status: 'open',
     context: 'side',
     repo: 'https://github.com/snaketech-tu/hdrshot',
+    download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
     website: 'https://snaketech-tu.github.io/hdrshot/',
     stack: ['Rust'],
     description: {
@@ -205,6 +208,7 @@ export const PROJECTS: readonly Project[] = [
     status: 'open',
     context: 'side',
     repo: 'https://github.com/snaketech-tu/kubri',
+    download: 'https://github.com/snaketech-tu/kubri/releases/latest',
     demo: 'https://snaketech-tu.github.io/kubri/demo/',
     stack: ['Rust', 'Tauri', 'Svelte'],
     description: {
@@ -307,6 +311,7 @@ export const PROJECTS: readonly Project[] = [
     status: 'open',
     context: 'side',
     repo: 'https://github.com/snaketech-tu/immersive-chat',
+    download: 'https://github.com/snaketech-tu/immersive-chat/releases/latest',
     stack: ['Rust', 'Tauri'],
     description: {
       de: 'Der Chat von Twitch, YouTube und Kick als durchsichtiges Overlay direkt über dem Spiel. Nur du siehst es, und per Hotkey antwortest du, ohne das Spiel zu verlassen.',
@@ -376,6 +381,7 @@ export const PROJECTS: readonly Project[] = [
     status: 'open',
     context: 'side',
     repo: 'https://github.com/snaketech-tu/stackline',
+    download: 'https://github.com/snaketech-tu/stackline/releases/latest',
     stack: ['Rust', 'Tauri', 'Svelte'],
     description: {
       de: 'Ein Dashboard für Docker Swarm und Compose, das nur liest und nichts verändert, mit Logs, die Stacktraces zusammenhalten.',
