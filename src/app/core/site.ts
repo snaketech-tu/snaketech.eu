@@ -5,6 +5,9 @@ export const SITE = {
   url: 'https://snaketech.eu',
   role: 'Senior Software Engineer',
   github: 'https://github.com/snaketech-tu',
+  githubUser: 'snaketech-tu',
+  /** Discord user name. Discord has no public profile links, so the site offers to copy it. */
+  discord: 'snake.tech',
   /** Placeholder until the real contact address is set. */
   email: 'hello@snaketech.eu',
   emailIsPlaceholder: true,

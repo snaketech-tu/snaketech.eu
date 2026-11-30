@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n';
 import { SITE } from '../../../core/site';
 
-/** Contact: the e-mail address with a copy button, and the footer. */
+/** Contact: the e-mail address with a copy button, Discord and GitHub, and the footer. */
 @Component({
   selector: 'app-contact',
   imports: [RouterLink],
@@ -15,8 +15,20 @@ export class Contact {
   protected readonly site = SITE;
   protected readonly year = new Date().getFullYear();
   protected readonly copied = signal(false);
+  protected readonly discordCopied = signal(false);
 
   private readonly mail = viewChild.required<ElementRef<HTMLElement>>('mail');
+
+  /** Discord has no profile links, so the name is copied for the visitor to search. */
+  protected async copyDiscord(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.site.discord);
+      this.discordCopied.set(true);
+      setTimeout(() => this.discordCopied.set(false), 1600);
+    } catch {
+      // No clipboard access: the name stays readable on the button.
+    }
+  }
 
   protected async copy(): Promise<void> {
     try {

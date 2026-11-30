@@ -109,6 +109,16 @@ export class Palette {
             .catch(() => this.nav.go(null, 'contact')),
       },
       {
+        id: 'discord',
+        group: t.palAction,
+        title: `${t.palDiscord} (${SITE.discord})`,
+        run: () =>
+          void navigator.clipboard
+            ?.writeText(SITE.discord)
+            .then(() => this.toast.show(`${t.copied}: ${SITE.discord}`))
+            .catch(() => this.nav.go(null, 'contact')),
+      },
+      {
         id: 'github',
         group: t.palAction,
         title: t.palGithub,
