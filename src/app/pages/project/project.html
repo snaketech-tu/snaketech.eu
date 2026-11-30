@@ -116,9 +116,11 @@
                   type="button"
                   class="zoom"
                   [attr.aria-label]="i18n.t().zoom"
-                  (click)="zoom(0)"
+                  (click)="viewer.show(0, picture)"
                 >
                   <img
+                    #picture
+                    [attr.data-shot]="shot.src"
                     [src]="shot.src"
                     [attr.srcset]="
                       shot.small ? shot.small + ' 720w, ' + shot.src + ' ' + shot.width + 'w' : null
@@ -171,9 +173,11 @@
                 type="button"
                 class="thumb"
                 [attr.aria-label]="i18n.t().zoom"
-                (click)="zoom(i)"
+                (click)="viewer.show(i, picture)"
               >
                 <img
+                  #picture
+                  [attr.data-shot]="shot.src"
                   [src]="shot.small ?? shot.src"
                   [width]="shot.width"
                   [height]="shot.height"
@@ -213,42 +217,7 @@
         >
       </nav>
 
-      <!-- The click only catches the dimmed area around the picture. From the keyboard, Esc closes it. -->
-      <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
-      <dialog
-        #lightbox
-        class="lightbox"
-        (keydown)="onLightboxKey($event)"
-        (click)="onBackdrop($event)"
-      >
-        @if (zoomed(); as shot) {
-          <figure>
-            <!-- lazy: the full-size picture is only fetched once the lightbox opens -->
-            <img
-              [src]="shot.src"
-              [width]="shot.width"
-              [height]="shot.height"
-              [alt]="shot.alt[i18n.lang()]"
-              loading="lazy"
-            />
-            <figcaption>{{ shot.alt[i18n.lang()] }}</figcaption>
-          </figure>
-          <div class="ctl lb">
-            @if (gallery().length > 1) {
-              <button type="button" class="rb" [attr.aria-label]="i18n.t().back" (click)="step(-1)">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-              </button>
-              <span>{{ open() + 1 }} / {{ gallery().length }}</span>
-              <button type="button" class="rb" [attr.aria-label]="i18n.t().next" (click)="step(1)">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-              </button>
-            }
-            <button type="button" class="btn btn-primary btn-slant" (click)="close()">
-              <span>{{ i18n.t().close }}</span>
-            </button>
-          </div>
-        }
-      </dialog>
+      <app-lightbox #viewer [shots]="gallery()" />
     } @else {
       <h1>404</h1>
       <p class="intro">{{ i18n.t().noProject }}</p>

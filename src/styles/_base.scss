@@ -408,3 +408,83 @@ app-window {
     transform: translateY(14px);
   }
 }
+
+// ---- picture viewer (src/app/shared/lightbox.ts) ----
+// Opening, stepping and closing are view transitions too; <html data-viewer> says which.
+// "viewer-shot" is the picture: first the thumbnail on the page, then the open picture.
+
+// The page behind only dims: the new screen fades in over the old one without settling.
+// The menu belongs to the page here, or it would stay bright until the dimming is done.
+html[data-viewer] {
+  .rail {
+    view-transition-name: none;
+  }
+
+  &::view-transition-old(root) {
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation: 0.26s ease-out both viewer-fade;
+  }
+}
+
+// open and close: the picture travels between its thumbnail and its place in the viewer
+::view-transition-group(viewer-shot) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+// Both pictures keep their shape while the frame changes its own. A thumbnail has bars
+// around the picture, so it covers the frame; the open picture fits into it.
+::view-transition-old(viewer-shot),
+::view-transition-new(viewer-shot) {
+  height: 100%;
+  object-fit: contain;
+}
+
+html[data-viewer='open']::view-transition-old(viewer-shot),
+html[data-viewer='close']::view-transition-new(viewer-shot) {
+  object-fit: cover;
+}
+
+// steps: the old picture leaves to one side, the new one slides in slanted from the other
+html[data-viewer='next'] {
+  --viewer-way: 1;
+}
+
+html[data-viewer='previous'] {
+  --viewer-way: -1;
+}
+
+html:is([data-viewer='next'], [data-viewer='previous']) {
+  &::view-transition-old(viewer-shot) {
+    mix-blend-mode: normal;
+    animation: 0.18s ease-in both viewer-leave;
+  }
+
+  &::view-transition-new(viewer-shot) {
+    mix-blend-mode: normal;
+    animation: 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both viewer-enter;
+  }
+}
+
+@keyframes viewer-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes viewer-leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--viewer-way) * -56px));
+  }
+}
+
+@keyframes viewer-enter {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--viewer-way) * 72px)) skewX(calc(var(--viewer-way) * -6deg));
+  }
+}
