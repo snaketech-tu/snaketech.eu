@@ -66,10 +66,10 @@ const FAQ: Record<string, readonly Question[]> = {
 
   hdrshot: [
     {
-      q: { de: 'Was macht Hdrshot?', en: 'What does Hdrshot do?' },
+      q: { de: 'Was macht hdrshot?', en: 'What does hdrshot do?' },
       a: {
-        de: 'Unter Windows speichert Hdrshot mit Strg+Umschalt+Druck einen HDR-Screenshot des Spielfensters, als HDR-PNG, AVIF oder Ultra-HDR-JPEG mit einer SDR-Kopie. Außerdem konvertiert es HDR-Bilder, die du schon hast: Screenshots der Game Bar und der NVIDIA-App, HDR-Fotos vom Handy, OpenEXR und JPEG XL.',
-        en: 'On Windows, Hdrshot saves an HDR screenshot of the game window with Ctrl+Shift+PrtScn, as HDR PNG, AVIF or Ultra HDR JPEG with an SDR copy. It also converts the HDR images you already have: Game Bar and NVIDIA app screenshots, phone HDR photos, OpenEXR and JPEG XL.',
+        de: 'Unter Windows speichert hdrshot mit Strg+Umschalt+Druck einen HDR-Screenshot des Spielfensters, als HDR-PNG, AVIF oder Ultra-HDR-JPEG mit einer SDR-Kopie. Außerdem konvertiert es HDR-Bilder, die du schon hast: Screenshots der Game Bar und der NVIDIA-App, HDR-Fotos vom Handy, OpenEXR und JPEG XL.',
+        en: 'On Windows, hdrshot saves an HDR screenshot of the game window with Ctrl+Shift+PrtScn, as HDR PNG, AVIF or Ultra HDR JPEG with an SDR copy. It also converts the HDR images you already have: Game Bar and NVIDIA app screenshots, phone HDR photos, OpenEXR and JPEG XL.',
       },
     },
     {
@@ -78,12 +78,12 @@ const FAQ: Record<string, readonly Question[]> = {
         en: 'Why do my HDR screenshots look dark and gray in other apps?',
       },
       a: {
-        de: 'Die Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR. Das können nur wenige Apps öffnen, und eine App ohne HDR-Unterstützung zeigt die Datei dunkel und grau. Hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
-        en: 'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR. Few apps can open that, and an app without HDR support shows the file dark and gray. Hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
+        de: 'Die Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR. Das können nur wenige Apps öffnen, und eine App ohne HDR-Unterstützung zeigt die Datei dunkel und grau. hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
+        en: 'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR. Few apps can open that, and an app without HDR support shows the file dark and gray. hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
       },
     },
     {
-      q: { de: 'Auf welchen Systemen läuft Hdrshot?', en: 'Which systems does Hdrshot run on?' },
+      q: { de: 'Auf welchen Systemen läuft hdrshot?', en: 'Which systems does hdrshot run on?' },
       a: {
         de: 'Konvertieren funktioniert unter Windows 10 und 11, macOS ab Version 11 und Linux. HDR-Screenshots aufnehmen kann nur die Desktop-App unter Windows. Die Desktop-App und das Kommandozeilen-Tool sind getrennte Downloads, ein Installer ist nicht nötig.',
         en: 'Converting works on Windows 10 and 11, macOS 11 or newer and Linux. Taking HDR screenshots is only possible with the desktop app on Windows. The desktop app and the command-line tool are separate downloads, and no installer is needed.',
@@ -91,8 +91,8 @@ const FAQ: Record<string, readonly Question[]> = {
     },
     {
       q: {
-        de: 'Kann ich Hdrshot ohne Installation ausprobieren?',
-        en: 'Can I try Hdrshot without installing anything?',
+        de: 'Kann ich hdrshot ohne Installation ausprobieren?',
+        en: 'Can I try hdrshot without installing anything?',
       },
       a: {
         de: 'Ja, im Browser unter snaketech-tu.github.io/hdrshot. Dort läuft dieselbe Konvertierung auf deinem Rechner, die Bilder werden nie hochgeladen. Die Desktop-App ist schneller und kann mehr, zum Beispiel Screenshots aufnehmen und einen Ordner überwachen.',
@@ -115,8 +115,8 @@ const FAQ: Record<string, readonly Question[]> = {
         en: 'Why does Windows or macOS warn me on first launch?',
       },
       a: {
-        de: 'Die Builds sind nicht mit einem bezahlten Zertifikat signiert. Unter Windows wählst du im SmartScreen-Hinweis „Weitere Informationen“ und dann „Trotzdem ausführen“. Unter macOS wählst du in den Systemeinstellungen unter „Datenschutz & Sicherheit“ neben hdrshot „Dennoch öffnen“. Hdrshot ist Open Source unter der Apache-2.0-Lizenz.',
-        en: 'The builds are not signed with a paid certificate. On Windows, choose "More info" and then "Run anyway" in the SmartScreen notice. On macOS, open System Settings, Privacy & Security, and choose "Open Anyway" next to hdrshot. Hdrshot is open source under the Apache-2.0 license.',
+        de: 'Die Builds sind nicht mit einem bezahlten Zertifikat signiert. Unter Windows wählst du im SmartScreen-Hinweis „Weitere Informationen“ und dann „Trotzdem ausführen“. Unter macOS wählst du in den Systemeinstellungen unter „Datenschutz & Sicherheit“ neben hdrshot „Dennoch öffnen“. hdrshot ist Open Source unter der Apache-2.0-Lizenz.',
+        en: 'The builds are not signed with a paid certificate. On Windows, choose "More info" and then "Run anyway" in the SmartScreen notice. On macOS, open System Settings, Privacy & Security, and choose "Open Anyway" next to hdrshot. hdrshot is open source under the Apache-2.0 license.',
       },
     },
   ],
@@ -239,6 +239,26 @@ const FAQ: Record<string, readonly Question[]> = {
         en: 'Windows 10 (version 2004) or newer, macOS 10.15 or newer and Linux (x64). The app updates itself and is open source under the Apache License 2.0.',
       },
     },
+    {
+      q: {
+        de: 'Wie groß ist Immersive Chat?',
+        en: 'How big is Immersive Chat?',
+      },
+      a: {
+        de: 'Sehr klein. Der Windows-Download ist kleiner als 3 MB, weil die App in Rust mit Tauri geschrieben ist und das WebView nutzt, das dein System schon mitbringt, statt wie Electron-Apps einen ganzen Browser mitzuliefern. Sie wartet im Tray, bis du sie brauchst.',
+        en: 'Very small. The Windows download is under 3 MB, because the app is written in Rust with Tauri and uses the WebView already built into your system instead of bundling a whole browser like Electron apps. It sits quietly in the tray until you need it.',
+      },
+    },
+    {
+      q: {
+        de: 'In welchen Sprachen gibt es die App?',
+        en: 'Which languages does the app speak?',
+      },
+      a: {
+        de: 'Deutsch, Englisch, vereinfachtes Chinesisch, Japanisch und Koreanisch. Chat-Nachrichten auf Chinesisch, Japanisch und Koreanisch werden mit passenden Schriften angezeigt.',
+        en: 'English, German, Simplified Chinese, Japanese and Korean. Chinese, Japanese and Korean chat messages show up with proper fonts.',
+      },
+    },
   ],
 
   stackline: [
@@ -325,8 +345,8 @@ const FAQ: Record<string, readonly Question[]> = {
         en: 'Where can I look at code by snake.tech?',
       },
       a: {
-        de: 'In den Projekten aus der Freizeit. Hdrshot, Kubri, Immersive Chat und Stackline sind Open Source, ihr Code liegt öffentlich auf GitHub.',
-        en: 'In the projects from my free time. Hdrshot, Kubri, Immersive Chat and Stackline are open source, with their code public on GitHub.',
+        de: 'In den Projekten aus der Freizeit. hdrshot, Kubri, Immersive Chat und Stackline sind Open Source, ihr Code liegt öffentlich auf GitHub.',
+        en: 'In the projects from my free time. hdrshot, Kubri, Immersive Chat and Stackline are open source, with their code public on GitHub.',
       },
     },
   ],
