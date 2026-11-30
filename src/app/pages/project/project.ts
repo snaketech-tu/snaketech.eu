@@ -11,6 +11,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { FAQ } from '../../core/faq';
 import { I18n } from '../../core/i18n';
+import { prefersReducedMotion } from '../../core/motion';
 import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
 import { Seo } from '../../core/seo';
@@ -86,6 +87,47 @@ export class ProjectPage {
   /** A click on the dark backdrop (the dialog itself, not its content) closes it. */
   protected onBackdrop(event: MouseEvent): void {
     if (event.target === this.lightbox()?.nativeElement) this.close();
+  }
+
+  /** Slides that are still running, so a second click can turn one around. */
+  private readonly sliding = new WeakMap<HTMLDetailsElement, Animation>();
+
+  /**
+   * Opens or closes an answer with a short slide. The browser would switch a <details>
+   * element in one jump; here its height is animated and `open` changes at the right end.
+   * With reduced motion (or without script) the browser's own behaviour stays.
+   */
+  protected toggle(event: Event): void {
+    const summary = event.currentTarget as HTMLElement;
+    const details = summary.parentElement as HTMLDetailsElement;
+    if (prefersReducedMotion() || typeof details.animate !== 'function') return;
+    event.preventDefault();
+
+    const from = details.offsetHeight;
+    this.sliding.get(details)?.cancel();
+    const opening = !details.open || details.hasAttribute('data-closing');
+    if (opening) {
+      details.open = true;
+      details.removeAttribute('data-closing');
+    } else {
+      // stays open while it slides shut; the attribute lets the styles react at once
+      details.setAttribute('data-closing', '');
+    }
+    const border = details.offsetHeight - details.clientHeight;
+    const to = opening ? details.offsetHeight : summary.offsetHeight + border;
+
+    details.style.overflow = 'hidden';
+    const slide = details.animate(
+      { height: [`${from}px`, `${to}px`] },
+      { duration: 320, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+    );
+    this.sliding.set(details, slide);
+    slide.onfinish = () => {
+      if (!opening) details.open = false;
+      details.removeAttribute('data-closing');
+      details.style.overflow = '';
+      this.sliding.delete(details);
+    };
   }
 
   protected format(value: number): string {

@@ -192,7 +192,7 @@
           <div class="qs">
             @for (item of faq(); track $index) {
               <details>
-                <summary>
+                <summary (click)="toggle($event)">
                   <h3>{{ item.q[i18n.lang()] }}</h3>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" /></svg>
                 </summary>

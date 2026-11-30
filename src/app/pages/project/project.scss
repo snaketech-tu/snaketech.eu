@@ -167,8 +167,29 @@ details {
     color: var(--text2);
   }
 
-  &[open] summary svg {
+  // The answer slides open and shut (see toggle() in project.ts) while its text fades.
+  // "data-closing" is set while an open answer is on its way shut.
+  &[open] p {
+    animation: answer-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &[data-closing] p {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.2s,
+      transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &[open]:not([data-closing]) summary svg {
     transform: rotate(180deg);
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }
 
