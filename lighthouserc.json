@@ -5,8 +5,8 @@
       "url": [
         "http://localhost/",
         "http://localhost/en/",
-        "http://localhost/projekte/kubri/",
-        "http://localhost/impressum/"
+        "http://localhost/projects/kubri/",
+        "http://localhost/legal-notice/"
       ],
       "numberOfRuns": 1,
       "settings": {

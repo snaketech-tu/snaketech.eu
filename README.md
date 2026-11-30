@@ -2,7 +2,7 @@
 
 Portfolio website of **snake.tech**, served by GitHub Pages at [snaketech.eu](https://snaketech.eu).
 
-Built with [Angular](https://angular.dev) and [Bootstrap](https://getbootstrap.com). Both languages are prerendered to static HTML at build time: German at `/`, English at `/en`.
+Built with [Angular](https://angular.dev) and [Bootstrap](https://getbootstrap.com). Both languages are prerendered to static HTML at build time: German at `/`, English at `/en`. The paths are English in both languages, for example `/projects/kubri` and `/en/projects/kubri`. The former German paths (`/projekte/…`, `/impressum`, `/datenschutz`) redirect to them.
 
 ## Develop
 

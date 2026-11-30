@@ -14,7 +14,11 @@ try {
   await copyFile(shell, new URL('404.html', browser));
 
   const { routes } = JSON.parse(await readFile(new URL('prerendered-routes.json', dist), 'utf8'));
-  const paths = Object.keys(routes).sort();
+  // old German addresses only hold a redirect page; they do not belong in the sitemap
+  const redirects = /^\/(projekte|impressum|datenschutz)(\/|$)/;
+  const paths = Object.keys(routes)
+    .filter((path) => !redirects.test(path))
+    .sort();
   const today = new Date().toISOString().slice(0, 10);
   const urls = paths.map(
     (path) =>
