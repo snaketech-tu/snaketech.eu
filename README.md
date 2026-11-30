@@ -2,7 +2,7 @@
 
 Portfolio website of **snake.tech**, served by GitHub Pages at [snaketech.eu](https://snaketech.eu).
 
-Built with [Angular](https://angular.dev) and [Bootstrap](https://getbootstrap.com). Both languages are prerendered to static HTML at build time: German at `/`, English at `/en`. The paths are English in both languages, for example `/projects/kubri` and `/en/projects/kubri`. The former German paths (`/projekte/…`, `/impressum`, `/datenschutz`) redirect to them.
+Built with [Angular](https://angular.dev) and [Bootstrap](https://getbootstrap.com). Both languages are prerendered to static HTML at build time: English at `/`, German at `/de`. The paths are English in both languages, for example `/projects/kubri` and `/de/projects/kubri`. Former addresses (`/en/…` from when English was the second language, and the German words `/projekte/…`, `/impressum`, `/datenschutz`) redirect to the current ones.
 
 ## Develop
 
@@ -39,7 +39,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Command palette**: `Ctrl+K` (or `⌘K`) searches sections, projects and actions. Commands are listed in `src/app/layout/palette/palette.ts`.
 - **The cat** is pixel art drawn on a canvas. It watches the mouse, can be petted, remembers how often and gets a top hat after 50 pets (`HAT_AT` in `src/app/core/cat-state.ts`).
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
-- **Language redirect**: a small script in `src/index.html` sends first-time visitors with a non-German browser to `/en` before the app has loaded.
+- **Languages**: English is the default and opens for everyone; German is one click away in the menu. Nobody is switched automatically by browser language. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
 - **Click feedback**: whatever is pressed sinks a little, stays down while the mouse button is held and springs back on release; the azure main buttons are also crossed by a light bar. Taps and key presses play the same movement once. One place for the whole site: `src/app/core/press.ts` (the list of elements that react is at the top; a new kind of button-like link has to be added there). Nothing moves for visitors who asked for reduced motion.
 
@@ -50,7 +50,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Each page loads only its own script.** The routes in `src/app/app.routes.ts` load their page on demand; the others follow in the background.
 - **Links end with a slash**, because GitHub Pages serves every page as a folder and would otherwise redirect each click.
 - **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
-- **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former German paths.
+- **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses.
 - **Icons** for phones (`public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from `public/favicon.svg` with `tools/make-icons.mjs`.
 
 ## Deploy

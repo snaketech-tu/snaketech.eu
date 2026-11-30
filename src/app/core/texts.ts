@@ -1,4 +1,4 @@
-export type Lang = 'de' | 'en';
+export type Lang = 'en' | 'de';
 
 const de = {
   metaTitle: 'snake.tech · Senior Software Engineer · Spring, Kubernetes, Docker',

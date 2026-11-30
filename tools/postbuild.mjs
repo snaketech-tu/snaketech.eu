@@ -2,8 +2,8 @@
 // 1. GitHub Pages serves 404.html for unknown paths. Give it the client-side app shell,
 //    so the Angular router can show the "not found" page.
 // 2. Write sitemap.xml and robots.txt from the list of prerendered routes.
-// 3. Replace the pages of the old German addresses with redirect pages that also tell
-//    search engines where the page lives now.
+// 3. Replace the pages of former addresses (English below /en, German words) with redirect
+//    pages that also tell search engines where the page lives now.
 // 4. Give the preload links of each page's script a low priority, so they never hold up
 //    the first paint.
 import { execFileSync } from 'node:child_process';
@@ -13,9 +13,17 @@ const SITE = 'https://snaketech.eu';
 const dist = new URL('../dist/snaketech/', import.meta.url);
 const browser = new URL('browser/', dist);
 
-// old German addresses and where they point now (see OLD_SEGMENTS in src/app/core/paths.ts)
-const MOVED = { projekte: 'projects', impressum: 'legal-notice', datenschutz: 'privacy' };
-const moved = new RegExp(`^/(${Object.keys(MOVED).join('|')})(?=/|$)`);
+// Former addresses and where they point now (see the redirects in src/app/app.routes.ts):
+// English once lived below /en and is now at the root; the German pages once had German words
+// in their paths and now live below /de.
+const GERMAN_WORDS = { projekte: 'projects', impressum: 'legal-notice', datenschutz: 'privacy' };
+const germanWords = new RegExp(`^/(${Object.keys(GERMAN_WORDS).join('|')})(?=/|$)`);
+const oldEnglish = /^\/en(?=\/|$)/;
+const moved = (path) => oldEnglish.test(path) || germanWords.test(path);
+const target = (path) =>
+  oldEnglish.test(path)
+    ? path.replace(oldEnglish, '') || '/'
+    : path.replace(germanWords, (_, word) => `/de/${GERMAN_WORDS[word]}`);
 
 const slash = (path) => (path.endsWith('/') ? path : `${path}/`);
 
@@ -40,21 +48,21 @@ try {
 
   const { routes } = JSON.parse(await readFile(new URL('prerendered-routes.json', dist), 'utf8'));
   const all = Object.keys(routes).sort();
-  const pages = all.filter((path) => !moved.test(path));
-  const redirects = all.filter((path) => moved.test(path));
+  const pages = all.filter((path) => !moved(path));
+  const redirects = all.filter(moved);
 
   // Sitemap: every page with its last change and its two language versions.
-  const german = (path) => path.replace(/^\/en(?=\/|$)/, '') || '/';
-  const english = (path) => (german(path) === '/' ? '/en' : `/en${german(path)}`);
+  const english = (path) => path.replace(/^\/de(?=\/|$)/, '') || '/';
+  const german = (path) => (english(path) === '/' ? '/de' : `/de${english(path)}`);
   const day = lastChange();
   const urls = pages.map((path) =>
     [
       '  <url>',
       `    <loc>${SITE}${slash(path)}</loc>`,
       `    <lastmod>${day}</lastmod>`,
-      `    <xhtml:link rel="alternate" hreflang="de" href="${SITE}${slash(german(path))}"/>`,
       `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${slash(english(path))}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${slash(german(path))}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="de" href="${SITE}${slash(german(path))}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${slash(english(path))}"/>`,
       '  </url>',
     ].join('\n'),
   );
@@ -84,19 +92,19 @@ try {
   // Redirect pages. The base path is "/" on the custom domain and "/<repo>/" on github.io.
   const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
   for (const path of redirects) {
-    const target = slash(path.replace(moved, (_, old) => `/${MOVED[old]}`));
+    const to = slash(target(path));
     await writeFile(
       new URL(`.${path}/index.html`, browser),
       `<!doctype html>
-<html lang="de">
+<html lang="${to.startsWith('/de/') ? 'de' : 'en'}">
   <head>
     <meta charset="utf-8">
     <title>snake.tech</title>
-    <link rel="canonical" href="${SITE}${target}">
-    <meta http-equiv="refresh" content="0; url=${base}${target}">
+    <link rel="canonical" href="${SITE}${to}">
+    <meta http-equiv="refresh" content="0; url=${base}${to}">
   </head>
   <body>
-    <a href="${base}${target}">${SITE}${target}</a>
+    <a href="${base}${to}">${SITE}${to}</a>
   </body>
 </html>
 `,

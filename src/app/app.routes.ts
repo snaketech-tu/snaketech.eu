@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { OLD_SEGMENTS, SEGMENTS } from './core/paths';
 
 /**
- * Every page exists in German (root) and English (/en). Both render the same component;
+ * Every page exists in English (root) and German (/de). Both render the same component;
  * `reuse` keeps it alive when only the language changes. Each page's code is its own file,
  * so a visitor only downloads the page they open; the rest follows once the page is idle.
  *
@@ -17,7 +17,7 @@ export const routes: Routes = [
     data: { reuse: 'home' },
   },
   {
-    path: 'en',
+    path: 'de',
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((m) => m.HomePage),
     data: { reuse: 'home' },
@@ -28,7 +28,7 @@ export const routes: Routes = [
     data: { reuse: 'project' },
   },
   {
-    path: `en/${SEGMENTS.project}/:id`,
+    path: `de/${SEGMENTS.project}/:id`,
     loadComponent: () => import('./pages/project/project').then((m) => m.ProjectPage),
     data: { reuse: 'project' },
   },
@@ -38,7 +38,7 @@ export const routes: Routes = [
     data: { reuse: 'legal' },
   },
   {
-    path: `en/${SEGMENTS.legal}`,
+    path: `de/${SEGMENTS.legal}`,
     loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
     data: { reuse: 'legal' },
   },
@@ -48,14 +48,19 @@ export const routes: Routes = [
     data: { reuse: 'privacy' },
   },
   {
-    path: `en/${SEGMENTS.privacy}`,
+    path: `de/${SEGMENTS.privacy}`,
     loadComponent: () => import('./pages/legal/legal').then((m) => m.LegalPage),
     data: { reuse: 'privacy' },
   },
+  // English once lived below /en
+  { path: 'en', pathMatch: 'full', redirectTo: '/' },
+  { path: `en/${SEGMENTS.project}/:id`, redirectTo: `/${SEGMENTS.project}/:id` },
+  { path: `en/${SEGMENTS.legal}`, redirectTo: `/${SEGMENTS.legal}` },
+  { path: `en/${SEGMENTS.privacy}`, redirectTo: `/${SEGMENTS.privacy}` },
   // old German addresses
-  { path: 'projekte/:id', redirectTo: `/${OLD_SEGMENTS.projekte}/:id` },
-  { path: 'impressum', redirectTo: `/${OLD_SEGMENTS.impressum}` },
-  { path: 'datenschutz', redirectTo: `/${OLD_SEGMENTS.datenschutz}` },
+  { path: 'projekte/:id', redirectTo: `/de/${OLD_SEGMENTS.projekte}/:id` },
+  { path: 'impressum', redirectTo: `/de/${OLD_SEGMENTS.impressum}` },
+  { path: 'datenschutz', redirectTo: `/de/${OLD_SEGMENTS.datenschutz}` },
   {
     path: '**',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundPage),

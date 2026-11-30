@@ -1,5 +1,5 @@
 /**
- * Small values kept in the browser between visits (language, theme, pet count).
+ * Small values kept in the browser between visits (theme, pet count).
  * Nothing here leaves the device. All access is guarded: storage can be blocked or absent.
  */
 const PREFIX = 'st-';

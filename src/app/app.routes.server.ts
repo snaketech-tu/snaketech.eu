@@ -12,11 +12,16 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: projectIds,
   },
   {
+    path: `de/${SEGMENTS.project}/:id`,
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: projectIds,
+  },
+  // former addresses (English below /en, German words): one small redirect page per project
+  {
     path: `en/${SEGMENTS.project}/:id`,
     renderMode: RenderMode.Prerender,
     getPrerenderParams: projectIds,
   },
-  // old German addresses: one small redirect page per project
   { path: 'projekte/:id', renderMode: RenderMode.Prerender, getPrerenderParams: projectIds },
   // all other routes are static; unknown URLs go through 404.html and render in the browser
   { path: '**', renderMode: RenderMode.Prerender },

@@ -71,9 +71,9 @@ export class Seo {
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
     this.link('canonical', null, indexed ? url : null);
-    this.link('alternate', 'de', indexed ? pageUrl(pathFor('de', page)) : null);
     this.link('alternate', 'en', indexed ? pageUrl(pathFor('en', page)) : null);
-    this.link('alternate', 'x-default', indexed ? pageUrl(pathFor('de', page)) : null);
+    this.link('alternate', 'de', indexed ? pageUrl(pathFor('de', page)) : null);
+    this.link('alternate', 'x-default', indexed ? pageUrl(pathFor('en', page)) : null);
 
     this.structuredData(
       'page',
@@ -159,7 +159,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     '@id': WEBSITE_ID,
     url: `${SITE.url}/`,
     name: SITE.brand,
-    inLanguage: ['de', 'en'],
+    inLanguage: ['en', 'de'],
     publisher: { '@id': PERSON_ID },
   };
   const person = {

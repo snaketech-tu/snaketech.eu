@@ -58,24 +58,22 @@
 
   <div class="lang" role="group" [attr.aria-label]="i18n.t().language">
     <a
-      [routerLink]="i18n.alternate('de')"
-      [fragment]="fragment()"
-      (click)="remember('de')"
-      hreflang="de"
-      lang="de"
-      [class.on]="i18n.lang() === 'de'"
-      [attr.aria-current]="i18n.lang() === 'de' ? 'true' : null"
-      >DE<span class="visually-hidden"> Deutsch</span></a
-    >
-    <a
       [routerLink]="i18n.alternate('en')"
       [fragment]="fragment()"
-      (click)="remember('en')"
       hreflang="en"
       lang="en"
       [class.on]="i18n.lang() === 'en'"
       [attr.aria-current]="i18n.lang() === 'en' ? 'true' : null"
       >EN<span class="visually-hidden"> English</span></a
+    >
+    <a
+      [routerLink]="i18n.alternate('de')"
+      [fragment]="fragment()"
+      hreflang="de"
+      lang="de"
+      [class.on]="i18n.lang() === 'de'"
+      [attr.aria-current]="i18n.lang() === 'de' ? 'true' : null"
+      >DE<span class="visually-hidden"> Deutsch</span></a
     >
   </div>
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>snake.tech · Senior Software Engineer</title>
@@ -62,27 +62,6 @@
     </script>
   </head>
   <body>
-    <script>
-      (function () {
-        // First visit with a non-German browser: go straight to the English version of this
-        // page, before anything is painted. Its address is the hreflang link in the head.
-        try {
-          var english = document.querySelector('link[rel="alternate"][hreflang="en"]');
-          if (
-            english &&
-            document.documentElement.lang === 'de' &&
-            !localStorage.getItem('st-lang') &&
-            !navigator.webdriver &&
-            !/bot|crawl|spider|preview/i.test(navigator.userAgent) &&
-            !/^de/i.test(navigator.language || 'de')
-          ) {
-            localStorage.setItem('st-lang', 'en');
-            var base = new URL(document.baseURI).pathname;
-            location.replace(base + new URL(english.href).pathname.slice(1) + location.hash);
-          }
-        } catch (e) {}
-      })();
-    </script>
     <app-root></app-root>
   </body>
 </html>

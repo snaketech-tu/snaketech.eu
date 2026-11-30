@@ -4,13 +4,13 @@
       "staticDistDir": "dist/snaketech/browser",
       "url": [
         "http://localhost/",
-        "http://localhost/en/",
+        "http://localhost/de/",
         "http://localhost/projects/kubri/",
         "http://localhost/legal-notice/"
       ],
       "numberOfRuns": 1,
       "settings": {
-        "chromeFlags": "--headless=new --no-sandbox --lang=de-DE"
+        "chromeFlags": "--headless=new --no-sandbox --lang=en-US"
       }
     },
     "assert": {

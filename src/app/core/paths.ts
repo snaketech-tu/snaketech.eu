@@ -9,10 +9,10 @@ export interface Page {
   id?: string;
 }
 
-/** URL segments. They are the same in both languages; German lives at the root, English below /en. */
+/** URL segments. They are the same in both languages; English lives at the root, German below /de. */
 export const SEGMENTS = { project: 'projects', legal: 'legal-notice', privacy: 'privacy' } as const;
 
-/** The German pages once had German segments. Old links are sent on to the new ones. */
+/** The German pages once had German segments. Old links are sent on to the German pages. */
 export const OLD_SEGMENTS = {
   projekte: SEGMENTS.project,
   impressum: SEGMENTS.legal,
@@ -21,12 +21,12 @@ export const OLD_SEGMENTS = {
 
 export function langOf(url: string): Lang {
   const [first] = segmentsOf(url);
-  return first === 'en' ? 'en' : 'de';
+  return first === 'de' ? 'de' : 'en';
 }
 
-/** Router path of a page in a language, e.g. "/en/projects/kubri". */
+/** Router path of a page in a language, e.g. "/de/projects/kubri". */
 export function pathFor(lang: Lang, page: Page): string {
-  const root = lang === 'en' ? '/en' : '';
+  const root = lang === 'de' ? '/de' : '';
   const names = SEGMENTS;
   switch (page.kind) {
     case 'project':
@@ -43,7 +43,7 @@ export function pathFor(lang: Lang, page: Page): string {
 /** The page a URL points at. */
 export function pageOf(url: string): Page {
   const lang = langOf(url);
-  const rest = segmentsOf(url).slice(lang === 'en' ? 1 : 0);
+  const rest = segmentsOf(url).slice(lang === 'de' ? 1 : 0);
   const names = SEGMENTS;
   if (rest.length === 0) return { kind: 'home' };
   if (rest.length === 2 && rest[0] === names.project) return { kind: 'project', id: rest[1] };
