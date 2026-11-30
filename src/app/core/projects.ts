@@ -406,8 +406,8 @@ export const PROJECTS: readonly Project[] = [
       en: 'Dashboard for Docker Swarm and Compose',
     },
     description: {
-      de: 'Ein Dashboard für Docker Swarm und Compose, das nur liest und nichts verändert, mit Logs, die Stacktraces zusammenhalten.',
-      en: 'A dashboard for Docker Swarm and Compose that only reads and changes nothing, with logs that keep stack traces together.',
+      de: 'Ein Dashboard für Docker Swarm und Compose, das nur liest, bis du etwas anderes erlaubst, mit Logs, die Stacktraces zusammenhalten.',
+      en: 'A dashboard for Docker Swarm and Compose that is read-only until you say otherwise, with logs that keep stack traces together.',
     },
     about: {
       de: [
@@ -425,7 +425,7 @@ export const PROJECTS: readonly Project[] = [
         'Wiederholte Fehler werden nach Exception und Meldung gruppiert, mit ihrer Häufigkeit über die Zeit.',
         'Logs durchsuchen, live verfolgen, als Link teilen und als .log, .jsonl oder .csv exportieren.',
         'Abstürze, Out-of-Memory-Kills und Deploys sind in den Zeitgrafiken markiert. Fehler, die erst nach einem Deploy auftreten, werden hervorgehoben.',
-        'Nur lesend: Der Docker-Client sendet ausschließlich GET-Anfragen.',
+        'Jede Verbindung startet nur lesend. Erst wenn du es erlaubst, kann Stackline Services neu starten, stoppen, starten oder skalieren. Es legt nie etwas an und löscht nie etwas.',
         'Als Desktop-App für Windows, macOS und Linux oder als einzelne Binärdatei mit Dashboard im Browser.',
       ],
       en: [
@@ -433,7 +433,7 @@ export const PROJECTS: readonly Project[] = [
         'Repeated errors are grouped by exception and message, with their frequency over time.',
         'Search logs, follow them live, share a link to the view and export .log, .jsonl or .csv.',
         'Crashes, out-of-memory kills and deploys are marked on the time graphs. Errors that only started after a deploy are flagged.',
-        'Read-only: the Docker client only sends GET requests.',
+        'Every connection starts read-only. Only after you allow it can Stackline restart, stop, start or scale services. It never creates or removes anything.',
         'As a desktop app for Windows, macOS and Linux, or a single binary that opens the dashboard in your browser.',
       ],
     },
