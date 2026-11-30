@@ -1,5 +1,10 @@
 <section class="sec proj" id="projects">
-  <div class="ghostword" aria-hidden="true" [class.out]="leaving()">{{ project().ghost }}</div>
+  <div
+    class="ghostword"
+    aria-hidden="true"
+    [attr.data-text]="project().ghost"
+    [class.out]="leaving()"
+  ></div>
 
   <div class="container-xxl">
     <div class="row align-items-center gx-lg-5 gy-4 stage">

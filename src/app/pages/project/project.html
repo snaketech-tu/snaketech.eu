@@ -1,7 +1,5 @@
 <section class="sec page">
-  @if (project(); as p) {
-    <app-backdrop [word]="p.ghost" [label]="tag()" />
-  }
+  <app-backdrop [word]="project()?.ghost ?? ''" [label]="tag()" />
   <div class="container-xxl">
     <a
       class="back lb link-line"

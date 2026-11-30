@@ -2,33 +2,31 @@ import { Component, input } from '@angular/core';
 
 /**
  * Background of a long page, in the manner of a game menu: slanted slabs, a large outlined
- * word and small shapes that fade in and out, each on its own rhythm (.breathe in
- * _base.scss). It stays in view while the page scrolls over it.
+ * word and small shapes that fade in and out, each on its own rhythm. It stays in view
+ * while the page scrolls over it.
  *
- * Everything is CSS: every shape is its own element, so a fade only touches that element.
- * With reduced motion the shapes simply stand still. Put it directly inside a positioned
- * block that does not scroll by itself (`overflow: clip`, not `hidden`).
+ * Every shape is its own element and only its opacity changes, so the browser fades it
+ * without laying out or repainting the page. Where a shape sits is in the styles below;
+ * its rhythm is on the element (--t and --d, see .breathe in _base.scss). With reduced
+ * motion the shapes stand still.
+ *
+ * Put it directly inside a block that is positioned, isolated and clips with
+ * `overflow: clip`. With `overflow: hidden` it would scroll away with the page.
  */
 @Component({
   selector: 'app-backdrop',
   host: { 'aria-hidden': 'true' },
   template: `
     <div class="pin">
-      <svg class="slabs" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
-        <polygon points="800,-40 1170,-40 800,800 430,800" fill-opacity=".03" />
-        <polygon points="1240,-40 1310,-40 940,800 870,800" fill-opacity=".026" />
-      </svg>
+      <i class="slab s1"></i>
+      <i class="slab s2"></i>
+      <i class="slab s3 breathe" style="--t: 31s; --d: -7s"></i>
+      <i class="slab s4 breathe" style="--t: 37s; --d: -24s"></i>
+      <i class="slab line breathe" style="--t: 23s; --d: -15s"></i>
 
-      <!-- wide bands that come and go behind everything -->
-      <i class="band b1 breathe" style="--t: 31s; --d: -7s"></i>
-      <i class="band b2 breathe" style="--t: 37s; --d: -24s"></i>
-      <i class="band line breathe" style="--t: 23s; --d: -15s"></i>
+      <span class="ghostword word" [attr.data-text]="word()"></span>
 
-      @if (word(); as word) {
-        <span class="word">{{ word }}</span>
-      }
-
-      <svg class="piece diamond breathe" style="--t: 27s; --d: -10s" viewBox="0 0 440 440">
+      <svg class="diamond breathe" style="--t: 27s; --d: -10s" viewBox="0 0 440 440">
         <polygon
           points="220,14 426,220 220,426 14,220"
           fill="currentColor"
@@ -45,45 +43,22 @@ import { Component, input } from '@angular/core';
         />
       </svg>
 
-      <svg class="piece corner breathe" style="--t: 19s; --d: -3s" viewBox="0 0 104 52">
+      <svg class="corner breathe" style="--t: 19s; --d: -3s" viewBox="0 0 104 52">
         <polygon points="52,0 104,0 104,52" class="az-fill" />
         <polygon points="0,0 38,0 38,38" fill="none" stroke="currentColor" stroke-opacity=".3" />
       </svg>
 
-      <svg class="piece hatch breathe" style="--t: 17s; --d: -12s" viewBox="0 0 220 60">
-        <defs>
-          <pattern
-            id="bd-hatch"
-            width="14"
-            height="14"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(-60)"
-          >
-            <rect width="5" height="14" class="az-fill" />
-          </pattern>
-        </defs>
-        <polygon points="40,0 220,0 180,60 0,60" fill="url(#bd-hatch)" opacity=".24" />
-      </svg>
+      <i class="hatch breathe" style="--t: 17s; --d: -12s"></i>
 
-      <div class="piece grid breathe" style="--t: 23s; --d: -18s">
-        @if (label(); as label) {
-          <span class="tiny">{{ label }}</span>
-        }
-        <svg viewBox="0 0 50 114">
-          <defs>
-            <pattern id="bd-dots" width="16" height="16" patternUnits="userSpaceOnUse">
-              <rect width="2" height="2" fill="currentColor" />
-            </pattern>
-          </defs>
-          <rect width="50" height="114" fill="url(#bd-dots)" opacity=".35" />
-        </svg>
-      </div>
+      <span class="grid breathe" style="--t: 23s; --d: -18s">
+        <span class="print" [attr.data-text]="label()"></span>
+        <i class="dots"></i>
+      </span>
 
-      @for (cross of crosses; track $index) {
-        <svg class="piece cross breathe" [style]="cross" viewBox="0 0 20 20">
-          <path d="M10 0v20M0 10h20" stroke="currentColor" stroke-opacity=".45" />
-        </svg>
-      }
+      <i class="plus p1 breathe" style="--t: 13s; --d: -4s"></i>
+      <i class="plus p2 breathe" style="--t: 16s; --d: -11s"></i>
+      <i class="plus p3 breathe" style="--t: 21s; --d: -1s"></i>
+      <i class="plus p4 breathe" style="--t: 18s; --d: -8s"></i>
     </div>
   `,
   styles: `
@@ -95,45 +70,61 @@ import { Component, input } from '@angular/core';
       color: var(--fg);
     }
 
-    // one screen tall and held in place while the page moves
+    // one screen tall and held in place while the page moves under it
     .pin {
       position: sticky;
       top: 0;
       height: 100vh;
-      height: 100svh;
+      height: 100dvh;
       overflow: hidden;
-    }
+      contain: strict;
 
-    .slabs {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-    }
-
-    // slanted like the slabs
-    .band {
-      position: absolute;
-      top: -10%;
-      bottom: -10%;
-      transform: skewX(-23.8deg);
-
-      &::before {
-        content: '';
+      > * {
         position: absolute;
-        inset: 0;
-        background: currentColor;
-        opacity: 0.035;
       }
     }
 
-    .b1 {
+    // Shapes that fade are drawn by a pseudo-element, which carries how faint they are:
+    // the fade owns the opacity of the element itself.
+    .slab,
+    .hatch,
+    .plus {
+      &::before,
+      &::after {
+        position: absolute;
+        inset: 0;
+        background: currentColor;
+      }
+    }
+
+    // ---- slanted slabs: two stay, two come and go, and a thin azure line ----
+    .slab {
+      top: -10%;
+      bottom: -10%;
+      transform: skewX(-24deg);
+
+      &::before {
+        content: '';
+        opacity: 0.03;
+      }
+    }
+
+    .s1 {
+      left: 51%;
+      width: 31%;
+    }
+
+    .s2 {
+      left: 88%;
+      width: 6%;
+    }
+
+    .s3 {
       left: 14%;
       width: 9%;
     }
 
-    .b2 {
+    .s4 {
       left: 37%;
       width: 3.5%;
     }
@@ -148,15 +139,10 @@ import { Component, input } from '@angular/core';
       }
     }
 
+    // ---- the outlined word (.ghostword in _base.scss) ----
     .word {
-      position: absolute;
       right: -1.5%;
       bottom: -0.15em;
-      font: 800 clamp(120px, 19vw, 290px) / 0.8 var(--font-display);
-      letter-spacing: -0.03em;
-      white-space: nowrap;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--ghost);
       animation: drift 46s ease-in-out infinite alternate;
     }
 
@@ -170,11 +156,7 @@ import { Component, input } from '@angular/core';
       }
     }
 
-    .piece {
-      position: absolute;
-      overflow: visible;
-    }
-
+    // ---- small shapes ----
     .diamond {
       right: -7vmin;
       top: 17%;
@@ -191,21 +173,30 @@ import { Component, input } from '@angular/core';
       right: 5%;
       bottom: 8%;
       width: 220px;
+      height: 60px;
+      color: var(--azure);
+      clip-path: polygon(40px 0, 100% 0, calc(100% - 40px) 100%, 0 100%);
+
+      &::before {
+        content: '';
+        // stripes of 5px every 14px, with half a pixel of blur so their edges are smooth
+        background: repeating-linear-gradient(
+          30deg,
+          transparent 0,
+          currentColor 0.5px 5px,
+          transparent 5.5px 14px
+        );
+        opacity: 0.24;
+      }
     }
 
     // dot grid with a line of small print, upright in the margin beside the text
     .grid {
       left: 24px;
       bottom: 40px;
-      width: 50px;
-
-      svg {
-        display: block;
-        margin-top: 14px;
-      }
     }
 
-    .tiny {
+    .print {
       display: block;
       writing-mode: vertical-rl;
       rotate: 180deg;
@@ -214,8 +205,62 @@ import { Component, input } from '@angular/core';
       text-transform: uppercase;
       white-space: nowrap;
       color: var(--muted);
+
+      &::before {
+        content: attr(data-text);
+      }
     }
 
+    .dots {
+      display: block;
+      width: 50px;
+      height: 114px;
+      margin-top: 14px;
+      background: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0) 0 0 / 16px
+        16px;
+      opacity: 0.35;
+    }
+
+    .plus {
+      width: 21px;
+      height: 21px;
+
+      &::before,
+      &::after {
+        content: '';
+        opacity: 0.45;
+      }
+
+      &::before {
+        inset: 0 10px;
+      }
+
+      &::after {
+        inset: 10px 0;
+      }
+    }
+
+    .p1 {
+      left: 46%;
+      top: 11%;
+    }
+
+    .p2 {
+      right: 4%;
+      top: 43%;
+    }
+
+    .p3 {
+      left: 21%;
+      bottom: 9%;
+    }
+
+    .p4 {
+      left: 61%;
+      bottom: 27%;
+    }
+
+    // ---- less room, fewer shapes ----
     // the margin is too slim for the grid here
     @media (max-width: 1399.98px) {
       .grid {
@@ -228,13 +273,9 @@ import { Component, input } from '@angular/core';
       }
     }
 
-    .cross {
-      width: 20px;
-    }
-
+    // a narrow screen keeps the slabs, the word and the plus signs; the rest would only
+    // crowd the text
     @media (max-width: 991.98px) {
-      // a narrow screen keeps the slabs, the bands, the word and the plus signs; the rest
-      // would only crowd the text
       .diamond,
       .corner,
       .hatch {
@@ -252,14 +293,6 @@ import { Component, input } from '@angular/core';
 export class Backdrop {
   /** The large outlined word, e.g. the project's name in capitals. */
   readonly word = input('');
-  /** A small line of text above the dot grid. */
+  /** A line of small print beside the dot grid. */
   readonly label = input('');
-
-  /** Small plus signs: where each one sits and its own rhythm. */
-  protected readonly crosses = [
-    'left: 46%; top: 11%; --t: 13s; --d: -4s',
-    'right: 4%; top: 43%; --t: 16s; --d: -11s',
-    'left: 21%; bottom: 9%; --t: 21s; --d: -1s',
-    'left: 61%; bottom: 27%; --t: 18s; --d: -8s',
-  ];
 }

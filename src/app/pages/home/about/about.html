@@ -5,29 +5,6 @@
         <div class="cloud">
           <canvas #orb aria-hidden="true"></canvas>
           <svg viewBox="0 0 440 440" aria-hidden="true">
-            <g class="spin">
-              <circle
-                cx="220"
-                cy="220"
-                r="210"
-                fill="none"
-                stroke="currentColor"
-                stroke-opacity=".5"
-                stroke-width="5"
-                stroke-dasharray="110 550"
-              />
-            </g>
-            <g class="spin rev">
-              <circle
-                cx="220"
-                cy="220"
-                r="186"
-                fill="none"
-                stroke="currentColor"
-                stroke-opacity=".28"
-                stroke-dasharray="260 80 40 200"
-              />
-            </g>
             <circle
               cx="220"
               cy="220"
@@ -35,6 +12,30 @@
               fill="none"
               stroke="currentColor"
               stroke-opacity=".08"
+            />
+          </svg>
+          <!-- each turning ring is a picture of its own (.spin in _base.scss) -->
+          <svg class="spin" viewBox="0 0 440 440" aria-hidden="true">
+            <circle
+              cx="220"
+              cy="220"
+              r="210"
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity=".5"
+              stroke-width="5"
+              stroke-dasharray="110 550"
+            />
+          </svg>
+          <svg class="spin rev" viewBox="0 0 440 440" aria-hidden="true">
+            <circle
+              cx="220"
+              cy="220"
+              r="186"
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity=".28"
+              stroke-dasharray="260 80 40 200"
             />
           </svg>
         </div>

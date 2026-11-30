@@ -15,10 +15,14 @@ import { prefersReducedMotion } from '../../core/motion';
 import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
 import { Seo } from '../../core/seo';
+import { SITE } from '../../core/site';
 import { statsFor } from '../../core/stats';
 import { Backdrop } from '../../shared/backdrop';
 import { KeyArtCanvas } from '../../shared/key-art';
 import { WindowFrame } from '../../shared/window-frame';
+
+/** The site's address without the protocol, e.g. "snaketech.eu". */
+const HOST = new URL(SITE.url).host;
 
 /**
  * One project: what it is, what it does, links, a screenshot gallery with a lightbox and
@@ -41,8 +45,10 @@ export class ProjectPage {
   );
   protected readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
   /** Small print in the background, e.g. "snaketech.eu // Project 04 / 06". */
-  protected readonly tag = computed(
-    () => `snaketech.eu // Project ${two(this.index() + 1)} / ${two(PROJECTS.length)}`,
+  protected readonly tag = computed(() =>
+    this.project()
+      ? `${HOST} // Project ${twoDigits(this.index() + 1)} / ${twoDigits(PROJECTS.length)}`
+      : '',
   );
   protected readonly stats = computed(() => statsFor(this.project()?.repo));
   protected readonly gallery = computed(() => this.project()?.gallery ?? []);
@@ -143,6 +149,6 @@ export class ProjectPage {
   }
 }
 
-function two(value: number): string {
+function twoDigits(value: number): string {
   return String(value).padStart(2, '0');
 }

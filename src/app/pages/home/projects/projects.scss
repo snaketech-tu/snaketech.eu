@@ -6,17 +6,10 @@
   padding-block: 80px;
 }
 
-// large outlined project name behind everything
+// large outlined project name behind everything (.ghostword in _base.scss)
 .ghostword {
-  position: absolute;
   left: 3%;
   bottom: -0.16em;
-  font: 800 clamp(130px, 21vw, 300px) / 0.8 var(--font-display);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ghost);
-  pointer-events: none;
   z-index: -1;
   transition:
     opacity 0.3s,

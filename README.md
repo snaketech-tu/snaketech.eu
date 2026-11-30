@@ -28,8 +28,9 @@ Node 22 or newer.
 | Font files and their stand-ins                    | `src/styles/_fonts.scss`, `src/index.html`              |
 | Titles, descriptions and data for search engines  | `src/app/core/seo.ts`                                   |
 | The cat                                           | `src/app/shared/pixel-cat.ts`                           |
+| Background shapes of the project pages            | `src/app/shared/backdrop.ts`                            |
 
-To add a project, add an entry to `PROJECTS`. A project without a screenshot shows animated placeholder art. Its app icon goes to `public/projects/<project>/icon.svg` (or `.webp`) and is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. Every project also needs its questions and answers in `src/app/core/faq.ts`; they are shown at the bottom of its page and passed to search engines.
+A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 
@@ -56,6 +57,7 @@ The build stops with a clear message when an entry names a picture that does not
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
 - **Languages**: English is the default. A small script in `src/index.html` sends first-time visitors with a German browser to `/de` before the app has loaded; a language picked by hand is remembered and never overridden. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
+- **Background shapes**: slanted slabs, an outlined word and small shapes fade in and out behind the home page and the project pages. A shape fades when it has the class `breathe` (`src/styles/_base.scss`), with its own rhythm in `--t` and `--d`. The turning rings (`spin`) are whole elements and not parts inside an SVG, which would make the browser lay the page out again on every frame. Nothing moves for visitors who asked for reduced motion.
 - **Click feedback**: whatever is pressed sinks a little, stays down while the mouse button is held and springs back on release; the azure main buttons are also crossed by a light bar. Taps and key presses play the same movement once. One place for the whole site: `src/app/core/press.ts` (the list of elements that react is at the top; a new kind of button-like link has to be added there). Nothing moves for visitors who asked for reduced motion.
 
 ## Speed and search engines

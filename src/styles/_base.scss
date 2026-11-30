@@ -183,6 +183,8 @@ a {
   stroke: var(--azure);
 }
 
+// Turns a whole element, e.g. an <svg> that holds one ring. A part inside an SVG would
+// make the browser lay the page out again on every frame.
 .spin {
   animation: spin 60s linear infinite;
 
@@ -195,6 +197,23 @@ a {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+// A large outlined word in the background. Its text comes from data-text, so it stays
+// decoration: it is not found by the page search and not copied. Where it sits is up to
+// whoever uses it.
+.ghostword {
+  position: absolute;
+  font: 800 clamp(130px, 21vw, 300px) / 0.8 var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ghost);
+  pointer-events: none;
+
+  &::before {
+    content: attr(data-text);
   }
 }
 

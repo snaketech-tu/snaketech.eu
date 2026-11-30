@@ -66,8 +66,7 @@
   overflow: visible;
   color: var(--fg);
 
-  .spin {
-    transform-origin: 220px 220px;
+  &.spin {
     animation-duration: 140s;
 
     &.rev {

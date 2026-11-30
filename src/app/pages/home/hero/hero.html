@@ -66,31 +66,32 @@
             />
             <polygon points="232,76 388,232 232,388 76,232" class="az-fill" />
             <polygon class="core" points="220,64 376,220 220,376 64,220" />
-            <g class="spin">
-              <circle
-                cx="220"
-                cy="220"
-                r="212"
-                fill="none"
-                stroke="currentColor"
-                stroke-opacity=".35"
-                stroke-dasharray="1 10"
-              />
-            </g>
-            <g class="spin rev">
-              <circle
-                cx="220"
-                cy="220"
-                r="184"
-                fill="none"
-                class="az-stroke"
-                stroke-width="1.5"
-                stroke-dasharray="170 70 16 70"
-              />
-            </g>
             <polygon points="14,220 30,210 30,230" class="az-fill" />
             <polygon points="426,220 410,210 410,230" class="az-fill" />
             <path d="M220 0v20M220 420v20" stroke="currentColor" stroke-opacity=".45" />
+          </svg>
+          <!-- each turning ring is a picture of its own (.spin in _base.scss) -->
+          <svg class="rings spin" viewBox="0 0 440 440" aria-hidden="true">
+            <circle
+              cx="220"
+              cy="220"
+              r="212"
+              fill="none"
+              stroke="currentColor"
+              stroke-opacity=".35"
+              stroke-dasharray="1 10"
+            />
+          </svg>
+          <svg class="rings spin rev" viewBox="0 0 440 440" aria-hidden="true">
+            <circle
+              cx="220"
+              cy="220"
+              r="184"
+              fill="none"
+              class="az-stroke"
+              stroke-width="1.5"
+              stroke-dasharray="170 70 16 70"
+            />
           </svg>
           <app-pixel-cat class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
           <span class="bubble lb" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>
