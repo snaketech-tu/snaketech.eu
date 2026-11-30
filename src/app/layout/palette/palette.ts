@@ -18,6 +18,7 @@ import { Nav, SECTIONS } from '../../core/nav';
 import { PaletteControl } from '../../core/palette-control';
 import { PROJECTS } from '../../core/projects';
 import { SITE } from '../../core/site';
+import { store } from '../../core/store';
 import { Toast } from '../../core/toast';
 
 interface Command {
@@ -81,6 +82,7 @@ export class Palette {
         group: t.palAction,
         title: t.palLang,
         run: () => {
+          store.set('lang', other);
           // on the home page the section in view stays in view
           void this.router.navigate([this.i18n.alternate(other)], {
             fragment: this.i18n.page().kind === 'home' ? this.nav.section() : undefined,

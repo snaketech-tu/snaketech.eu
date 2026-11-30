@@ -5,6 +5,8 @@ import { I18n } from '../../core/i18n';
 import { Nav, SectionId } from '../../core/nav';
 import { PaletteControl } from '../../core/palette-control';
 import { SITE } from '../../core/site';
+import { store } from '../../core/store';
+import { Lang } from '../../core/texts';
 
 interface RailItem {
   id: SectionId;
@@ -35,6 +37,11 @@ export class Rail {
   protected readonly fragment = computed(() =>
     this.i18n.page().kind === 'home' ? this.nav.section() : undefined,
   );
+
+  /** A language picked by hand wins over the browser language on later visits. */
+  protected remember(lang: Lang): void {
+    store.set('lang', lang);
+  }
 
   protected readonly items: readonly RailItem[] = [
     { id: 'home', label: 'nHome', icon: 'M3 11l9-8 9 8v9h-6v-6H9v6H3z' },

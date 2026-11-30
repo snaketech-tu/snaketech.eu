@@ -1,10 +1,11 @@
 import { Component, DestroyRef, afterNextRender, effect, inject } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
 import { pressFeedback } from './core/press';
 import { findProject } from './core/projects';
 import { Seo } from './core/seo';
 import { SITE } from './core/site';
+import { store } from './core/store';
 import { Toast } from './core/toast';
 import { Palette } from './layout/palette/palette';
 import { Rail } from './layout/rail/rail';
@@ -22,6 +23,7 @@ export class App {
 
   constructor() {
     const seo = inject(Seo);
+    const router = inject(Router);
 
     // Head tags follow the page and the language.
     effect(() => {
@@ -50,5 +52,16 @@ export class App {
     // Buttons sink a little when pressed; main actions get a quick light bar.
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => pressFeedback(destroyRef));
+
+    // First visit with a German browser: open the German version of the same page.
+    // Prerendered pages do this earlier, in index.html; this covers pages without prerendering.
+    afterNextRender(() => {
+      const visitor = navigator.language?.toLowerCase() ?? '';
+      const isBot = navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent);
+      if (store.get('lang') || isBot || this.i18n.lang() !== 'en' || !visitor.startsWith('de'))
+        return;
+      store.set('lang', 'de');
+      void router.navigateByUrl(this.i18n.alternate('de') + location.hash, { replaceUrl: true });
+    });
   }
 }

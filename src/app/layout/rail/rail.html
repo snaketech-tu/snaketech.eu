@@ -60,6 +60,7 @@
     <a
       [routerLink]="i18n.alternate('en')"
       [fragment]="fragment()"
+      (click)="remember('en')"
       hreflang="en"
       lang="en"
       [class.on]="i18n.lang() === 'en'"
@@ -69,6 +70,7 @@
     <a
       [routerLink]="i18n.alternate('de')"
       [fragment]="fragment()"
+      (click)="remember('de')"
       hreflang="de"
       lang="de"
       [class.on]="i18n.lang() === 'de'"

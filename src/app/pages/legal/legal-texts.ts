@@ -88,7 +88,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Speicher im Browser',
           paragraphs: [
-            'Die Website merkt sich in deinem Browser (localStorage) das gewählte Farbschema und wie oft du die Katze gestreichelt hast. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
+            'Die Website merkt sich in deinem Browser (localStorage) die gewählte Sprache, das gewählte Farbschema und wie oft du die Katze gestreichelt hast. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
           ],
         },
         {
@@ -131,7 +131,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Storage in your browser',
           paragraphs: [
-            'The website remembers in your browser (localStorage) the colour scheme you chose and how often you petted the cat. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
+            'The website remembers in your browser (localStorage) the language you chose, the colour scheme you chose and how often you petted the cat. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
           ],
         },
         {

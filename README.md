@@ -39,7 +39,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **Command palette**: `Ctrl+K` (or `⌘K`) searches sections, projects and actions. Commands are listed in `src/app/layout/palette/palette.ts`.
 - **The cat** is pixel art drawn on a canvas. It watches the mouse, can be petted, remembers how often and gets a top hat after 50 pets (`HAT_AT` in `src/app/core/cat-state.ts`).
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
-- **Languages**: English is the default and opens for everyone; German is one click away in the menu. Nobody is switched automatically by browser language. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
+- **Languages**: English is the default. A small script in `src/index.html` sends first-time visitors with a German browser to `/de` before the app has loaded; a language picked by hand is remembered and never overridden. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
 - **Click feedback**: whatever is pressed sinks a little, stays down while the mouse button is held and springs back on release; the azure main buttons are also crossed by a light bar. Taps and key presses play the same movement once. One place for the whole site: `src/app/core/press.ts` (the list of elements that react is at the top; a new kind of button-like link has to be added there). Nothing moves for visitors who asked for reduced motion.
 
