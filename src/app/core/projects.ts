@@ -340,6 +340,32 @@ export const PROJECTS: readonly Project[] = [
         'English and German interface.',
       ],
     },
+    gallery: [
+      shot(
+        'immersive-chat/overlay',
+        1440,
+        810,
+        true,
+        'Das Chat-Overlay von Immersive Chat rechts über einem Spiel, mit Nachrichten von Twitch, YouTube und Kick',
+        'The Immersive Chat overlay on the right, on top of a game, with messages from Twitch, YouTube and Kick',
+      ),
+      shot(
+        'immersive-chat/reply',
+        1000,
+        650,
+        true,
+        'Das Antwortfeld unter dem Overlay, mit einer Antwort auf eine bestimmte Nachricht',
+        'The reply box below the overlay, replying to a specific message',
+      ),
+      shot(
+        'immersive-chat/themes',
+        860,
+        820,
+        true,
+        'Die Theme-Galerie in den Einstellungen mit den mitgelieferten Designs',
+        'The theme gallery in the settings, with the built-in designs',
+      ),
+    ],
   },
   {
     id: 'stackline',
