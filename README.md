@@ -41,7 +41,6 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
 - **Language redirect**: a small script in `src/index.html` sends first-time visitors with a non-German browser to `/en` before the app has loaded.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
-- **Cursor ring** for mouse users: `src/app/layout/cursor/cursor.ts`. It is off on touch screens and with reduced motion.
 
 ## Speed and search engines
 
