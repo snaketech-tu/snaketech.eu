@@ -137,6 +137,34 @@ a {
   }
 }
 
+// Main actions: a light bar that crosses the button when it is pressed. It rests outside the
+// button, invisible, and is moved by pressFeedback() in src/app/core/press.ts.
+.btn-primary.btn-slant {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 80%
+    );
+    transform: translateX(-130%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // the label stays in front of the bar, so it never fades while the bar passes
+  > span {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 .btn-ghost {
   --bs-btn-bg: var(--soft2);
   --bs-btn-color: var(--fg);

@@ -41,6 +41,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
 - **Language redirect**: a small script in `src/index.html` sends first-time visitors with a non-German browser to `/en` before the app has loaded.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
+- **Click feedback**: whatever is pressed sinks a little and springs back, and the azure main buttons are crossed by a light bar. One place for the whole site: `src/app/core/press.ts` (the list of elements that react is at the top). Nothing moves for visitors who asked for reduced motion.
 
 ## Speed and search engines
 

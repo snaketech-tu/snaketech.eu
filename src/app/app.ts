@@ -1,6 +1,7 @@
-import { Component, afterNextRender, effect, inject } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, effect, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
+import { pressFeedback } from './core/press';
 import { findProject } from './core/projects';
 import { Seo } from './core/seo';
 import { SITE } from './core/site';
@@ -47,6 +48,10 @@ export class App {
         project,
       });
     });
+
+    // Buttons sink a little when pressed; main actions get a quick light bar.
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => pressFeedback(destroyRef));
 
     // First visit with a non-German browser: open the English version of the same page.
     // Prerendered pages do this earlier, in index.html; this covers pages without prerendering.
