@@ -70,7 +70,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Kurz gesagt',
           paragraphs: [
-            'Diese Website setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Inhalte von Drittanbietern. Schriften, Bilder und Skripte kommen vom selben Server wie die Seite.',
+            'Diese Website setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Schriften, Bilder und Skripte kommen vom selben Server wie die Seite. Die einzige Abfrage bei einem anderen Server gilt der Versionsnummer eines Projekts und geht an GitHub (siehe „Versionsnummern“).',
           ],
         },
         {
@@ -81,9 +81,15 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
           ],
         },
         {
+          heading: 'Versionsnummern',
+          paragraphs: [
+            'Damit die Versionsnummer eines Projekts aktuell ist, fragt dein Browser beim Ansehen eines Projekts die öffentliche Schnittstelle von GitHub (api.github.com) nach dessen neuester Version. Dabei erhält GitHub, das auch diese Website ausliefert, deine IP-Adresse. Weitere Angaben werden nicht übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, das berechtigte Interesse an aktuellen Angaben.',
+          ],
+        },
+        {
           heading: 'Speicher im Browser',
           paragraphs: [
-            'Die Website merkt sich in deinem Browser (localStorage) die gewählte Sprache, das gewählte Farbschema und wie oft du die Katze gestreichelt hast. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
+            'Die Website merkt sich in deinem Browser (localStorage) die gewählte Sprache, das gewählte Farbschema, wie oft du die Katze gestreichelt hast und für kurze Zeit die zuletzt abgefragten Versionsnummern. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
           ],
         },
         {
@@ -112,7 +118,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'In short',
           paragraphs: [
-            'This website sets no cookies, uses no analytics or advertising services and loads nothing from third parties. Fonts, images and scripts come from the same server as the page.',
+            'This website sets no cookies and uses no analytics or advertising services. Fonts, images and scripts come from the same server as the page. The only request to another server asks for the version number of a project and goes to GitHub (see "Version numbers").',
           ],
         },
         {
@@ -123,9 +129,15 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
           ],
         },
         {
+          heading: 'Version numbers',
+          paragraphs: [
+            'To keep the version number of a project current, your browser asks the public interface of GitHub (api.github.com) for its latest release when you look at a project. GitHub, which also serves this website, receives your IP address in the process. Nothing else is transmitted. The legal basis is Art. 6(1)(f) GDPR, the legitimate interest in showing current information.',
+          ],
+        },
+        {
           heading: 'Storage in your browser',
           paragraphs: [
-            'The website remembers in your browser (localStorage) the language you chose, the colour scheme you chose and how often you petted the cat. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
+            'The website remembers in your browser (localStorage) the language you chose, the colour scheme you chose, how often you petted the cat and, for a short time, the version numbers it last asked for. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
           ],
         },
         {

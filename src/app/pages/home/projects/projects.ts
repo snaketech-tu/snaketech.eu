@@ -1,11 +1,20 @@
 import { Location } from '@angular/common';
-import { Component, ElementRef, computed, inject, signal, viewChildren } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n';
 import { prefersReducedMotion } from '../../../core/motion';
+import { Nav } from '../../../core/nav';
 import { PROJECTS, windowRatio, windowTitle } from '../../../core/projects';
 import { SITE } from '../../../core/site';
-import { statsFor } from '../../../core/stats';
+import { refreshRelease, statsFor } from '../../../core/stats';
 import { KeyArtCanvas } from '../../../shared/key-art';
 import { WindowFrame } from '../../../shared/window-frame';
 
@@ -38,6 +47,15 @@ export class Projects {
 
   private readonly thumbs = viewChildren<ElementRef<HTMLAnchorElement>>('thumb');
   private swapTimer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    // The version number comes with the build; GitHub is asked for a newer one once the
+    // visitor has reached this section.
+    const nav = inject(Nav);
+    afterRenderEffect(() => {
+      if (nav.section() === 'projects') void refreshRelease(this.project().repo);
+    });
+  }
 
   protected show(index: number): void {
     const next = (index + this.projects.length) % this.projects.length;

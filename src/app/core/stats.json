@@ -1,9 +1,25 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "repos": {
-    "snaketech-tu/hdrshot": { "stars": 1, "release": null, "downloads": null },
-    "snaketech-tu/kubri": { "stars": 1, "release": null, "downloads": null },
-    "snaketech-tu/immersive-chat": { "stars": 0, "release": null, "downloads": null },
-    "snaketech-tu/stackline": { "stars": 0, "release": null, "downloads": null }
+    "snaketech-tu/hdrshot": {
+      "stars": 1,
+      "release": "v2.5.0",
+      "downloads": 1140
+    },
+    "snaketech-tu/kubri": {
+      "stars": 2,
+      "release": "v1.13.2",
+      "downloads": 871
+    },
+    "snaketech-tu/immersive-chat": {
+      "stars": 0,
+      "release": "v0.4.2",
+      "downloads": 146
+    },
+    "snaketech-tu/stackline": {
+      "stars": 0,
+      "release": "v0.8.0",
+      "downloads": 818
+    }
   }
 }

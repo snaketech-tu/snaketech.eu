@@ -1,6 +1,7 @@
 // Refreshes src/app/core/stats.json with public GitHub numbers (stars, latest release, downloads)
 // for every repository linked in src/app/core/projects.ts. Runs in the deploy workflow before
-// the build, so visitors never talk to GitHub. If a request fails, the saved numbers are kept.
+// the build, so the pages carry the numbers themselves. If a request fails, the saved numbers
+// are kept. Only the version number is also asked from the browser (src/app/core/stats.ts).
 import { readFile, writeFile } from 'node:fs/promises';
 
 const projectsFile = new URL('../src/app/core/projects.ts', import.meta.url);

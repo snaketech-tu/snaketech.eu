@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, effect, inject } from '@angular/core';
+import { Component, DestroyRef, afterRenderEffect, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { faqFor } from '../../core/faq';
 import { I18n } from '../../core/i18n';
@@ -7,7 +7,7 @@ import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
 import { Seo } from '../../core/seo';
 import { SITE } from '../../core/site';
-import { statsFor } from '../../core/stats';
+import { refreshRelease, statsFor } from '../../core/stats';
 import { Backdrop } from '../../shared/backdrop';
 import { KeyArtCanvas } from '../../shared/key-art';
 import { Lightbox } from '../../shared/lightbox';
@@ -55,6 +55,9 @@ export class ProjectPage {
   });
 
   constructor() {
+    // The version number comes with the build; GitHub is asked for a newer one.
+    afterRenderEffect(() => void refreshRelease(this.project()?.repo));
+
     // Search engines get the questions as structured data, in the language of the page.
     const seo = inject(Seo);
     effect(() => {
