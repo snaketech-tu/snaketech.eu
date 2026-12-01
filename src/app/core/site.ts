@@ -9,16 +9,9 @@ export const SITE = {
   /** Discord user name. Discord has no public profile links, so the site offers to copy it. */
   discord: 'snake.tech',
   email: 'info@snaketech.eu',
-  /** Shows the small "under construction" chip while texts are still placeholders. */
-  underConstruction: true,
-  /**
-   * Who is legally responsible for the site (Impressum). While `name` is empty,
-   * the legal pages say that the details will follow.
-   */
+  /** Who is legally responsible for the site (Impressum). `address` holds one entry per line. */
   owner: {
-    name: '',
-    street: '',
-    city: '',
-    country: 'Deutschland',
+    name: 'snake.tech',
+    address: ['TBD'],
   },
 } as const;

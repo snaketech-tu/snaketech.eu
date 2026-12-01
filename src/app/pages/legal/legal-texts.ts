@@ -7,8 +7,6 @@ export interface LegalSection {
 
 export interface LegalDoc {
   title: string;
-  /** Shown instead of the owner's details while they are not filled in. */
-  pending?: string;
   sections: LegalSection[];
 }
 
@@ -20,7 +18,6 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
   legal: {
     de: {
       title: 'Impressum',
-      pending: 'Name und Anschrift werden ergänzt.',
       sections: [
         {
           heading: 'Haftung für Inhalte',
@@ -44,7 +41,6 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
     },
     en: {
       title: 'Legal notice',
-      pending: 'Name and address will be added.',
       sections: [
         {
           heading: 'Liability for content',
@@ -70,7 +66,6 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
   privacy: {
     de: {
       title: 'Datenschutz',
-      pending: 'Name und Anschrift des Verantwortlichen werden ergänzt.',
       sections: [
         {
           heading: 'Kurz gesagt',
@@ -113,7 +108,6 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
     },
     en: {
       title: 'Privacy',
-      pending: "The controller's name and address will be added.",
       sections: [
         {
           heading: 'In short',

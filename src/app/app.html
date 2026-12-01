@@ -2,12 +2,6 @@
 
 <app-rail />
 
-@if (site.underConstruction) {
-  <aside class="dev" aria-label="Status">
-    <div class="note">{{ i18n.t().note }}</div>
-  </aside>
-}
-
 <main #main tabindex="-1">
   <router-outlet />
 </main>

@@ -19,7 +19,6 @@ import { Rail } from './layout/rail/rail';
 export class App {
   protected readonly i18n = inject(I18n);
   protected readonly toast = inject(Toast);
-  protected readonly site = SITE;
 
   constructor() {
     const seo = inject(Seo);

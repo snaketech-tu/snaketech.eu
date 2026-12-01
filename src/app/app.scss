@@ -19,21 +19,6 @@ main:focus {
   outline: none;
 }
 
-.dev {
-  position: fixed;
-  z-index: 55;
-  top: calc(10px + env(safe-area-inset-top, 0px));
-  right: max(12px, env(safe-area-inset-right, 0px));
-  max-width: calc(100% - 24px);
-}
-
-.note {
-  background: var(--amber);
-  color: #1a1000;
-  font: 500 11px/1.4 var(--font-mono);
-  padding: 3px 10px;
-}
-
 .toast {
   position: fixed;
   left: 50%;

@@ -7,7 +7,6 @@ const de = {
   metaLegal: 'Impressum von snake.tech: wer diese Website betreibt und wie man Kontakt aufnimmt.',
   metaPrivacy:
     'Datenschutzerklärung von snake.tech: welche Daten beim Besuch dieser Website anfallen und was mit ihnen geschieht.',
-  note: 'Im Aufbau · Impressum fehlt noch',
   menu: 'Hauptmenü',
   language: 'Sprache',
   nHome: 'Start',
@@ -100,7 +99,6 @@ const en: Texts = {
   metaLegal: 'Legal notice of snake.tech: who runs this website and how to get in touch.',
   metaPrivacy:
     'Privacy policy of snake.tech: which data a visit to this website involves and what happens to it.',
-  note: 'Under construction · legal details still missing',
   menu: 'Main menu',
   language: 'Language',
   nHome: 'Home',

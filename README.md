@@ -17,18 +17,18 @@ Node 22 or newer.
 
 ## Where things are
 
-| What                                              | Where                                                   |
-| ------------------------------------------------- | ------------------------------------------------------- |
-| Projects shown in the selector                    | `src/app/core/projects.ts`                              |
-| Hand-written FAQ of a project (optional)          | `src/app/core/faq.ts`                                   |
-| All texts, German and English                     | `src/app/core/texts.ts`                                 |
-| Contact address, owner, "under construction" chip | `src/app/core/site.ts`                                  |
-| Project screenshots                               | `public/projects/`                                      |
-| Colours and fonts                                 | `src/styles/_tokens.scss`, `src/styles/_bootstrap.scss` |
-| Font files and their stand-ins                    | `src/styles/_fonts.scss`, `src/index.html`              |
-| Titles, descriptions and data for search engines  | `src/app/core/seo.ts`                                   |
-| The cat                                           | `src/app/shared/pixel-cat.ts`                           |
-| Background shapes of the project pages            | `src/app/shared/backdrop.ts`                            |
+| What                                             | Where                                                   |
+| ------------------------------------------------ | ------------------------------------------------------- |
+| Projects shown in the selector                   | `src/app/core/projects.ts`                              |
+| Hand-written FAQ of a project (optional)         | `src/app/core/faq.ts`                                   |
+| All texts, German and English                    | `src/app/core/texts.ts`                                 |
+| Contact address, owner                           | `src/app/core/site.ts`                                  |
+| Project screenshots                              | `public/projects/`                                      |
+| Colours and fonts                                | `src/styles/_tokens.scss`, `src/styles/_bootstrap.scss` |
+| Font files and their stand-ins                   | `src/styles/_fonts.scss`, `src/index.html`              |
+| Titles, descriptions and data for search engines | `src/app/core/seo.ts`                                   |
+| The cat                                          | `src/app/shared/pixel-cat.ts`                           |
+| Background shapes of the project pages           | `src/app/shared/backdrop.ts`                            |
 
 A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
 
