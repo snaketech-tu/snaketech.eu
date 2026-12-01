@@ -8,6 +8,9 @@ export const SITE = {
   githubUser: 'snaketech-tu',
   /** Discord user name. Discord has no public profile links, so the site offers to copy it. */
   discord: 'snake.tech',
+  /** Ko-fi page, for visitors who want to support the projects. */
+  kofi: 'https://ko-fi.com/snake_tech',
+  kofiUser: 'snake_tech',
   email: 'info@snaketech.eu',
   /** Who is legally responsible for the site (Impressum). `address` holds one entry per line. */
   owner: {

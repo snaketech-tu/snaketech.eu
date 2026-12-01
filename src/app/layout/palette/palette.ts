@@ -125,6 +125,12 @@ export class Palette {
         run: () => void window.open(SITE.github, '_blank', 'noopener'),
       },
       {
+        id: 'kofi',
+        group: t.palAction,
+        title: t.palKofi,
+        run: () => void window.open(SITE.kofi, '_blank', 'noopener'),
+      },
+      {
         id: 'legal',
         group: t.palGo,
         title: t.legalNotice,

@@ -95,7 +95,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Externe Links',
           paragraphs: [
-            'Links zu GitHub und zu Projektseiten führen zu anderen Anbietern. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen.',
+            'Links zu GitHub, Ko-fi und zu Projektseiten führen zu anderen Anbietern. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen.',
           ],
         },
         {
@@ -137,7 +137,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'External links',
           paragraphs: [
-            'Links to GitHub and to project websites lead to other providers. Data is only transferred to such a provider once you click one of these links.',
+            'Links to GitHub, Ko-fi and to project websites lead to other providers. Data is only transferred to such a provider once you click one of these links.',
           ],
         },
         {

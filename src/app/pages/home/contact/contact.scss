@@ -4,6 +4,8 @@
 }
 
 .cbox {
+  // the tiles below arrange themselves by the room this box has
+  container-type: inline-size;
   position: relative;
   padding: clamp(28px, 5vw, 64px);
   border-top: 3px solid var(--azure);
@@ -31,14 +33,31 @@ h2 {
   text-wrap: balance;
 }
 
-// ---- Discord and GitHub: two large tiles ----
+// ---- Discord, GitHub and Ko-fi: large tiles ----
+// One below the other, then two in a row with a last single tile across the full width,
+// then all in one row.
 .socials {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
   margin: clamp(24px, 3.4vw, 40px) 0 0;
   padding: 0;
+
+  @container (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 1000px) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+
+    > :last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+  }
 }
 
 .soc {
@@ -124,6 +143,23 @@ h2 {
   &:focus-visible {
     outline: 2px solid var(--azure-hi);
     outline-offset: 3px;
+  }
+}
+
+// three tiles in one row are narrower: a little tighter, so the names keep their room
+@container (min-width: 1000px) {
+  .soc {
+    column-gap: 16px;
+    padding-inline: 22px;
+
+    svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .who {
+      font-size: 22px;
+    }
   }
 }
 

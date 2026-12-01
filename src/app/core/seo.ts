@@ -178,7 +178,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     jobTitle: SITE.role,
     email: SITE.email,
     description: shorten(t.metaDescription),
-    sameAs: [SITE.github],
+    sameAs: [SITE.github, SITE.kofi],
     knowsAbout: KNOWS_ABOUT,
   };
   const webPage = {
