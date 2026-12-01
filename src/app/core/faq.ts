@@ -321,12 +321,12 @@ const FAQ: Record<string, readonly Question[]> = {
     },
   ],
 
-  'b2b-shop': [
+  'custom-software': [
     {
       q: { de: 'Was ist das für ein Projekt?', en: 'What kind of project is this?' },
       a: {
-        de: 'Mein Job: ein B2B-Shop auf Basis des Spring Framework, betrieben mit Kubernetes und Docker.',
-        en: 'My day job: a B2B shop built on the Spring Framework and run with Kubernetes and Docker.',
+        de: 'Mein Job: individuelle Softwarelösungen im großen Maßstab, gebaut mit dem Spring Framework und betrieben mit Kubernetes und Docker.',
+        en: 'My day job: custom software solutions at scale, built on the Spring Framework and run with Kubernetes and Docker.',
       },
     },
     {

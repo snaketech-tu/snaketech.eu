@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { OLD_SEGMENTS, SEGMENTS } from './core/paths';
+import { PROJECTS } from './core/projects';
 
 /**
  * Every page exists in English (root) and German (/de). Both render the same component;
@@ -22,6 +23,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.HomePage),
     data: { reuse: 'home' },
   },
+  // a renamed project: the addresses of its former ids lead to its page
+  ...PROJECTS.flatMap((project) =>
+    (project.formerIds ?? []).flatMap((former) => [
+      {
+        path: `${SEGMENTS.project}/${former}`,
+        redirectTo: `/${SEGMENTS.project}/${project.id}`,
+      },
+      {
+        path: `de/${SEGMENTS.project}/${former}`,
+        redirectTo: `/de/${SEGMENTS.project}/${project.id}`,
+      },
+    ]),
+  ),
   {
     path: `${SEGMENTS.project}/:id`,
     loadComponent: () => import('./pages/project/project').then((m) => m.ProjectPage),

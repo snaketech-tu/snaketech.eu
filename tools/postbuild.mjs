@@ -2,8 +2,8 @@
 // 1. GitHub Pages serves 404.html for unknown paths. Give it the client-side app shell,
 //    so the Angular router can show the "not found" page.
 // 2. Write sitemap.xml and robots.txt from the list of prerendered routes.
-// 3. Replace the pages of former addresses (English below /en, German words) with redirect
-//    pages that also tell search engines where the page lives now.
+// 3. Replace the pages of former addresses (the redirects in src/app/app.routes.ts) with
+//    redirect pages that also tell search engines where the page lives now.
 // 4. Give the preload links of each page's script a low priority, so they never hold up
 //    the first paint, and check that the share card each page names exists.
 import { execFileSync } from 'node:child_process';
@@ -13,19 +13,16 @@ const SITE = 'https://snaketech.eu';
 const dist = new URL('../dist/snaketech/', import.meta.url);
 const browser = new URL('browser/', dist);
 
-// Former addresses and where they point now (see the redirects in src/app/app.routes.ts):
-// English once lived below /en and is now at the root; the German pages once had German words
-// in their paths and now live below /de.
-const GERMAN_WORDS = { projekte: 'projects', impressum: 'legal-notice', datenschutz: 'privacy' };
-const germanWords = new RegExp(`^/(${Object.keys(GERMAN_WORDS).join('|')})(?=/|$)`);
-const oldEnglish = /^\/en(?=\/|$)/;
-const moved = (path) => oldEnglish.test(path) || germanWords.test(path);
-const target = (path) =>
-  oldEnglish.test(path)
-    ? path.replace(oldEnglish, '') || '/'
-    : path.replace(germanWords, (_, word) => `/de/${GERMAN_WORDS[word]}`);
-
 const slash = (path) => (path.endsWith('/') ? path : `${path}/`);
+const fileOf = (path) => new URL(`.${slash(path)}index.html`, browser);
+
+/**
+ * Where a prerendered page sends its visitor on, if it is the small page the build writes
+ * for a redirect in src/app/app.routes.ts (a former address); undefined for a real page.
+ * It also knows the redirect pages written below, so this script can run twice.
+ */
+const redirectTarget = (html) =>
+  html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
 
 /** Day of the last commit, so the sitemap only reports a change when there was one. */
 function lastChange() {
@@ -46,10 +43,25 @@ try {
     shell.replace('</title>', '</title>\n    <meta name="robots" content="noindex">'),
   );
 
+  // The base path is "/" on the custom domain and "/<repo>/" on github.io.
+  const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
+
   const { routes } = JSON.parse(await readFile(new URL('prerendered-routes.json', dist), 'utf8'));
   const all = Object.keys(routes).sort();
-  const pages = all.filter((path) => !moved(path));
-  const redirects = all.filter(moved);
+  const htmlOf = new Map(
+    await Promise.all(all.map(async (path) => [path, await readFile(fileOf(path), 'utf8')])),
+  );
+  // former addresses and where each one leads now, as a path like those in `all`:
+  // without the base and without a slash at the end
+  const redirects = new Map(
+    all.flatMap((path) => {
+      const to = redirectTarget(htmlOf.get(path));
+      if (!to) return [];
+      const local = to.startsWith(`${base}/`) ? to.slice(base.length) : to;
+      return [[path, local.replace(/(.)\/$/, '$1')]];
+    }),
+  );
+  const pages = all.filter((path) => !redirects.has(path));
 
   // Sitemap: every page with its last change and its two language versions.
   const english = (path) => path.replace(/^\/de(?=\/|$)/, '') || '/';
@@ -75,14 +87,10 @@ try {
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
   );
 
-  // The base path is "/" on the custom domain and "/<repo>/" on github.io.
-  const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
-
   // The build adds <link rel="modulepreload"> for the script of each page. Fetching it early
   // is right, but text and layout come first: the page is already readable without it.
   for (const path of pages) {
-    const file = new URL(`.${slash(path)}index.html`, browser);
-    const html = await readFile(file, 'utf8');
+    const html = htmlOf.get(path);
     // every page names its share card; a new project needs one drawn first
     // (without the fingerprint that follows the file name)
     const card = html.match(/property="og:image" content="([^"?]+)/)?.[1]?.replace(`${SITE}/`, '');
@@ -103,7 +111,7 @@ try {
       });
     }
     await writeFile(
-      file,
+      fileOf(path),
       html.replaceAll(
         '<link rel="modulepreload" href',
         '<link rel="modulepreload" fetchpriority="low" href',
@@ -112,10 +120,13 @@ try {
   }
 
   // Redirect pages, with the same base path.
-  for (const path of redirects) {
-    const to = slash(target(path));
+  for (const path of redirects.keys()) {
+    // a former address can lead to another former address: go on to the page itself
+    let target = redirects.get(path);
+    while (redirects.has(target)) target = redirects.get(target);
+    const to = slash(target);
     await writeFile(
-      new URL(`.${path}/index.html`, browser),
+      fileOf(path),
       `<!doctype html>
 <html lang="${to.startsWith('/de/') ? 'de' : 'en'}">
   <head>
@@ -133,7 +144,7 @@ try {
   }
 
   console.log(
-    `postbuild: wrote 404.html, robots.txt, sitemap.xml with ${pages.length} pages and ${redirects.length} redirect pages`,
+    `postbuild: wrote 404.html, robots.txt, sitemap.xml with ${pages.length} pages and ${redirects.size} redirect pages`,
   );
 } catch (error) {
   console.error(`postbuild failed: ${error.message}`);

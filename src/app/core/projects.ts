@@ -23,7 +23,10 @@ export interface Screenshot {
 }
 
 export interface Project {
+  /** Also the last part of the project page's address. */
   id: string;
+  /** Ids the project had before a rename. Their addresses lead on to the page of `id`. */
+  formerIds?: readonly string[];
   name: string;
   /** The project's own app icon, a file in public/projects/<project>/. Without one, its first letter is shown. */
   icon?: string;
@@ -85,6 +88,9 @@ type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghos
  * answers (written from the entry by faqFor() in faq.ts unless faq.ts has its own) and a share
  * card (drawn by tools/make-share-cards.mjs on every deploy). Pictures go into
  * public/projects/<id>/.
+ *
+ * Renaming one: change `id` and put the old one into `formerIds`, so links to the old
+ * address still arrive.
  */
 const ENTRIES: readonly ProjectEntry[] = [
   {
@@ -469,9 +475,9 @@ const ENTRIES: readonly ProjectEntry[] = [
     },
   },
   {
-    id: 'b2b-shop',
-    name: 'B2B Shop',
-    ghost: 'B2B SHOP',
+    id: 'custom-software',
+    formerIds: ['b2b-shop'],
+    name: 'Custom Software',
     art: 'nodes',
     status: 'locked',
     context: 'work',
@@ -481,8 +487,8 @@ const ENTRIES: readonly ProjectEntry[] = [
       en: 'My day job with Spring, Kubernetes and Docker',
     },
     description: {
-      de: 'Mein Job: ein B2B-Shop auf Basis des Spring Framework, betrieben mit Kubernetes und Docker. Der Code gehört meinem Arbeitgeber und bleibt privat.',
-      en: 'My day job: a B2B shop built on the Spring Framework and run with Kubernetes and Docker. The code belongs to my employer and stays private.',
+      de: 'In meinem Job arbeite ich an individuellen Softwarelösungen im großen Maßstab, gebaut mit dem Spring Framework und betrieben mit Kubernetes und Docker. Der Code gehört meinem Arbeitgeber und bleibt privat.',
+      en: 'At my day job I work on custom software solutions at scale, built on the Spring Framework and run with Kubernetes and Docker. The code belongs to my employer and stays private.',
     },
     about: {
       de: [

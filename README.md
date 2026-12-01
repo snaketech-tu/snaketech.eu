@@ -49,6 +49,8 @@ Everything else follows from that entry:
 
 The build stops with a clear message when an entry names a picture that does not exist.
 
+To rename a project, change its `id` and list the old one in `formerIds`. The old addresses then lead on to the new page. Own questions in `faq.ts` and the picture folder are named by the id and move with it.
+
 ## Extras
 
 - **Dark design**: the switch is in the menu. The choice is kept in the browser.
@@ -70,7 +72,7 @@ The build stops with a clear message when an entry names a picture that does not
 - **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
 - **Share cards**: the picture a chat or social network shows next to a link. The home card has the logo and the name; every project page has its own card with icon, name, tagline and first screenshot, in both languages. `tools/make-share-cards.mjs` draws them from the project list into `public/share/`. The deploy does that before every build, so a new or changed project gets its card by itself; the pictures in the repository are what a local build uses (the file explains how to refresh them). Every card's address carries a fingerprint of its picture (`?v=…`, from `src/app/core/share-cards.json`, written by the same tool), so chats and browsers fetch a changed card instead of showing the old one from their cache.
 - **Version numbers and GitHub numbers**: `tools/fetch-stats.mjs` reads stars, latest release and downloads of every linked repository before each build (on every push and once a day) and saves them in `src/app/core/stats.json`, so the pages and their structured data carry them. For a release published since the last build, the browser asks GitHub for the latest release of the project on screen and shows that (`src/app/core/stats.ts`); the answer is kept for 15 minutes. A project without a repository, such as a private one, shows no version.
-- **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses.
+- **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses. A former address is any redirect in `src/app/app.routes.ts`; its page names the new address for search engines too.
 - **Icons** for phones (`public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from `public/favicon.svg` with `tools/make-icons.mjs`.
 
 ## Deploy
