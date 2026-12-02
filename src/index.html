@@ -52,13 +52,35 @@
         descent-override: 15%;
         line-gap-override: 0%;
       }
+
+      /* Surfaces of the dark design. Here and not in _tokens.scss, so they are there at the
+         first paint (see the note in that file). */
+      html[data-bs-theme='dark'] {
+        --bg: #0d0f13;
+        --bg2: #15181e;
+        --bg3: #050608;
+        --home-glow: #1b2029;
+        --rail-bg: rgba(13, 15, 19, 0.86);
+        --glass-a: rgba(34, 39, 48, 0.82);
+        --glass-b: rgba(20, 23, 29, 0.55);
+        --glass-hi: rgba(255, 255, 255, 0.09);
+        --shadow: rgba(0, 0, 0, 0.5);
+      }
     </style>
     <script>
-      // Applies the saved design before the first paint.
-      try {
-        if (localStorage.getItem('st-theme') === 'dark')
-          document.documentElement.setAttribute('data-bs-theme', 'dark');
-      } catch (e) {}
+      // Applies the design before the first paint: the one picked with the switch, otherwise
+      // the system's (see src/app/core/appearance.ts). The page itself is written light.
+      (function () {
+        var picked = null;
+        try {
+          picked = localStorage.getItem('st-theme');
+        } catch (e) {}
+        var dark = picked ? picked === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (!dark) return;
+        document.documentElement.setAttribute('data-bs-theme', 'dark');
+        document.querySelector('meta[name="theme-color"]').content = '#0d0f13';
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      })();
     </script>
   </head>
   <body>

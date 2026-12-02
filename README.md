@@ -53,7 +53,7 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 
 ## Extras
 
-- **Dark design**: the switch is in the menu. The choice is kept in the browser.
+- **Dark design**: the site follows the system setting for light or dark, also when it changes while the page is open. The switch in the menu overrides it, and that choice is kept in the browser; switching back to what the system says makes the site follow the system again (`src/app/core/appearance.ts`, and a small script in `src/index.html` that applies the design before the first paint).
 - **Command palette**: `Ctrl+K` (or `⌘K`) searches sections, projects and actions. Commands are listed in `src/app/layout/palette/palette.ts`.
 - **The cat** is pixel art drawn on a canvas. It watches the mouse, can be petted, remembers how often and gets a top hat after 50 pets (`HAT_AT` in `src/app/core/cat-state.ts`).
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.

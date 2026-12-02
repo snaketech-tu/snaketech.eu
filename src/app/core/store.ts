@@ -19,4 +19,11 @@ export const store = {
       // storage unavailable: the value just lasts for this visit
     }
   },
+  remove(key: string): void {
+    try {
+      localStorage.removeItem(PREFIX + key);
+    } catch {
+      // storage unavailable: there is nothing to remove
+    }
+  },
 };

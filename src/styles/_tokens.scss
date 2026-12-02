@@ -63,15 +63,7 @@
   color: var(--fg);
 }
 
-// The dark design for the whole page: the same flip, plus the surfaces.
-html[data-bs-theme='dark'] {
-  --bg: #0d0f13;
-  --bg2: #15181e;
-  --bg3: #050608;
-  --home-glow: #1b2029;
-  --rail-bg: rgba(13, 15, 19, 0.86);
-  --glass-a: rgba(34, 39, 48, 0.82);
-  --glass-b: rgba(20, 23, 29, 0.55);
-  --glass-hi: rgba(255, 255, 255, 0.09);
-  --shadow: rgba(0, 0, 0, 0.5);
-}
+// The dark design for the whole page is the same flip plus the surfaces. Those surface
+// tokens (html[data-bs-theme='dark']) are in src/index.html: the pages are prerendered light,
+// so the styles the build puts into each page would leave them out, and a dark page would
+// start with light surfaces until this stylesheet has loaded.
