@@ -205,7 +205,7 @@ a {
 // whoever uses it.
 .ghostword {
   position: absolute;
-  font: 800 clamp(130px, 21vw, 300px) / 0.8 var(--font-display);
+  font: 800 clamp(130px, 21vw, 300px) / 0.8 var(--font-outline);
   letter-spacing: -0.03em;
   white-space: nowrap;
   color: transparent;

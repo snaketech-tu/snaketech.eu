@@ -35,6 +35,8 @@
   // The big "snake.tech" has its own font, a cut-down Archivo (tools/make-wordmark-font.py).
   // The "… Fallback" names are system fonts fitted to the web font's size, see _fonts.scss.
   --font-display: 'Saira Variable', 'Saira Fallback', ui-sans-serif, system-ui, sans-serif;
+  // For words drawn as an outline only. A character this font lacks comes from Saira itself.
+  --font-outline: 'Saira Outline', var(--font-display);
   --font-text: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-wordmark:
     'Snake Wordmark', 'Snake Wordmark Fallback', ui-sans-serif, system-ui, sans-serif;

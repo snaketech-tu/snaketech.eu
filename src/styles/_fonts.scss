@@ -66,6 +66,16 @@ $latin-ext:
   src: url('./fonts/wordmark.woff2') format('woff2');
 }
 
+// Saira for the big outlined words in the background: every letter is one closed shape, so
+// no lines cross inside it (tools/make-outline-font.py).
+@font-face {
+  font-family: 'Saira Outline';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/outline.woff2') format('woff2');
+}
+
 // Stand-ins shown until a web font has loaded: the fonts named "… Fallback" in _tokens.scss.
 // Each is a system font stretched to the width and line height of the web font it replaces,
 // so the text does not jump when the real font arrives. They are defined in src/index.html,
