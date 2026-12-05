@@ -1,4 +1,4 @@
-import { Project } from './projects';
+import { PROJECTS, Project } from './projects';
 import { Lang } from './texts';
 
 type Text = Record<Lang, string>;
@@ -6,6 +6,20 @@ type Text = Record<Lang, string>;
 export interface Question {
   q: Text;
   a: Text;
+}
+
+/** Items as a part of a sentence: "A, B and C", in English without a comma before "and". */
+function list(lang: Lang, items: readonly string[]): string {
+  const locale = lang === 'en' ? 'en-GB' : lang;
+  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(items);
+}
+
+/** The names of the projects whose code is public. */
+function openSource(lang: Lang): string {
+  return list(
+    lang,
+    PROJECTS.filter((p) => p.repo).map((p) => p.name),
+  );
 }
 
 /**
@@ -321,6 +335,160 @@ const FAQ: Record<string, readonly Question[]> = {
     },
   ],
 
+  faktur4j: [
+    {
+      q: { de: 'Was ist faktur4j?', en: 'What is faktur4j?' },
+      a: {
+        de: 'Eine Open-Source-Bibliothek für E-Rechnungen nach EN16931. Sie liest, schreibt und prüft ZUGFeRD, Factur-X und XRechnung, berechnet Summen und Umsatzsteuer und zeichnet die sichtbare Rechnung als PDF/A-3, auf Deutsch oder Englisch.',
+        en: 'An open source library for EN16931 e-invoices. It reads, writes and validates ZUGFeRD, Factur-X and XRechnung, calculates totals and VAT and draws the visible invoice as a PDF/A-3 file, in German or English.',
+      },
+    },
+    {
+      q: {
+        de: 'Welche Formate und Profile unterstützt faktur4j?',
+        en: 'Which formats and profiles does faktur4j support?',
+      },
+      a: {
+        de: 'Die Syntaxen CII und UBL, als reines XML oder als hybrides PDF mit eingebettetem XML. Unterstützt werden alle Profile von ZUGFeRD 2.5 und Factur-X 1.09: MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED und XRECHNUNG. UBL deckt Rechnungen und Gutschriften für XRechnung und Peppol ab.',
+        en: 'CII and UBL syntax, as plain XML or as a hybrid PDF with the XML embedded. All profiles of ZUGFeRD 2.5 and Factur-X 1.09 are supported: MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED and XRECHNUNG. UBL covers invoices and credit notes for XRechnung and Peppol.',
+      },
+    },
+    {
+      q: {
+        de: 'Brauche ich für eine gültige E-Rechnung ein PDF?',
+        en: 'Do I need a PDF for a valid e-invoice?',
+      },
+      a: {
+        de: 'Nein. Seit der deutschen E-Rechnungspflicht ist eine XRechnung oder eine CII- oder UBL-Datei auch ohne PDF eine gültige Rechnung. Das PDF ist freiwillig: faktur4j zeichnet es auf Wunsch und bettet das XML ein, das ergibt eine hybride ZUGFeRD- oder Factur-X-Rechnung.',
+        en: 'No. Since the German e-invoice mandate, an XRechnung or a CII or UBL file is a valid invoice without any PDF. The PDF is optional: faktur4j draws it on request and embeds the XML, which gives a ZUGFeRD or Factur-X hybrid invoice.',
+      },
+    },
+    {
+      q: {
+        de: 'Kann ich faktur4j ohne Java nutzen?',
+        en: 'Can I use faktur4j without Java?',
+      },
+      a: {
+        de: 'Ja. Das Kommandozeilen-Tool, der REST-Server und das Docker-Image ghcr.io/snaketech-tu/faktur4j leisten dasselbe wie die Bibliothek. Dein Programm übergibt die Rechnung als JSON, für das es ein JSON Schema gibt, und bekommt XML oder PDF zurück.',
+        en: 'Yes. The command line tool, the REST server and the Docker image ghcr.io/snaketech-tu/faktur4j do the same work as the library. Your program passes the invoice as JSON, for which there is a JSON Schema, and gets XML or a PDF back.',
+      },
+    },
+    {
+      q: {
+        de: 'Wie binde ich faktur4j in ein Java-Projekt ein?',
+        en: 'How do I add faktur4j to a Java project?',
+      },
+      a: {
+        de: 'Über Maven Central, Gruppe eu.snaketech.faktur4j. Ein BOM hält die Versionen der Module zusammen, und du nimmst nur die Module, die du brauchst, etwa faktur4j-cii zum Schreiben und Lesen von CII. faktur4j läuft ab Java 8 und wird auf JDK 8, 11, 17, 21 und 25 getestet.',
+        en: 'From Maven Central, group eu.snaketech.faktur4j. A BOM keeps the versions of the modules in step, and you add only the modules you need, for example faktur4j-cii to write and read CII. faktur4j runs on Java 8 and newer and is tested on JDK 8, 11, 17, 21 and 25.',
+      },
+    },
+    {
+      q: {
+        de: 'Woher weiß ich, dass die Rechnungen korrekt sind?',
+        en: 'How do I know the invoices are correct?',
+      },
+      a: {
+        de: 'faktur4j prüft die Geschäftsregeln von EN16931, die Codelisten und die XRechnung-Regeln selbst und meldet jedes Problem einzeln. Zusätzlich prüft jeder Build die erzeugten Rechnungen mit unabhängigen, offiziellen Werkzeugen: das XML mit dem KoSIT-Validator und seiner XRechnung-Konfiguration, die hybriden PDFs mit veraPDF.',
+        en: 'faktur4j checks the EN16931 business rules, the code lists and the XRechnung rules itself and reports one finding per problem. On top of that, every build checks the generated invoices with independent, official tools: the XML with the KoSIT validator and its XRechnung configuration, the hybrid PDFs with veraPDF.',
+      },
+    },
+    {
+      q: {
+        de: 'Ich nutze Mustang. Wie aufwendig ist der Umstieg?',
+        en: 'I use Mustang. How much work is it to switch?',
+      },
+      a: {
+        de: 'faktur4j ist eine unabhängige Implementierung nach den Spezifikationen und nicht API-kompatibel zu Mustang. Umgeschrieben werden die Stellen, an denen deine Anwendung Rechnungen aufbaut, schreibt, liest oder prüft. Meist ist das eine Klasse und ein paar Aufrufe darum herum. Im Repository gibt es dafür eine Anleitung mit Beispielen.',
+        en: 'faktur4j is an independent implementation written from the specifications and is not compatible with the Mustang API. You rewrite the places where your application builds, writes, reads or checks invoices. In most applications that is one class and a few calls around it. The repository has a migration guide with examples.',
+      },
+    },
+    {
+      q: { de: 'Unter welcher Lizenz steht faktur4j?', en: 'What is the license of faktur4j?' },
+      a: {
+        de: 'Apache License 2.0. Das Kommandozeilen-Tool und das Docker-Image enthalten zusätzlich Apache PDFBox und veraPDF, das unter der MPL genutzt wird.',
+        en: 'Apache License 2.0. The command line tool and the Docker image also bundle Apache PDFBox and veraPDF, which is used under the MPL.',
+      },
+    },
+  ],
+
+  'vrr-deflicker': [
+    {
+      q: {
+        de: 'Warum flackert mein Monitor mit G-SYNC oder FreeSync?',
+        en: 'Why does my monitor flicker with G-SYNC or FreeSync?',
+      },
+      a: {
+        de: 'Mit variabler Bildwiederholrate (VRR) aktualisiert der Monitor sein Bild, sobald das Programm im Vordergrund ein Bild liefert. Zeichnet es mit 20 bis 50 Bildern pro Sekunde oder in Schüben, springt die Bildwiederholrate. Viele Panels, vor allem OLED und VA, ändern mit der Rate leicht ihre Helligkeit, und diese Sprünge siehst du als Flackern.',
+        en: 'With variable refresh rate (VRR) the monitor refreshes whenever the program in front delivers a frame. A program that draws at 20 to 50 fps, or in bursts, makes the refresh rate jump. Many panels, OLED and VA in particular, change brightness slightly with the refresh rate, and you see those jumps as flicker.',
+      },
+    },
+    {
+      q: { de: 'Wie benutze ich VRR De-Flickerer?', en: 'How do I use VRR De-Flickerer?' },
+      a: {
+        de: 'Lade VrrDeflicker.exe herunter und starte sie. Die App sitzt im Infobereich neben der Uhr. Klicke in das flackernde Programm oder Spiel und drücke Strg+Alt+Umschalt+V, um es auf die Liste zu setzen. Ein zweiter Druck nimmt es wieder herunter. Mit NVIDIA ist das alles.',
+        en: 'Download VrrDeflicker.exe and run it. The app lives in the system tray, next to the clock. Click into the flickering program or game and press Ctrl+Alt+Shift+V to add it to the list. Press it again to remove it. On NVIDIA that is all.',
+      },
+    },
+    {
+      q: {
+        de: 'Mit welchen Grafikkarten und Monitoren funktioniert es?',
+        en: 'Which graphics cards and monitors does it work with?',
+      },
+      a: {
+        de: 'Du brauchst Windows 10 oder 11 (64 Bit) und eine NVIDIA-Grafikkarte mit G-SYNC- oder G-SYNC-Compatible-Monitor oder eine AMD-Grafikkarte mit FreeSync-Monitor. Bestätigt ist die NVIDIA-Korrektur auf einer RTX 5070 Ti mit einem 165-Hz-OLED. Der Schalter für AMD ist experimentell und bisher nur gegen einen nachgebauten Treiber getestet. Berichte von anderer Hardware sind willkommen.',
+        en: 'You need Windows 10 or 11 (64-bit) and an NVIDIA GPU with a G-SYNC or G-SYNC Compatible display, or an AMD GPU with a FreeSync display. The NVIDIA fix is confirmed on an RTX 5070 Ti with a 165 Hz OLED. The switch for AMD is experimental and so far only tested against a mock driver. Reports from other hardware are welcome.',
+      },
+    },
+    {
+      q: { de: 'Verliere ich VRR in meinen Spielen?', en: 'Do I lose VRR in my games?' },
+      a: {
+        de: 'Alles, was nicht auf der Liste steht, behält VRR. Ein gelistetes Desktop-Programm hält den Monitor auf der vollen Rate, solange es im Vordergrund ist. Ein Spiel, das du im Vollbild hinzufügst, behält VRR und wird nur daran gehindert, unter die halbe Rate zu fallen. Die Korrektur gilt für den ganzen Monitor, nicht für ein einzelnes Fenster.',
+        en: 'Everything that is not on the list keeps VRR. A listed desktop program holds the display at its full rate while it has focus. A game you add while it runs full screen keeps VRR and is only stopped from dropping below half the full rate. The fix covers the whole display, not one window.',
+      },
+    },
+    {
+      q: {
+        de: 'Verträgt sich die App mit Anti-Cheat und Overlays?',
+        en: 'Does the app get along with anti-cheat and overlays?',
+      },
+      a: {
+        de: 'Ja. Sie schleust nichts in andere Programme ein, öffnet kein sichtbares Fenster und keine Direct3D-, OpenGL- oder Vulkan-Oberfläche. Steam, NVIDIA, Discord, die Xbox Game Bar und RivaTuner haben deshalb nichts, woran sie sich hängen könnten. Die Korrektur wirkt auf den Monitor, nicht auf das Spiel.',
+        en: 'Yes. It injects nothing into other programs and creates no visible window and no Direct3D, OpenGL or Vulkan surface. Steam, NVIDIA, Discord, Xbox Game Bar and RivaTuner therefore have nothing to hook. The fix acts on the display, not on the game.',
+      },
+    },
+    {
+      q: {
+        de: 'Wie mache ich alles wieder rückgängig?',
+        en: 'How do I undo everything?',
+      },
+      a: {
+        de: 'Beende die App. Sie stellt den Monitor zurück, sobald ein gelistetes Programm den Fokus verliert, wenn sie beendet wird und wenn Windows herunterfährt. Nur die Treibereinstellung für Spiele um 60 fps bleibt, bis du sie im Tray-Menü wieder zurücknimmst.',
+        en: 'Exit the app. It puts the display back whenever a listed program loses focus, when it exits and when Windows shuts down. Only the driver setting for games near 60 fps stays until you undo it in the tray menu.',
+      },
+    },
+    {
+      q: {
+        de: 'Braucht die App Administratorrechte?',
+        en: 'Does the app need administrator rights?',
+      },
+      a: {
+        de: 'Nein, mit einer Ausnahme: Wenn du die experimentelle Treibereinstellung für Spiele um 60 fps einschaltest, fragt Windows für diesen einen Schritt nach Administratorrechten. Die App selbst läuft weiter ohne.',
+        en: 'No, with one exception: if you switch on the experimental driver setting for games near 60 fps, Windows asks for administrator permission for that one step. The app itself keeps running without it.',
+      },
+    },
+    {
+      q: {
+        de: 'Warum warnt Windows beim ersten Start?',
+        en: 'Why does Windows warn me on first launch?',
+      },
+      a: {
+        de: 'Die exe ist nicht signiert, deshalb meldet SmartScreen einen unbekannten Herausgeber. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. VRR De-Flickerer ist Open Source unter der Apache-2.0-Lizenz und ein unabhängiges Projekt, das nicht mit NVIDIA oder AMD verbunden ist.',
+        en: 'The exe is not signed, so SmartScreen reports an unknown publisher. Choose "More info" and then "Run anyway". VRR De-Flickerer is open source under the Apache License 2.0 and an independent project, not affiliated with NVIDIA or AMD.',
+      },
+    },
+  ],
+
   'custom-software': [
     {
       q: { de: 'Was ist das für ein Projekt?', en: 'What kind of project is this?' },
@@ -345,8 +513,8 @@ const FAQ: Record<string, readonly Question[]> = {
         en: 'Where can I look at code by snake.tech?',
       },
       a: {
-        de: 'In den Projekten aus der Freizeit. hdrshot, Kubri, Immersive Chat und Stackline sind Open Source, ihr Code liegt öffentlich auf GitHub.',
-        en: 'In the projects from my free time. hdrshot, Kubri, Immersive Chat and Stackline are open source, with their code public on GitHub.',
+        de: `In den Projekten aus der Freizeit. ${openSource('de')} sind Open Source, ihr Code liegt öffentlich auf GitHub.`,
+        en: `In the projects from my free time. ${openSource('en')} are open source, with their code public on GitHub.`,
       },
     },
   ],
@@ -362,8 +530,6 @@ export function faqFor(project: Project): readonly Question[] {
 }
 
 function fromFacts(p: Project): Question[] {
-  const list = (lang: Lang, items: readonly string[]) =>
-    new Intl.ListFormat(lang, { type: 'conjunction' }).format(items);
   const address = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   const questions: Question[] = [
     { q: { en: `What is ${p.name}?`, de: `Was ist ${p.name}?` }, a: p.description },

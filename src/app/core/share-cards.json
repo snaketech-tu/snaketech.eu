@@ -1,15 +1,19 @@
 {
   "share/home.jpg": "ae74c2a7",
   "share/de/chronos.jpg": "c925daaa",
-  "share/de/hdrshot.jpg": "0d2ee1ff",
-  "share/de/kubri.jpg": "24d074b4",
-  "share/de/immersive-chat.jpg": "b0af9487",
+  "share/de/hdrshot.jpg": "66d657b5",
+  "share/de/kubri.jpg": "e0d5cee0",
+  "share/de/immersive-chat.jpg": "af772f1f",
   "share/de/stackline.jpg": "1764d5fe",
+  "share/de/faktur4j.jpg": "e81268f2",
+  "share/de/vrr-deflicker.jpg": "8a3d9ea4",
   "share/de/custom-software.jpg": "79c334d0",
   "share/en/chronos.jpg": "fce95bc1",
   "share/en/hdrshot.jpg": "ddf9d91f",
   "share/en/kubri.jpg": "aec0f31d",
   "share/en/immersive-chat.jpg": "810c4fc9",
   "share/en/stackline.jpg": "8a2d3804",
+  "share/en/faktur4j.jpg": "9330d0dc",
+  "share/en/vrr-deflicker.jpg": "10f618bc",
   "share/en/custom-software.jpg": "54f3150b"
 }

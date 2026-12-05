@@ -312,20 +312,26 @@
   }
 }
 
-// phones: the thumbs are enough, arrow keys and taps still work
-@media (max-width: 575.98px) {
-  .psel {
-    gap: 10px;
-    padding-inline: 14px;
-  }
-
+// small screens: the thumbs are enough, arrow keys and taps still work
+@media (max-width: 767.98px) {
   .arr {
     display: none;
   }
+}
 
-  // six thumbs fit in one row on a 360px screen
+// phones: six thumbs fit in one row on a 360px screen. More than six wrap into rows of
+// --per-row thumbs (set in projects.html), so no row is left with one or two.
+@media (max-width: 575.98px) {
+  .psel {
+    --thumb: 40px;
+    --gap: 10px;
+    gap: 18px var(--gap);
+    padding-inline: 14px;
+    max-width: calc(var(--per-row) * (var(--thumb) + var(--gap)) - var(--gap) + 30px);
+  }
+
   .th {
-    width: 40px;
-    height: 40px;
+    width: var(--thumb);
+    height: var(--thumb);
   }
 }

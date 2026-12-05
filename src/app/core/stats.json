@@ -20,6 +20,16 @@
       "stars": 0,
       "release": "v0.8.0",
       "downloads": 818
+    },
+    "snaketech-tu/faktur4j": {
+      "stars": 0,
+      "release": "v1.0.0",
+      "downloads": 3
+    },
+    "snaketech-tu/vrr-deflicker": {
+      "stars": 0,
+      "release": "v1.0.0",
+      "downloads": 2
     }
   }
 }

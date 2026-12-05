@@ -163,6 +163,9 @@ const homeCard = () =>
 </div>`,
   );
 
+/** Text for a card whose hyphenated words stay in one piece: no line ends in "G-". */
+const unbroken = (text) => escape(text).replaceAll('-', '\u2011');
+
 /**
  * Project card: icon, name, tagline and a few facts on the left. On the right the first
  * screenshot in a window, or, without one, the icon (or first letter) on the diamond.
@@ -193,7 +196,7 @@ function projectCard(project, lang) {
   ${shot && project.icon ? `<div style="margin-bottom:26px">${icon(92, 21)}</div>` : ''}
   <div class="lb" style="font-size:15px;color:var(--az-text);margin-bottom:14px">${shot ? '' : escape(t.palProject)}</div>
   <div class="name" data-max="${shot ? 470 : 540}">${escape(project.name)}</div>
-  <div class="tagline" style="max-width:${shot ? 440 : 500}px">${escape(project.tagline[lang])}</div>
+  <div class="tagline" style="max-width:${shot ? 440 : 500}px">${unbroken(project.tagline[lang])}</div>
   <div class="chips">${facts.map((fact) => `<span><span>${escape(fact)}</span></span>`).join('')}</div>
 </div>
 <div class="brand">${logo(42)}<span class="wm" style="font-size:27px">snake<i>.</i>tech</span></div>

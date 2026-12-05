@@ -9,7 +9,13 @@
   <div class="container-xxl">
     <div class="row align-items-center gx-lg-5 gy-4 stage">
       <div class="col-lg-auto" data-reveal>
-        <div class="psel" role="group" [attr.aria-label]="i18n.t().pick" (keydown)="onKey($event)">
+        <div
+          class="psel"
+          role="group"
+          [attr.aria-label]="i18n.t().pick"
+          [style.--per-row]="perRow"
+          (keydown)="onKey($event)"
+        >
           <button
             type="button"
             class="arr"

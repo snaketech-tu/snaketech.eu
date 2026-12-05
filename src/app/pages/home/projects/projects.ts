@@ -40,6 +40,8 @@ export class Projects {
   protected readonly project = computed(() => this.projects[this.shown()]);
   protected readonly number = computed(() => String(this.shown() + 1).padStart(2, '0'));
   protected readonly total = String(PROJECTS.length).padStart(2, '0');
+  /** Icons per row on phones: six fit, and more are spread evenly over the rows they need. */
+  protected readonly perRow = Math.ceil(PROJECTS.length / Math.ceil(PROJECTS.length / 6));
   protected readonly shot = computed(() => this.project().gallery?.[0]);
   protected readonly stats = computed(() => statsFor(this.project().repo));
   protected readonly title = computed(() => windowTitle(this.project()));
