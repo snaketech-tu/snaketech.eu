@@ -85,6 +85,8 @@ GitHub Pages has no server, so `tools/postbuild.mjs` copies the client-side app 
 
 Fonts are bundled with the site (via Fontsource). The page loads nothing from third-party servers.
 
+The cat is pixel art drawn by a script: `python3 tools/make-cat.py` (needs `pip install numpy pillow`) builds it from simple shapes and writes `src/app/shared/cat-sprite.ts`, which `src/app/shared/pixel-cat.ts` draws and animates. To change the cat, change the shapes in the script, run it and format the written file with Prettier. `--sheet cat.png` also saves a picture of every pose.
+
 The big "snake.tech" wordmark has its own small font file, `src/styles/fonts/wordmark.woff2`. It holds one fixed style of Archivo (SIL Open Font License, see `OFL-Archivo.txt` next to it) and is made with `python3 tools/make-wordmark-font.py` (needs `pip install fonttools brotli`).
 
 The big outlined words in the background have one too, `src/styles/fonts/outline.woff2`: Saira (SIL Open Font License, see `OFL-Saira.txt`) at the one weight they use, with the parts of every letter merged into a single shape. Saira itself builds letters such as R from overlapping parts, and drawn as an outline those parts show as lines crossing inside the letter. It is made with `python3 tools/make-outline-font.py` (needs `pip install fonttools brotli skia-pathops`). Use `var(--font-outline)` for any text that is drawn as an outline.

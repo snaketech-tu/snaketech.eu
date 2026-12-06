@@ -11,155 +11,39 @@ import {
 import { CatState } from '../core/cat-state';
 import { Loop, animate, onWindow } from '../core/motion';
 import { AZURE } from '../core/theme';
+import { CAT, CatPart } from './cat-sprite';
 
 /** idle: looks at the mouse. curious: looks around. sleep: eyes shut. wave: waves a paw. */
 export type CatMood = 'idle' | 'curious' | 'sleep' | 'wave';
 
-// Canvas size in art pixels, and where the body sits inside it. The space above is for the hat.
-const W = 38;
-const H = 44;
-const OX = 3;
-const OY = 9;
+// Canvas size in art pixels, and where the sprite sits inside it. The space above is for the
+// hat, the space at the sides for the hearts, the question mark and the Zs.
+const OX = 4;
+const OY = 8;
+const W = CAT.width + 2 * OX;
+const H = CAT.height + OY + 2;
 
-const COLORS: Record<string, string> = {
-  K: '#262b3b', // outline
-  G: '#9aa1b0', // grey fur
-  D: '#5f6778', // tabby stripes
-  W: '#f5f7fb', // muzzle, shirt, paws
-  P: '#ff9fb8', // ears, nose, hearts
-  B: '#e89bb0', // blush
-  A: AZURE, // bow tie
-  N: '#0c7fe0', // bow tie knot
-  T: '#16181f', // tuxedo
-  L: '#4a5062', // lapel
-  S: '#b9bfcc', // shirt buttons
-  E: '#7fe3a0', // eyes
-};
+type Sprite = readonly string[];
+type Key = keyof typeof CAT.colors;
 
-// Left half of the cat; every row is mirrored to make the full sprite.
-const HALF = [
-  '...KK.........',
-  '..KGGK........',
-  '..KGPGK.......',
-  '..KGPPGKKKKKKK',
-  '..KGPPGGGGDGGD',
-  '.KGGGGGGGGDGGD',
-  '.KGGGGGGGGGGGD',
-  'KGGDGGGGGGGGGG',
-  'KGGGGGGGGGGGGG',
-  'KDDGGGGGGGGGGG',
-  'KGGGGGGGGGGGGG',
-  'KDDGGGGGGGGGGG',
-  'KGGGGGGGGGGWWW',
-  '.KGBBGGGGGWWWP',
-  '.KGBBGGGGGWWKW',
-  '..KGGGGGGGWWWK',
-  '...KKGGGGGGWWW',
-  '.....KTTTWWAAW',
-  '....KTTTTLWAAN',
-  '...KTTTTTLWAAW',
-  '...KTTKTTTLWWW',
-  '...KTTKTTTLWWS',
-  '...KTTKTTTTLWW',
-  '...KTTKTTTTLWS',
-  '...KTTKTTTTTLW',
-  '...KGGKTTTTTTT',
-  '...KWWKTTTTTTT',
-  '....KKKTTTTTTT',
-  '......KTTTTTTK',
-  '......KTTTTTK.',
-  '......KTTTTTK.',
-  '.....KGGGGGGK.',
-  '.....KWWWWWWK.',
-  '.....KKKKKKKK.',
-];
-const ROWS = HALF.map((row) => row + [...row].reverse().join(''));
+const HEART: Sprite = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
+const ZED: Sprite = ['XXXXX', '...X.', '..X..', '.X...', 'XXXXX'];
+const QUESTION: Sprite = ['.XX.', 'X..X', '...X', '..X.', '.X..', '....', '.X..'];
 
-const EYE = ['.KK.', 'KWKK', 'KKKK', 'KEEK', '.KK.'];
-const SHUT = ['....', '....', 'KKKK', '....', '....'];
-const HAPPY = ['....', '.KK.', 'K..K', '....', '....'];
-
-/** The sprite, for other places that draw the cat (the game on the 404 page). */
-export const CAT_SPRITE = {
-  rows: ROWS,
-  colors: COLORS,
-  eyes: { open: EYE, shut: SHUT, happy: HAPPY },
-};
-
-type Point = [number, number];
-
-const TAIL: Point[][] = [
-  [
-    [23, 27],
-    [25, 27],
-    [27, 26],
-    [28, 24],
-    [28, 22],
-    [27, 20],
-  ],
-  [
-    [23, 27],
-    [25, 27],
-    [27, 26],
-    [28, 24],
-    [29, 22],
-    [29, 20],
-  ],
-  [
-    [23, 27],
-    [25, 27],
-    [27, 26],
-    [29, 24],
-    [30, 22],
-    [31, 20],
-  ],
-];
 const TAIL_SEQUENCE = [0, 1, 2, 1];
 
-// The arm on the side away from the tail, raised next to the cheek, in two positions.
-// The last point is the paw.
-const WAVE: Point[][] = [
-  [
-    [3, 18],
-    [1, 16],
-    [0, 14],
-    [0, 12],
-  ],
-  [
-    [3, 18],
-    [1, 17],
-    [-1, 15],
-    [-2, 13],
-  ],
-];
-
-const HEART: Point[] = [
-  [0, 0],
-  [2, 0],
-  [0, 1],
-  [1, 1],
-  [2, 1],
-  [1, 2],
-];
-const ZED: Point[] = [
-  [0, 0],
-  [1, 0],
-  [2, 0],
-  [3, 0],
-  [2, 1],
-  [1, 2],
-  [0, 3],
-  [1, 3],
-  [2, 3],
-  [3, 3],
-];
-const QUESTION: Point[] = [
-  [0, 0],
-  [1, 0],
-  [2, 1],
-  [1, 2],
-  [1, 4],
-];
+/** `base` with the changes of the given parts: a space keeps a pixel, anything else replaces it. */
+function withParts(base: Sprite, parts: readonly CatPart[]): Sprite {
+  const rows = base.map((row) => [...row]);
+  for (const part of parts) {
+    part.rows.forEach((row, j) => {
+      [...row].forEach((pixel, i) => {
+        if (pixel !== ' ') rows[part.y + j][part.x + i] = pixel;
+      });
+    });
+  }
+  return rows.map((row) => row.join(''));
+}
 
 interface Heart {
   x: number;
@@ -169,8 +53,9 @@ interface Heart {
 }
 
 /**
- * The mascot: a grey tabby in a tuxedo, standing on two feet, drawn as pixel art.
- * It blinks, wags its tail, changes with its mood and loves being petted.
+ * The mascot: a grey tabby in a tuxedo, standing on two feet, drawn as pixel art with a big
+ * head and a small body, like a character of a small online game (the sprite comes from
+ * tools/make-cat.py). It blinks, wags its tail, changes with its mood and loves being petted.
  */
 @Component({
   selector: 'app-pixel-cat',
@@ -210,7 +95,7 @@ interface Heart {
     canvas {
       display: block;
       width: 100%;
-      aspect-ratio: 38 / 44;
+      aspect-ratio: 56 / 64;
       image-rendering: pixelated;
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.5));
     }
@@ -235,6 +120,8 @@ export class PixelCat {
 
   private ctx?: CanvasRenderingContext2D;
   private loop?: Loop;
+  /** The cat in each pose, painted once and then copied to the canvas every frame. */
+  private readonly poses = new Map<string, HTMLCanvasElement>();
   private tick = 0;
   private blink = 0;
   private look = 0;
@@ -268,9 +155,9 @@ export class PixelCat {
     this.happy = 120;
     for (let i = 0; i < 3; i++) {
       this.hearts.push({
-        x: OX + 6 + Math.random() * 14,
-        y: OY + 1 + Math.random() * 3,
-        vx: (Math.random() - 0.5) * 0.08,
+        x: OX + 8 + Math.random() * 28,
+        y: OY + 2 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 0.12,
         life: 46,
       });
     }
@@ -278,20 +165,39 @@ export class PixelCat {
     this.loop?.redraw();
   }
 
-  private rect(x: number, y: number, w: number, h: number, color: string): void {
-    const ctx = this.ctx!;
-    ctx.fillStyle = color;
-    ctx.fillRect(x, y, w, h);
+  /** Draws a sprite pixel by pixel. `color` paints every pixel in one colour. */
+  private sprite(
+    ctx: CanvasRenderingContext2D,
+    rows: Sprite,
+    x: number,
+    y: number,
+    color?: string,
+  ): void {
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] === '.') continue;
+        ctx.fillStyle = color ?? CAT.colors[row[i] as Key];
+        ctx.fillRect(x + i, y + j, 1, 1);
+      }
+    });
   }
 
-  private glyph(points: Point[], x: number, y: number, color: string): void {
-    points.forEach(([a, b]) => this.rect(x + a, y + b, 1, 1, color));
-  }
-
-  /** A limb made of 2x2 blocks with an outline, like the tail. */
-  private limb(points: Point[], lift: number, fill: (index: number) => string): void {
-    points.forEach(([x, y]) => this.rect(OX + x - 1, OY + y - 1 + lift, 4, 4, COLORS['K']));
-    points.forEach(([x, y], i) => this.rect(OX + x, OY + y + lift, 2, 2, fill(i)));
+  /** The cat with its tail in one of three positions and, when `wave` is set, a raised paw. */
+  private pose(tail: number, wave: number | null): HTMLCanvasElement {
+    const key = `${tail}/${wave}`;
+    let picture = this.poses.get(key);
+    if (!picture) {
+      const parts = [
+        ...(tail > 0 ? [CAT.tails[tail - 1]] : []),
+        ...(wave !== null ? [CAT.waves[wave]] : []),
+      ];
+      picture = document.createElement('canvas');
+      picture.width = CAT.width;
+      picture.height = CAT.height;
+      this.sprite(picture.getContext('2d')!, withParts(CAT.base, parts), 0, 0);
+      this.poses.set(key, picture);
+    }
+    return picture;
   }
 
   private draw(): void {
@@ -299,63 +205,45 @@ export class PixelCat {
     const mood = this.happy > 0 ? 'idle' : this.mood();
     ctx.clearRect(0, 0, W, H);
 
-    const lift = this.hop > 6 ? -2 : this.hop > 0 ? -1 : 0;
-    const shadow = this.hop > 0 ? 12 : 16;
-    this.rect(OX + 14 - shadow / 2, OY + 34, shadow, 1, 'rgba(0,0,0,.3)');
+    const lift = this.hop > 6 ? -3 : this.hop > 0 ? -1 : 0;
+    const top = OY + lift;
+    const shadow = this.hop > 0 ? 18 : 24;
+    ctx.fillStyle = 'rgba(0,0,0,.3)';
+    ctx.fillRect(OX + CAT.width / 2 - shadow / 2, OY + CAT.height - 1, shadow, 1);
 
     const tailSpeed = this.happy > 0 ? 7 : mood === 'sleep' ? 60 : 16;
-    const tail = TAIL[TAIL_SEQUENCE[Math.floor(this.tick / tailSpeed) % 4]];
-    this.limb(tail, lift, (i) => (i % 2 ? COLORS['D'] : COLORS['G']));
+    const tail = TAIL_SEQUENCE[Math.floor(this.tick / tailSpeed) % TAIL_SEQUENCE.length];
+    const wave = mood === 'wave' ? Math.floor(this.tick / 14) % CAT.waves.length : null;
+    ctx.drawImage(this.pose(tail, wave), OX, top);
 
-    ROWS.forEach((row, y) => {
-      for (let x = 0; x < row.length; x++) {
-        if (row[x] !== '.') this.rect(OX + x, OY + y + lift, 1, 1, COLORS[row[x]]);
-      }
-    });
+    if (this.state.hasHat()) this.sprite(ctx, CAT.hat.rows, OX + CAT.hat.x, top + CAT.hat.y);
 
-    if (mood === 'wave') {
-      // swap the hanging arm for a raised one
-      ctx.clearRect(OX + 3, OY + 20 + lift, 3, 8);
-      const arm = WAVE[Math.floor(this.tick / 14) % 2];
-      this.limb(arm, lift, (i) => (i === arm.length - 1 ? COLORS['W'] : COLORS['T']));
-    }
-
-    if (this.state.hasHat()) {
-      this.rect(OX + 8, OY - 7 + lift, 12, 9, COLORS['K']);
-      this.rect(OX + 9, OY - 6 + lift, 10, 7, COLORS['T']);
-      this.rect(OX + 9, OY - 1 + lift, 10, 2, COLORS['A']);
-      this.rect(OX + 6, OY + 1 + lift, 16, 3, COLORS['K']);
-      this.rect(OX + 7, OY + 2 + lift, 14, 1, COLORS['T']);
-    }
-
-    const eyes = this.happy > 0 ? HAPPY : mood === 'sleep' || this.blink > 0 ? SHUT : EYE;
+    const eyes =
+      this.happy > 0
+        ? CAT.eyes.happy
+        : mood === 'sleep' || this.blink > 0
+          ? CAT.eyes.shut
+          : CAT.eyes.open;
     const glance = mood === 'curious' ? [-1, 0, 1, 0][Math.floor(this.tick / 45) % 4] : this.look;
     const shift = this.happy > 0 || mood === 'sleep' ? 0 : glance;
-    for (const eyeX of [6, 18]) {
-      eyes.forEach((row, j) => {
-        for (let i = 0; i < 4; i++) {
-          if (row[i] !== '.')
-            this.rect(OX + eyeX + i + shift, OY + 8 + j + lift, 1, 1, COLORS[row[i]]);
-        }
-      });
-    }
+    for (const x of CAT.eyeAt.x) this.sprite(ctx, eyes, OX + x + shift, top + CAT.eyeAt.y);
 
     if (mood === 'sleep') {
       const rise = Math.floor(this.tick / 20) % 4;
       ctx.globalAlpha = 1 - rise * 0.2;
-      this.glyph(ZED, OX + 27 + rise, OY + 3 - rise * 2, COLORS['S']);
+      this.sprite(ctx, ZED, OX + 40 + rise, OY + 4 - rise * 3, CAT.colors.S);
       ctx.globalAlpha = 1;
     }
     if (mood === 'curious' && Math.floor(this.tick / 90) % 2 === 0) {
-      this.glyph(QUESTION, OX + 28, OY + 1, AZURE);
+      this.sprite(ctx, QUESTION, OX + 43, OY - 2, AZURE);
     }
 
     this.hearts = this.hearts.filter((h) => h.life > 0);
     for (const h of this.hearts) {
       ctx.globalAlpha = Math.min(1, h.life / 14);
-      this.glyph(HEART, Math.round(h.x), Math.round(h.y), COLORS['P']);
+      this.sprite(ctx, HEART, Math.round(h.x), Math.round(h.y), CAT.colors.P);
       ctx.globalAlpha = 1;
-      h.y -= 0.12;
+      h.y -= 0.18;
       h.x += h.vx;
       h.life--;
     }

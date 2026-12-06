@@ -11,7 +11,6 @@ import { CatState } from '../../core/cat-state';
 import { I18n } from '../../core/i18n';
 import { store } from '../../core/store';
 import { AZURE } from '../../core/theme';
-import { CAT_SPRITE } from '../../shared/pixel-cat';
 
 // Playing field in art pixels.
 const W = 200;
@@ -26,6 +25,72 @@ const RED = '#ff4d6a';
 const FISH = ['..AAA..A', '.AAAAAAA', 'AAKAAAA.', '.AAAAAAA', '..AAA..A'];
 const BUG = ['R.....R', '.RRRRR.', 'RRKRKRR', '.RRRRR.', 'RRRRRRR', '.RRRRR.', 'R.....R'];
 const COLORS: Record<string, string> = { A: AZURE, K: '#05070a', R: RED };
+
+const CAT_COLORS: Record<string, string> = {
+  K: '#262b3b', // outline
+  G: '#9aa1b0', // grey fur
+  D: '#5f6778', // tabby stripes
+  W: '#f5f7fb', // muzzle, shirt, paws
+  P: '#ff9fb8', // ears, nose, hearts
+  B: '#e89bb0', // blush
+  A: AZURE, // bow tie
+  N: '#0c7fe0', // bow tie knot
+  T: '#16181f', // tuxedo
+  L: '#4a5062', // lapel
+  S: '#b9bfcc', // shirt buttons
+  E: '#7fe3a0', // eyes
+};
+
+// Left half of the cat; every row is mirrored to make the full sprite.
+const HALF = [
+  '...KK.........',
+  '..KGGK........',
+  '..KGPGK.......',
+  '..KGPPGKKKKKKK',
+  '..KGPPGGGGDGGD',
+  '.KGGGGGGGGDGGD',
+  '.KGGGGGGGGGGGD',
+  'KGGDGGGGGGGGGG',
+  'KGGGGGGGGGGGGG',
+  'KDDGGGGGGGGGGG',
+  'KGGGGGGGGGGGGG',
+  'KDDGGGGGGGGGGG',
+  'KGGGGGGGGGGWWW',
+  '.KGBBGGGGGWWWP',
+  '.KGBBGGGGGWWKW',
+  '..KGGGGGGGWWWK',
+  '...KKGGGGGGWWW',
+  '.....KTTTWWAAW',
+  '....KTTTTLWAAN',
+  '...KTTTTTLWAAW',
+  '...KTTKTTTLWWW',
+  '...KTTKTTTLWWS',
+  '...KTTKTTTTLWW',
+  '...KTTKTTTTLWS',
+  '...KTTKTTTTTLW',
+  '...KGGKTTTTTTT',
+  '...KWWKTTTTTTT',
+  '....KKKTTTTTTT',
+  '......KTTTTTTK',
+  '......KTTTTTK.',
+  '......KTTTTTK.',
+  '.....KGGGGGGK.',
+  '.....KWWWWWWK.',
+  '.....KKKKKKKK.',
+];
+const ROWS = HALF.map((row) => row + [...row].reverse().join(''));
+
+const EYE = ['.KK.', 'KWKK', 'KKKK', 'KEEK', '.KK.'];
+const SHUT = ['....', '....', 'KKKK', '....', '....'];
+const HAPPY = ['....', '.KK.', 'K..K', '....', '....'];
+
+// The small cat of this game. The mascot on the home page has its own, larger sprite
+// (shared/cat-sprite.ts).
+const CAT_SPRITE = {
+  rows: ROWS,
+  colors: CAT_COLORS,
+  eyes: { open: EYE, shut: SHUT, happy: HAPPY },
+};
 
 interface Item {
   kind: 'fish' | 'bug';
