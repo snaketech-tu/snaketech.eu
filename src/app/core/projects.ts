@@ -48,7 +48,10 @@ export interface Project {
   website?: string;
   /** Set for web apps: the pictures then sit in a window titled with the site's address. */
   webApp?: boolean;
+  /** A page where the project can be tried in the browser. */
   demo?: string;
+  /** What the button to `demo` says when "Live demo" does not fit, for example "Online checker". */
+  demoLabel?: Text;
   /** Where to download the app: the page of its latest release, which lists every platform. */
   download?: string;
   stack?: readonly string[];
@@ -484,6 +487,8 @@ const ENTRIES: readonly ProjectEntry[] = [
     context: 'side',
     repo: 'https://github.com/snaketech-tu/faktur4j',
     download: 'https://github.com/snaketech-tu/faktur4j/releases/latest',
+    demo: 'https://faktur4j.snaketech.eu/',
+    demoLabel: { de: 'ZUGFeRD-Prüfer', en: 'ZUGFeRD checker' },
     stack: ['Java'],
     tagline: {
       de: 'E-Rechnungen für Java: ZUGFeRD und XRechnung',
@@ -512,6 +517,7 @@ const ENTRIES: readonly ProjectEntry[] = [
         'Prüft die Geschäftsregeln von EN16931, die Codelisten und die XRechnung-Regeln, mit einer Meldung pro Problem.',
         'Hybride PDFs: bettet das XML in eine PDF/A-3-Datei ein und prüft, ob das sichtbare PDF dieselbe Rechnung zeigt wie das XML.',
         'Kleine Module: Wer nur XML schreibt, braucht weder PDF- noch Validator-Abhängigkeiten. Die Module Core, CII, UBL und JSON haben gar keine Laufzeitabhängigkeiten.',
+        'Online-Prüfer: faktur4j.snaketech.eu prüft ZUGFeRD- und Factur-X-PDFs direkt im Browser. Die Rechnung wird nirgendwohin hochgeladen.',
         'Ein versioniertes JSON-Format der Rechnung mit JSON Schema, für Programme in jeder Sprache.',
         'Schnell: Das XML einer Rechnung mit zehn Positionen ist in Mikrosekunden gelesen oder geschrieben, gemessen mit JMH.',
       ],
@@ -521,6 +527,7 @@ const ENTRIES: readonly ProjectEntry[] = [
         'Checks the EN16931 business rules, the code lists and the XRechnung rules, with one finding per problem.',
         'Hybrid PDFs: embeds the XML in a PDF/A-3 file and checks whether the visible PDF shows the same invoice as the XML.',
         'Small modules: writing XML needs no PDF or validator dependencies. The core, CII, UBL and JSON modules have no runtime dependencies at all.',
+        'Online checker: faktur4j.snaketech.eu checks ZUGFeRD and Factur-X PDFs right in the browser. The invoice is not uploaded anywhere.',
         'A versioned JSON form of the invoice with a JSON Schema, for programs in any language.',
         'Fast: the XML of an invoice with ten lines is read or written in microseconds, measured with JMH.',
       ],

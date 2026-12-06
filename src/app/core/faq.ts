@@ -365,6 +365,16 @@ const FAQ: Record<string, readonly Question[]> = {
     },
     {
       q: {
+        de: 'Kann ich eine ZUGFeRD-Rechnung online prüfen?',
+        en: 'Can I check a ZUGFeRD invoice online?',
+      },
+      a: {
+        de: 'Ja, auf faktur4j.snaketech.eu. Zieh ein ZUGFeRD- oder Factur-X-PDF auf die Seite, und sie sagt dir, ob die Rechnung gültig ist, und wenn nicht, warum. Geprüft werden das eingebettete XML und seine Metadaten, die Geschäftsregeln und ob das sichtbare PDF dieselbe Rechnung zeigt wie das XML. Alles läuft in deinem Browser, das PDF wird nirgendwohin hochgeladen. Die vollständige PDF/A-Prüfung mit veraPDF gibt es nur im Kommandozeilen-Tool.',
+        en: 'Yes, at faktur4j.snaketech.eu. Drop a ZUGFeRD or Factur-X PDF on the page and it tells you whether the invoice is valid, and if not, why. It checks the embedded XML and its metadata, the business rules and whether the visible PDF shows the same invoice as the XML. Everything runs in your browser, and the PDF is not uploaded anywhere. Full PDF/A conformance with veraPDF is only checked by the command line tool.',
+      },
+    },
+    {
+      q: {
         de: 'Kann ich faktur4j ohne Java nutzen?',
         en: 'Can I use faktur4j without Java?',
       },

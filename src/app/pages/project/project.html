@@ -83,7 +83,7 @@
                 [href]="demo"
                 target="_blank"
                 rel="noopener"
-                ><span>{{ i18n.t().demo }} ↗</span></a
+                ><span>{{ p.demoLabel?.[i18n.lang()] ?? i18n.t().demo }} ↗</span></a
               >
             }
             @if (p.repo; as repo) {

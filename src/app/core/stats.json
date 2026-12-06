@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
   "repos": {
     "snaketech-tu/hdrshot": {
       "stars": 1,
@@ -23,8 +23,8 @@
     },
     "snaketech-tu/faktur4j": {
       "stars": 0,
-      "release": "v1.0.0",
-      "downloads": 3
+      "release": "v1.1.0",
+      "downloads": 9
     },
     "snaketech-tu/vrr-deflicker": {
       "stars": 0,
