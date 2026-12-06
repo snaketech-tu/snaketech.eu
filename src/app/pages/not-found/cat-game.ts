@@ -10,86 +10,49 @@ import {
 import { CatState } from '../../core/cat-state';
 import { I18n } from '../../core/i18n';
 import { store } from '../../core/store';
-import { AZURE } from '../../core/theme';
+import { CAT } from '../../shared/cat-sprite';
+import { Sprite, drawSprite, spriteCanvas } from '../../shared/sprites';
 
 // Playing field in art pixels.
-const W = 200;
-const H = 120;
-const CAT_W = 28;
-const CAT_H = 34;
-const GROUND = H - 4;
+const W = 300;
+const H = 180;
+const CAT_W = CAT.width;
+const CAT_H = CAT.height;
+const GROUND = H - 6;
 const CAT_Y = GROUND - CAT_H;
+// The cat catches with its head: these rows of the sprite, without the ear tips.
+const CATCH_TOP = 4;
+const CATCH_BOTTOM = 28;
 const LIVES = 3;
-const RED = '#ff4d6a';
 
-const FISH = ['..AAA..A', '.AAAAAAA', 'AAKAAAA.', '.AAAAAAA', '..AAA..A'];
-const BUG = ['R.....R', '.RRRRR.', 'RRKRKRR', '.RRRRR.', 'RRRRRRR', '.RRRRR.', 'R.....R'];
-const COLORS: Record<string, string> = { A: AZURE, K: '#05070a', R: RED };
-
-const CAT_COLORS: Record<string, string> = {
-  K: '#262b3b', // outline
-  G: '#9aa1b0', // grey fur
-  D: '#5f6778', // tabby stripes
-  W: '#f5f7fb', // muzzle, shirt, paws
-  P: '#ff9fb8', // ears, nose, hearts
-  B: '#e89bb0', // blush
-  A: AZURE, // bow tie
-  N: '#0c7fe0', // bow tie knot
-  T: '#16181f', // tuxedo
-  L: '#4a5062', // lapel
-  S: '#b9bfcc', // shirt buttons
-  E: '#7fe3a0', // eyes
-};
-
-// Left half of the cat; every row is mirrored to make the full sprite.
-const HALF = [
-  '...KK.........',
-  '..KGGK........',
-  '..KGPGK.......',
-  '..KGPPGKKKKKKK',
-  '..KGPPGGGGDGGD',
-  '.KGGGGGGGGDGGD',
-  '.KGGGGGGGGGGGD',
-  'KGGDGGGGGGGGGG',
-  'KGGGGGGGGGGGGG',
-  'KDDGGGGGGGGGGG',
-  'KGGGGGGGGGGGGG',
-  'KDDGGGGGGGGGGG',
-  'KGGGGGGGGGGWWW',
-  '.KGBBGGGGGWWWP',
-  '.KGBBGGGGGWWKW',
-  '..KGGGGGGGWWWK',
-  '...KKGGGGGGWWW',
-  '.....KTTTWWAAW',
-  '....KTTTTLWAAN',
-  '...KTTTTTLWAAW',
-  '...KTTKTTTLWWW',
-  '...KTTKTTTLWWS',
-  '...KTTKTTTTLWW',
-  '...KTTKTTTTLWS',
-  '...KTTKTTTTTLW',
-  '...KGGKTTTTTTT',
-  '...KWWKTTTTTTT',
-  '....KKKTTTTTTT',
-  '......KTTTTTTK',
-  '......KTTTTTK.',
-  '......KTTTTTK.',
-  '.....KGGGGGGK.',
-  '.....KWWWWWWK.',
-  '.....KKKKKKKK.',
+const FISH: Sprite = [
+  '...AAAAA...A',
+  '.AAaaAAAA.AA',
+  'AAKAAAAAAAAA',
+  'AAAAAAAAAAA.',
+  'AANNAAAAAAAA',
+  '.AANNNAAA.AA',
+  '...AAAAA...A',
 ];
-const ROWS = HALF.map((row) => row + [...row].reverse().join(''));
-
-const EYE = ['.KK.', 'KWKK', 'KKKK', 'KEEK', '.KK.'];
-const SHUT = ['....', '....', 'KKKK', '....', '....'];
-const HAPPY = ['....', '.KK.', 'K..K', '....', '....'];
-
-// The small cat of this game. The mascot on the home page has its own, larger sprite
-// (shared/cat-sprite.ts).
-const CAT_SPRITE = {
-  rows: ROWS,
-  colors: CAT_COLORS,
-  eyes: { open: EYE, shut: SHUT, happy: HAPPY },
+const BUG: Sprite = [
+  'R.........R',
+  '.R.RRRRR.R.',
+  '..RRRRRRR..',
+  'RRRKKRKKRRR',
+  '..RRRRRRR..',
+  'RRRRdRdRRRR',
+  '..RRRRRRR..',
+  '.RRRRRRRRR.',
+  '.R.RRRRR.R.',
+  'R.........R',
+];
+const COLORS: Record<string, string> = {
+  A: CAT.colors.A,
+  a: CAT.colors.a,
+  N: CAT.colors.N,
+  K: '#05070a',
+  R: '#ff4d6a',
+  d: '#c9304b',
 };
 
 interface Item {
@@ -197,7 +160,7 @@ type Phase = 'ready' | 'playing' | 'over';
     canvas {
       display: block;
       width: 100%;
-      aspect-ratio: 200 / 120;
+      aspect-ratio: 300 / 180;
       image-rendering: pixelated;
       touch-action: none;
       cursor: ew-resize;
@@ -244,6 +207,8 @@ export class CatGame {
   private readonly cat = inject(CatState);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private ctx?: CanvasRenderingContext2D;
+  /** The cat without its eyes, painted once. */
+  private body?: HTMLCanvasElement;
   private frame = 0;
   private last = 0;
   private items: Item[] = [];
@@ -261,6 +226,7 @@ export class CatGame {
       canvas.width = W;
       canvas.height = H;
       this.ctx = canvas.getContext('2d') ?? undefined;
+      this.body = spriteCanvas(CAT.base, CAT.colors);
       this.draw();
     });
     inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
@@ -311,11 +277,11 @@ export class CatGame {
     // the game speeds up over the first minute
     const level = Math.min(this.elapsed / 3600, 1);
 
-    if (this.keys.left) this.catX -= 2.4 * steps;
-    if (this.keys.right) this.catX += 2.4 * steps;
+    if (this.keys.left) this.catX -= 3.6 * steps;
+    if (this.keys.right) this.catX += 3.6 * steps;
     if (this.targetX !== null) {
       const gap = this.targetX - this.catX;
-      this.catX += Math.sign(gap) * Math.min(Math.abs(gap), 3.2 * steps);
+      this.catX += Math.sign(gap) * Math.min(Math.abs(gap), 4.8 * steps);
     }
     this.catX = Math.max(0, Math.min(W - CAT_W, this.catX));
 
@@ -325,21 +291,21 @@ export class CatGame {
       const kind = Math.random() < 0.28 + 0.14 * level ? 'bug' : 'fish';
       this.items.push({
         kind,
-        x: 4 + Math.random() * (W - 16),
-        y: -8,
-        speed: 0.55 + 0.75 * level + Math.random() * 0.25,
+        x: 6 + Math.random() * (W - 24),
+        y: -12,
+        speed: 0.8 + 1.1 * level + Math.random() * 0.4,
       });
     }
 
     for (const item of this.items) item.y += item.speed * steps;
     this.items = this.items.filter((item) => {
       if (item.y > GROUND) return false;
-      const size = item.kind === 'fish' ? [8, 5] : [7, 7];
+      const sprite = item.kind === 'fish' ? FISH : BUG;
       const caught =
-        item.x + size[0] > this.catX + 3 &&
-        item.x < this.catX + CAT_W - 3 &&
-        item.y + size[1] > CAT_Y + 2 &&
-        item.y < CAT_Y + 16;
+        item.x + sprite[0].length > this.catX + 6 &&
+        item.x < this.catX + CAT_W - 6 &&
+        item.y + sprite.length > CAT_Y + CATCH_TOP &&
+        item.y < CAT_Y + CATCH_BOTTOM;
       if (!caught) return true;
       if (item.kind === 'fish') {
         this.score.update((n) => n + 1);
@@ -364,55 +330,28 @@ export class CatGame {
     }
   }
 
-  private sprite(rows: string[], x: number, y: number, colors: Record<string, string>): void {
-    const ctx = this.ctx!;
-    rows.forEach((row, j) => {
-      for (let i = 0; i < row.length; i++) {
-        if (row[i] === '.') continue;
-        ctx.fillStyle = colors[row[i]];
-        ctx.fillRect(x + i, y + j, 1, 1);
-      }
-    });
-  }
-
   private draw(): void {
     const ctx = this.ctx;
-    if (!ctx) return;
+    if (!ctx || !this.body) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = 'rgba(255,255,255,.25)';
     ctx.fillRect(0, GROUND, W, 1);
 
     for (const item of this.items) {
-      this.sprite(
-        item.kind === 'fish' ? FISH : BUG,
-        Math.round(item.x),
-        Math.round(item.y),
-        COLORS,
-      );
+      const sprite = item.kind === 'fish' ? FISH : BUG;
+      drawSprite(ctx, sprite, Math.round(item.x), Math.round(item.y), COLORS);
     }
 
     const x = Math.round(this.catX);
     // blink while hurt
     if (this.hurt > 0 && Math.floor(this.hurt / 4) % 2 === 0) ctx.globalAlpha = 0.45;
-    const y = CAT_Y - (this.happy > 12 ? 2 : 0);
-    this.sprite(CAT_SPRITE.rows, x, y, CAT_SPRITE.colors);
+    const y = CAT_Y - (this.happy > 12 ? 3 : 0);
+    ctx.drawImage(this.body, x, y);
     if (this.cat.hasHat()) {
-      ctx.fillStyle = CAT_SPRITE.colors['K'];
-      ctx.fillRect(x + 8, y - 7, 12, 9);
-      ctx.fillRect(x + 6, y + 1, 16, 3);
-      ctx.fillStyle = CAT_SPRITE.colors['T'];
-      ctx.fillRect(x + 9, y - 6, 10, 7);
-      ctx.fillRect(x + 7, y + 2, 14, 1);
-      ctx.fillStyle = AZURE;
-      ctx.fillRect(x + 9, y - 1, 10, 2);
+      drawSprite(ctx, CAT.hat.rows, x + CAT.hat.x, y + CAT.hat.y, CAT.colors);
     }
-    const eyes =
-      this.happy > 0
-        ? CAT_SPRITE.eyes.happy
-        : this.hurt > 0
-          ? CAT_SPRITE.eyes.shut
-          : CAT_SPRITE.eyes.open;
-    for (const eyeX of [6, 18]) this.sprite(eyes, x + eyeX, y + 8, CAT_SPRITE.colors);
+    const eyes = this.happy > 0 ? CAT.eyes.happy : this.hurt > 0 ? CAT.eyes.shut : CAT.eyes.open;
+    for (const eyeX of CAT.eyeAt.x) drawSprite(ctx, eyes, x + eyeX, y + CAT.eyeAt.y, CAT.colors);
     ctx.globalAlpha = 1;
   }
 }

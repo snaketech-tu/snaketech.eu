@@ -12,6 +12,7 @@ import { CatState } from '../core/cat-state';
 import { Loop, animate, onWindow } from '../core/motion';
 import { AZURE } from '../core/theme';
 import { CAT, CatPart } from './cat-sprite';
+import { Sprite, drawSprite, spriteCanvas } from './sprites';
 
 /** idle: looks at the mouse. curious: looks around. sleep: eyes shut. wave: waves a paw. */
 export type CatMood = 'idle' | 'curious' | 'sleep' | 'wave';
@@ -22,9 +23,6 @@ const OX = 4;
 const OY = 8;
 const W = CAT.width + 2 * OX;
 const H = CAT.height + OY + 2;
-
-type Sprite = readonly string[];
-type Key = keyof typeof CAT.colors;
 
 const HEART: Sprite = ['.X.X.', 'XXXXX', 'XXXXX', '.XXX.', '..X..'];
 const ZED: Sprite = ['XXXXX', '...X.', '..X..', '.X...', 'XXXXX'];
@@ -165,23 +163,6 @@ export class PixelCat {
     this.loop?.redraw();
   }
 
-  /** Draws a sprite pixel by pixel. `color` paints every pixel in one colour. */
-  private sprite(
-    ctx: CanvasRenderingContext2D,
-    rows: Sprite,
-    x: number,
-    y: number,
-    color?: string,
-  ): void {
-    rows.forEach((row, j) => {
-      for (let i = 0; i < row.length; i++) {
-        if (row[i] === '.') continue;
-        ctx.fillStyle = color ?? CAT.colors[row[i] as Key];
-        ctx.fillRect(x + i, y + j, 1, 1);
-      }
-    });
-  }
-
   /** The cat with its tail in one of three positions and, when `wave` is set, a raised paw. */
   private pose(tail: number, wave: number | null): HTMLCanvasElement {
     const key = `${tail}/${wave}`;
@@ -191,10 +172,7 @@ export class PixelCat {
         ...(tail > 0 ? [CAT.tails[tail - 1]] : []),
         ...(wave !== null ? [CAT.waves[wave]] : []),
       ];
-      picture = document.createElement('canvas');
-      picture.width = CAT.width;
-      picture.height = CAT.height;
-      this.sprite(picture.getContext('2d')!, withParts(CAT.base, parts), 0, 0);
+      picture = spriteCanvas(withParts(CAT.base, parts), CAT.colors);
       this.poses.set(key, picture);
     }
     return picture;
@@ -216,7 +194,9 @@ export class PixelCat {
     const wave = mood === 'wave' ? Math.floor(this.tick / 14) % CAT.waves.length : null;
     ctx.drawImage(this.pose(tail, wave), OX, top);
 
-    if (this.state.hasHat()) this.sprite(ctx, CAT.hat.rows, OX + CAT.hat.x, top + CAT.hat.y);
+    if (this.state.hasHat()) {
+      drawSprite(ctx, CAT.hat.rows, OX + CAT.hat.x, top + CAT.hat.y, CAT.colors);
+    }
 
     const eyes =
       this.happy > 0
@@ -226,22 +206,24 @@ export class PixelCat {
           : CAT.eyes.open;
     const glance = mood === 'curious' ? [-1, 0, 1, 0][Math.floor(this.tick / 45) % 4] : this.look;
     const shift = this.happy > 0 || mood === 'sleep' ? 0 : glance;
-    for (const x of CAT.eyeAt.x) this.sprite(ctx, eyes, OX + x + shift, top + CAT.eyeAt.y);
+    for (const x of CAT.eyeAt.x) {
+      drawSprite(ctx, eyes, OX + x + shift, top + CAT.eyeAt.y, CAT.colors);
+    }
 
     if (mood === 'sleep') {
       const rise = Math.floor(this.tick / 20) % 4;
       ctx.globalAlpha = 1 - rise * 0.2;
-      this.sprite(ctx, ZED, OX + 40 + rise, OY + 4 - rise * 3, CAT.colors.S);
+      drawSprite(ctx, ZED, OX + 40 + rise, OY + 4 - rise * 3, CAT.colors, CAT.colors.S);
       ctx.globalAlpha = 1;
     }
     if (mood === 'curious' && Math.floor(this.tick / 90) % 2 === 0) {
-      this.sprite(ctx, QUESTION, OX + 43, OY - 2, AZURE);
+      drawSprite(ctx, QUESTION, OX + 43, OY - 2, CAT.colors, AZURE);
     }
 
     this.hearts = this.hearts.filter((h) => h.life > 0);
     for (const h of this.hearts) {
       ctx.globalAlpha = Math.min(1, h.life / 14);
-      this.sprite(ctx, HEART, Math.round(h.x), Math.round(h.y), CAT.colors.P);
+      drawSprite(ctx, HEART, Math.round(h.x), Math.round(h.y), CAT.colors, CAT.colors.P);
       ctx.globalAlpha = 1;
       h.y -= 0.18;
       h.x += h.vx;
