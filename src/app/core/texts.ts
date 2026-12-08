@@ -1,12 +1,17 @@
 export type Lang = 'en' | 'de';
 
 const de = {
-  metaTitle: 'snake.tech · Senior Software Engineer · Spring, Kubernetes, Docker',
+  // Titles and descriptions for search results: a title has at most 60 characters, a
+  // description 110 to 160, and each language has its own (the build checks all of it).
+  metaTitle: 'snake.tech · Senior Software Engineer: Spring und Kubernetes',
   metaDescription:
     'Portfolio von snake.tech: Senior Software Engineer für Spring Boot, Docker und Kubernetes. In der Freizeit Software, die anderen hilft.',
-  metaLegal: 'Impressum von snake.tech: wer diese Website betreibt und wie man Kontakt aufnimmt.',
+  metaLegalTitle: 'Impressum und Kontakt',
+  metaLegal:
+    'Impressum von snake.tech: wer diese Website betreibt, wie du per E-Mail Kontakt aufnimmst und was für Inhalte, Links und Urheberrecht gilt.',
+  metaPrivacyTitle: 'Datenschutz: keine Cookies, kein Tracking',
   metaPrivacy:
-    'Datenschutzerklärung von snake.tech: welche Daten beim Besuch dieser Website anfallen und was mit ihnen geschieht.',
+    'Datenschutz bei snake.tech: keine Cookies, keine Analyse, keine Werbung. Welche Daten beim Besuch der Website anfallen und was mit ihnen geschieht.',
   menu: 'Hauptmenü',
   language: 'Sprache',
   nHome: 'Start',
@@ -47,6 +52,8 @@ const de = {
   demo: 'Live-Demo',
   download: 'Download',
   allProjects: 'Alle Projekte',
+  moreProjects: 'Weitere Projekte',
+  prevNext: 'Vorheriges und nächstes Projekt',
   aboutProject: 'Worum es geht',
   features: 'Was es kann',
   screenshots: 'Screenshots',
@@ -95,12 +102,15 @@ const de = {
 export type Texts = typeof de;
 
 const en: Texts = {
-  metaTitle: 'snake.tech · Senior Software Engineer · Spring, Kubernetes, Docker',
+  metaTitle: 'snake.tech · Senior Software Engineer · Spring & Kubernetes',
   metaDescription:
     'Portfolio of snake.tech: senior software engineer for Spring Boot, Docker and Kubernetes. Software that helps others in my free time.',
-  metaLegal: 'Legal notice of snake.tech: who runs this website and how to get in touch.',
+  metaLegalTitle: 'Legal notice and contact',
+  metaLegal:
+    'Legal notice of snake.tech: who runs this website, how to get in touch by e-mail and what applies to its content, links and copyright.',
+  metaPrivacyTitle: 'Privacy: no cookies, no tracking',
   metaPrivacy:
-    'Privacy policy of snake.tech: which data a visit to this website involves and what happens to it.',
+    'Privacy at snake.tech: no cookies, no analytics, no ads. Which data a visit to this website involves and what happens to it.',
   menu: 'Main menu',
   language: 'Language',
   nHome: 'Home',
@@ -141,6 +151,8 @@ const en: Texts = {
   demo: 'Live demo',
   download: 'Download',
   allProjects: 'All projects',
+  moreProjects: 'More projects',
+  prevNext: 'Previous and next project',
   aboutProject: 'What it is',
   features: 'What it does',
   screenshots: 'Screenshots',

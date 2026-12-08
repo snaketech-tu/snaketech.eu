@@ -36,6 +36,12 @@ export class ProjectPage {
     () => PROJECTS[(this.index() - 1 + PROJECTS.length) % PROJECTS.length],
   );
   protected readonly next = computed(() => PROJECTS[(this.index() + 1) % PROJECTS.length]);
+  /** The other projects, starting with the one after this. */
+  protected readonly others = computed(() =>
+    PROJECTS.map((_, i) => PROJECTS[(this.index() + 1 + i) % PROJECTS.length]).filter(
+      (p) => p.id !== this.project()?.id,
+    ),
+  );
   /** Small print in the background, e.g. "snaketech.eu // Project 04 / 06". */
   protected readonly tag = computed(() =>
     this.project()

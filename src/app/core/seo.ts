@@ -21,8 +21,14 @@ export interface PageMeta {
 const LOCALES: Record<Lang, string> = { de: 'de_DE', en: 'en_US' };
 const OTHER: Record<Lang, Lang> = { de: 'en', en: 'de' };
 
-/** Search results cut descriptions off at about this many characters. */
-const DESCRIPTION_LENGTH = 160;
+/** Search results show about this many characters of a title. */
+const TITLE_LENGTH = 60;
+
+/**
+ * Search results cut descriptions off at about 160 characters, and a much shorter one leaves
+ * them to pick a text from the page themselves.
+ */
+const DESCRIPTION_LENGTH = { least: 110, most: 160 };
 
 /** Topics for the "knows about" entry of the structured data. */
 const KNOWS_ABOUT = [
@@ -75,7 +81,11 @@ export class Seo {
       property: 'og:image:alt',
       content: project ? title : TEXTS[lang].metaTitle,
     });
+    // the same preview for services that read these names instead of the og: ones
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ name: 'twitter:description', content: summary });
+    this.meta.updateTag({ name: 'twitter:image', content: absolute(versioned(card)) });
 
     this.link('canonical', null, indexed ? url : null);
     this.link('alternate', 'en', indexed ? pageUrl(pathFor('en', page)) : null);
@@ -166,6 +176,9 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     '@id': WEBSITE_ID,
     url: `${SITE.url}/`,
     name: SITE.brand,
+    // other ways the site is called, for the site name in search results
+    alternateName: [SITE.name, new URL(SITE.url).host],
+    description: shorten(t.metaDescription),
     inLanguage: ['en', 'de'],
     publisher: { '@id': PERSON_ID },
   };
@@ -173,8 +186,9 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     '@type': 'Person',
     '@id': PERSON_ID,
     name: SITE.brand,
-    alternateName: SITE.githubUser,
+    alternateName: [SITE.name, SITE.githubUser],
     url: `${SITE.url}/`,
+    image: absolute('icon-512.png'),
     jobTitle: SITE.role,
     email: SITE.email,
     description: shorten(t.metaDescription),
@@ -193,28 +207,27 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
   };
   if (page.kind !== 'project' || !project) return [website, person, webPage];
 
-  const picture = project.gallery?.[0];
+  const picture = project.gallery?.[0] ?? (project.icon ? { src: project.icon } : undefined);
   const stats = statsFor(project.repo);
-  // Something people can open or install is an application; the rest is a piece of work.
-  const available = Boolean(project.download ?? project.website ?? project.demo);
-  const software = {
-    '@type': available ? 'SoftwareApplication' : 'CreativeWork',
+  // A project with public code is described as source code, the rest as a piece of work.
+  // Not as a "SoftwareApplication": search engines accept that type only with user ratings
+  // and report every page without them as faulty.
+  const work = {
+    '@type': project.repo ? 'SoftwareSourceCode' : 'CreativeWork',
     '@id': `${url}#project`,
     name: project.name,
+    headline: project.tagline[lang],
     description,
     url: project.website ?? url,
     mainEntityOfPage: { '@id': `${url}#page` },
     inLanguage: lang,
     author: { '@id': PERSON_ID },
-    ...(picture ? { image: absolute(picture.src), screenshot: absolute(picture.src) } : {}),
+    ...(picture ? { image: absolute(picture.src) } : {}),
     ...(project.stack ? { keywords: project.stack.join(', ') } : {}),
     ...(project.repo ? { codeRepository: project.repo, sameAs: [project.repo] } : {}),
-    ...(project.download ? { downloadUrl: project.download } : {}),
-    ...(stats?.release ? { softwareVersion: stats.release } : {}),
+    ...(stats?.release ? { version: stats.release } : {}),
     // open source and free of charge
-    ...(project.download && project.status === 'open'
-      ? { isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } }
-      : {}),
+    ...(project.repo && project.status === 'open' ? { isAccessibleForFree: true } : {}),
   };
   const breadcrumbs = {
     '@type': 'BreadcrumbList',
@@ -228,26 +241,42 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
   return [
     website,
     person,
-    { ...webPage, mainEntity: { '@id': `${url}#project` } },
-    software,
+    {
+      ...webPage,
+      mainEntity: { '@id': `${url}#project` },
+      breadcrumb: { '@id': `${url}#breadcrumbs` },
+      ...(picture
+        ? { primaryImageOfPage: { '@type': 'ImageObject', url: absolute(picture.src) } }
+        : {}),
+    },
+    work,
     breadcrumbs,
   ];
 }
 
 /**
- * Keeps a description within what a search result shows: whole sentences as long as they
- * fit, otherwise whole words with "…".
+ * The title of a page in the browser tab and in search results: "What it is · snake.tech",
+ * or without the name of the site where the two together are longer than a result shows.
  */
-export function shorten(text: string, limit = DESCRIPTION_LENGTH): string {
-  if (text.length <= limit) return text;
+export function pageTitle(text: string): string {
+  const withBrand = `${text} · ${SITE.brand}`;
+  return withBrand.length <= TITLE_LENGTH ? withBrand : text;
+}
+
+/**
+ * Keeps a description within what a search result shows: whole sentences as long as they
+ * fit. Where those leave it too brief, it goes on with whole words and ends in "…".
+ */
+export function shorten(text: string, { least, most } = DESCRIPTION_LENGTH): string {
+  if (text.length <= most) return text;
   let kept = '';
   for (const sentence of text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? []) {
-    if ((kept + sentence).trimEnd().length > limit) break;
+    if ((kept + sentence).trimEnd().length > most) break;
     kept += sentence;
   }
-  if (kept.trim()) return kept.trim();
-  const cut = text.slice(0, limit - 1);
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+  if (kept.trimEnd().length >= least) return kept.trimEnd();
+  const cut = text.slice(0, most - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.!?]+$/, '')}…`;
 }
 
 /** Pages are served as folders by GitHub Pages, so their public address ends with a slash. */

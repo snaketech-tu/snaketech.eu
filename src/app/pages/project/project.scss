@@ -252,11 +252,87 @@ summary {
   }
 }
 
+// ---- the other projects: icon, name and what it is, each one a link ----
+.more {
+  margin-top: 56px;
+
+  ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 12px;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--soft);
+    box-shadow: 0 0 0 1px var(--line2);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.3s;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 0 0 1px var(--azure),
+        0 18px 28px -20px var(--shadow);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--azure-hi);
+      outline-offset: 3px;
+    }
+  }
+
+  img,
+  .letter {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  // a project without an icon shows its first letter, as in the selector
+  .letter {
+    display: grid;
+    place-items: center;
+    border-radius: 23%;
+    font: 800 17px var(--font-display);
+    color: var(--plate-fg);
+    background: var(--plate);
+  }
+
+  .what {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  b {
+    font: 700 16px / 1.3 var(--font-text);
+    color: var(--fg-strong);
+  }
+
+  .what span {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text2);
+  }
+}
+
 .pager {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 56px;
+  margin-top: 40px;
   padding-top: 22px;
   border-top: 1px solid var(--line2);
   color: var(--muted);

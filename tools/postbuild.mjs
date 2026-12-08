@@ -6,12 +6,19 @@
 //    redirect pages that also tell search engines where the page lives now.
 // 4. Give the preload links of each page's script a low priority, so they never hold up
 //    the first paint, and check that the share card each page names exists.
+// 5. Check what a search result is made of: every page needs a title and a description of
+//    the right length that no other page uses, its own address as canonical and one <h1>.
 import { execFileSync } from 'node:child_process';
 import { access, readFile, writeFile } from 'node:fs/promises';
 
 const SITE = 'https://snaketech.eu';
 const dist = new URL('../dist/snaketech/', import.meta.url);
 const browser = new URL('browser/', dist);
+
+// The same limits as in src/app/core/seo.ts: a search result shows about this much.
+const TITLE_LENGTH = 60;
+const DESCRIPTION_LENGTH = { least: 110, most: 160 };
+const NOINDEX = '<meta name="robots" content="noindex">';
 
 const slash = (path) => (path.endsWith('/') ? path : `${path}/`);
 const fileOf = (path) => new URL(`.${slash(path)}index.html`, browser);
@@ -23,6 +30,35 @@ const fileOf = (path) => new URL(`.${slash(path)}index.html`, browser);
  */
 const redirectTarget = (html) =>
   html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+/** Text of an attribute or element as a reader sees it. */
+const decode = (text) =>
+  text.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (entity, name) => {
+    if (name[0] !== '#') return ENTITIES[name.toLowerCase()] ?? entity;
+    const hex = name[1].toLowerCase() === 'x';
+    return String.fromCodePoint(parseInt(name.slice(hex ? 2 : 1), hex ? 16 : 10));
+  });
+
+/** What is wrong with a page as a search result; an empty list if nothing is. */
+function searchResultFaults(path, html) {
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  const description = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
+  const headings = html.match(/<h1[\s>]/g)?.length ?? 0;
+  const faults = [];
+  if (!title) faults.push('has no title');
+  else if (title.length > TITLE_LENGTH)
+    faults.push(`title has ${title.length} characters, at most ${TITLE_LENGTH} fit: "${title}"`);
+  if (description.length < DESCRIPTION_LENGTH.least || description.length > DESCRIPTION_LENGTH.most)
+    faults.push(
+      `description has ${description.length} characters, it needs ${DESCRIPTION_LENGTH.least} to ${DESCRIPTION_LENGTH.most}: "${description}"`,
+    );
+  if (canonical !== `${SITE}${slash(path)}`)
+    faults.push(`canonical is ${canonical ?? 'missing'}, expected ${SITE}${slash(path)}`);
+  if (headings !== 1) faults.push(`has ${headings} <h1> headings, it needs exactly one`);
+  return { title, description, faults: faults.map((fault) => `${path}: ${fault}`) };
+}
 
 /** Day of the last commit, so the sitemap only reports a change when there was one. */
 function lastChange() {
@@ -36,12 +72,14 @@ function lastChange() {
 try {
   const shellFile = new URL('index.csr.html', browser);
   await access(shellFile);
-  const shell = await readFile(shellFile, 'utf8');
-  // an unknown address is never something for a search result
-  await writeFile(
-    new URL('404.html', browser),
-    shell.replace('</title>', '</title>\n    <meta name="robots" content="noindex">'),
-  );
+  const built = await readFile(shellFile, 'utf8');
+  // Neither an unknown address nor the bare app shell, which GitHub Pages also serves under
+  // its own name, is something for a search result. (The check lets this script run twice.)
+  const shell = built.includes(NOINDEX)
+    ? built
+    : built.replace('</title>', `</title>\n    ${NOINDEX}`);
+  await writeFile(shellFile, shell);
+  await writeFile(new URL('404.html', browser), shell);
 
   // The base path is "/" on the custom domain and "/<repo>/" on github.io.
   const base = (shell.match(/<base href="([^"]*)"/)?.[1] ?? '/').replace(/\/$/, '');
@@ -86,6 +124,22 @@ try {
     new URL('robots.txt', browser),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
   );
+
+  // What a search result shows has to fit and must not repeat on another page.
+  const faults = [];
+  const seen = { title: new Map(), description: new Map() };
+  for (const path of pages) {
+    const result = searchResultFaults(path, htmlOf.get(path));
+    faults.push(...result.faults);
+    for (const part of ['title', 'description']) {
+      const first = seen[part].get(result[part]);
+      if (first) faults.push(`${path}: same ${part} as ${first}: "${result[part]}"`);
+      else seen[part].set(result[part], path);
+    }
+  }
+  if (faults.length) {
+    throw new Error(`not fit for a search result:\n  ${faults.join('\n  ')}`);
+  }
 
   // The build adds <link rel="modulepreload"> for the script of each page. Fetching it early
   // is right, but text and layout come first: the page is already readable without it.

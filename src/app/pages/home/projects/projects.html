@@ -35,10 +35,20 @@
               [attr.aria-label]="p.name"
               (click)="pick($event, i)"
             >
+              <!-- Search engines take the text of a link from the picture's description,
+                   or from the hidden text where a project has no icon. -->
               @if (p.icon; as icon) {
-                <img [src]="icon" alt="" width="34" height="34" loading="lazy" decoding="async" />
+                <img
+                  [src]="icon"
+                  [alt]="p.name + ': ' + p.tagline[i18n.lang()]"
+                  width="34"
+                  height="34"
+                  loading="lazy"
+                  decoding="async"
+                />
               } @else {
-                {{ p.name[0] }}
+                <span aria-hidden="true">{{ p.name[0] }}</span>
+                <span class="visually-hidden">{{ p.name }}: {{ p.tagline[i18n.lang()] }}</span>
               }
             </a>
           }

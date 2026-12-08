@@ -30,7 +30,7 @@ Node 22 or newer.
 | The cat                                          | `src/app/shared/pixel-cat.ts`                           |
 | Background shapes of the project pages           | `src/app/shared/backdrop.ts`                            |
 
-A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
+A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. Name and tagline together should stay under 60 characters, which is about what a search result shows; the build says so when they do not. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 
@@ -40,14 +40,14 @@ Add one entry to the list in `src/app/core/projects.ts`. Needed are `id`, `name`
 
 Everything else follows from that entry:
 
-- its page in English and German, with the next and previous links
+- its page in English and German, with the next and previous links, and a link from the "More projects" list on every other project page
 - its place in the selector on the home page, in the command palette and in the sitemap
 - title, description and structured data for search engines
 - questions and answers at the bottom of its page, written from the entry (what it is, where to get it, whether the code is public, what it is built with). To write your own instead, add them under the project's id in `src/app/core/faq.ts`.
 - its share card in both languages, drawn on every deploy
 - stars, release and downloads, when the entry has a `repo`
 
-The build stops with a clear message when an entry names a picture that does not exist.
+The build stops with a clear message when an entry names a picture that does not exist, or when its title or description does not fit a search result.
 
 To rename a project, change its `id` and list the old one in `formerIds`. The old addresses then lead on to the new page. Own questions in `faq.ts` and the picture folder are named by the id and move with it.
 
@@ -69,7 +69,8 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 - **Fonts**: only the Latin files are bundled. Until a web font has loaded, a system font fitted to its size stands in, so the text does not jump (`src/index.html`; numbers from `python3 tools/font-fallbacks.py`, to be run again when a font or its weight changes).
 - **Each page loads only its own script.** The routes in `src/app/app.routes.ts` load their page on demand; the others follow in the background.
 - **Links end with a slash**, because GitHub Pages serves every page as a folder and would otherwise redirect each click.
-- **Head tags** per page come from `src/app/core/seo.ts`: title, description (kept under 160 characters), canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project.
+- **Head tags** per page come from `src/app/core/seo.ts`: title, description, canonical address, both language versions, share preview and structured data (schema.org) about the site, its owner and each project. A project with a public repository is described as `SoftwareSourceCode`, any other as `CreativeWork`; `SoftwareApplication` is left out on purpose, because Google reports it as faulty without ratings or reviews.
+- **Fit for a search result**: a title has at most 60 characters and a description 110 to 160 (a longer one is cut at the end of a sentence), no two pages share either, and every page names its own address as canonical and has one `<h1>`. `tools/postbuild.mjs` checks all of that on every build and names the page that breaks it. The `check` job of the workflow also runs Lighthouse on seven pages and fails when the SEO score of one is below 100 (`lighthouserc.json`).
 - **Share cards**: the picture a chat or social network shows next to a link. The home card has the logo and the name; every project page has its own card with icon, name, tagline and first screenshot, in both languages. `tools/make-share-cards.mjs` draws them from the project list into `public/share/`. The deploy does that before every build, so a new or changed project gets its card by itself; the pictures in the repository are what a local build uses (the file explains how to refresh them). Every card's address carries a fingerprint of its picture (`?v=…`, from `src/app/core/share-cards.json`, written by the same tool), so chats and browsers fetch a changed card instead of showing the old one from their cache.
 - **Version numbers and GitHub numbers**: `tools/fetch-stats.mjs` reads stars, latest release and downloads of every linked repository before each build (on every push and once a day) and saves them in `src/app/core/stats.json`, so the pages and their structured data carry them. For a release published since the last build, the browser asks GitHub for the latest release of the project on screen and shows that (`src/app/core/stats.ts`); the answer is kept for 15 minutes. A project without a repository, such as a private one, shows no version.
 - **`sitemap.xml`** lists every page with both language versions; `tools/postbuild.mjs` writes it together with `robots.txt` and the redirect pages of the former addresses. A former address is any redirect in `src/app/app.routes.ts`; its page names the new address for search engines too.

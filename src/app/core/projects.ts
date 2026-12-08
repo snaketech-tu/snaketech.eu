@@ -36,7 +36,10 @@ export interface Project {
   art: KeyArt;
   status: ProjectStatus;
   context: ProjectContext;
-  /** What it is in a few words. Shown in the browser title and in search results. */
+  /**
+   * What it is in a few words. Shown in the browser title and in search results, which show
+   * about 60 characters: name and tagline together should stay below that (the build checks).
+   */
   tagline: Text;
   /** One or two sentences for the selector. */
   description: Text;
@@ -563,7 +566,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     download: 'https://github.com/snaketech-tu/vrr-deflicker/releases/latest',
     stack: ['C++', 'NVAPI', 'ADLX'],
     tagline: {
-      de: 'Stoppt VRR-Flackern bei G-SYNC und FreeSync',
+      de: 'Kein Flackern bei G-SYNC und FreeSync',
       en: 'Stops VRR flicker on G-SYNC and FreeSync',
     },
     description: {
@@ -613,7 +616,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     stack: ['Spring Framework', 'Kubernetes', 'Docker'],
     tagline: {
       de: 'Mein Job mit Spring, Kubernetes und Docker',
-      en: 'My day job with Spring, Kubernetes and Docker',
+      en: 'My day job: Spring, Kubernetes and Docker',
     },
     description: {
       de: 'In meinem Job arbeite ich an individuellen Softwarelösungen im großen Maßstab, gebaut mit dem Spring Framework und betrieben mit Kubernetes und Docker. Der Code gehört meinem Arbeitgeber und bleibt privat.',

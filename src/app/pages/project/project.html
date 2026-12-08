@@ -208,7 +208,30 @@
         </section>
       }
 
-      <nav class="pager lb" [attr.aria-label]="i18n.t().nProj">
+      <!-- Every other project with a link that says what it is: for visitors who want to go
+           on, and for search engines, which read the text of a link. -->
+      <nav class="more" aria-labelledby="more-title">
+        <h2 class="shead lb" id="more-title">{{ i18n.t().moreProjects }}</h2>
+        <ul>
+          @for (other of others(); track other.id) {
+            <li>
+              <a [routerLink]="i18n.path({ kind: 'project', id: other.id })">
+                @if (other.icon; as icon) {
+                  <img [src]="icon" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                } @else {
+                  <span class="letter" aria-hidden="true">{{ other.name[0] }}</span>
+                }
+                <span class="what">
+                  <b>{{ other.name }}</b>
+                  <span>{{ other.tagline[i18n.lang()] }}</span>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <nav class="pager lb" [attr.aria-label]="i18n.t().prevNext">
         <a class="link-line" [routerLink]="i18n.path({ kind: 'project', id: previous().id })"
           >‹ {{ previous().name }}</a
         >

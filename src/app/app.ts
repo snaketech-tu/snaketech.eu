@@ -3,8 +3,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
 import { pressFeedback } from './core/press';
 import { findProject } from './core/projects';
-import { Seo } from './core/seo';
-import { SITE } from './core/site';
+import { Seo, pageTitle } from './core/seo';
 import { store } from './core/store';
 import { Toast } from './core/toast';
 import { Palette } from './layout/palette/palette';
@@ -30,15 +29,20 @@ export class App {
       const lang = this.i18n.lang();
       const page = this.i18n.page();
       const project = page.kind === 'project' ? findProject(page.id) : undefined;
+      // A project is described by its short description; where that is brief, the text of
+      // its page goes on, so a search result has something to show.
       const [title, description] = project
-        ? [`${project.name} · ${project.tagline[lang]} · ${SITE.brand}`, project.description[lang]]
+        ? [
+            pageTitle(`${project.name} · ${project.tagline[lang]}`),
+            [project.description[lang], ...(project.about?.[lang] ?? [])].join(' '),
+          ]
         : page.kind === 'legal'
-          ? [`${t.legalNotice} · ${SITE.brand}`, t.metaLegal]
+          ? [pageTitle(t.metaLegalTitle), t.metaLegal]
           : page.kind === 'privacy'
-            ? [`${t.privacy} · ${SITE.brand}`, t.metaPrivacy]
+            ? [pageTitle(t.metaPrivacyTitle), t.metaPrivacy]
             : page.kind === 'home'
               ? [t.metaTitle, t.metaDescription]
-              : [`${t.nfTitle} · ${SITE.brand}`, t.metaDescription];
+              : [pageTitle(t.nfTitle), t.metaDescription];
       seo.update({
         title,
         description,

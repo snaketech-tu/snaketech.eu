@@ -1,6 +1,8 @@
 /** Site-wide facts that are not translated. */
 export const SITE = {
   brand: 'snake.tech',
+  /** The name as one word, as it is written in the "about" section and in the address. */
+  name: 'SnakeTech',
   /** Public address of the site, used for canonical links and share previews. */
   url: 'https://snaketech.eu',
   role: 'Senior Software Engineer',
