@@ -4,10 +4,6 @@
   display: none !important;
 }
 
-html {
-  scroll-snap-type: y proximity;
-}
-
 body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -25,10 +21,6 @@ a {
 }
 
 @media (max-width: 767.98px) {
-  html {
-    scroll-snap-type: none;
-  }
-
   body {
     padding-left: 0;
     padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));
@@ -73,7 +65,6 @@ a {
   justify-content: center;
   overflow: hidden;
   isolation: isolate;
-  scroll-snap-align: start;
   border-bottom: 1px solid var(--line2);
 }
 

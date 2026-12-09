@@ -2,10 +2,13 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 import { SEGMENTS } from './core/paths';
 import { PROJECTS } from './core/projects';
 
+const RETIRED_PROJECT_IDS = ['custom-software', 'b2b-shop'];
 const projectIds = async () => PROJECTS.map((p) => ({ id: p.id }));
-/** Former addresses also exist for the ids a project had before a rename. */
+/** Former addresses also exist for retired projects and ids a project had before a rename. */
 const projectIdsEver = async () =>
-  PROJECTS.flatMap((p) => [p.id, ...(p.formerIds ?? [])]).map((id) => ({ id }));
+  [...PROJECTS.flatMap((p) => [p.id, ...(p.formerIds ?? [])]), ...RETIRED_PROJECT_IDS].map(
+    (id) => ({ id }),
+  );
 
 /** Everything is prerendered to static HTML at build time (GitHub Pages has no server). */
 export const serverRoutes: ServerRoute[] = [

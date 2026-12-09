@@ -11,7 +11,6 @@ import { CatState, HAT_AT } from '../../../core/cat-state';
 import { I18n } from '../../../core/i18n';
 import { onWindow, prefersReducedMotion } from '../../../core/motion';
 import { Nav } from '../../../core/nav';
-import { SITE } from '../../../core/site';
 import { Toast } from '../../../core/toast';
 import { PixelCat } from '../../../shared/pixel-cat';
 
@@ -38,7 +37,6 @@ const KONAMI = [
 export class Hero {
   protected readonly i18n = inject(I18n);
   protected readonly nav = inject(Nav);
-  protected readonly site = SITE;
 
   protected readonly pets = inject(CatState).pets;
   protected readonly bubble = signal('');
@@ -68,6 +66,7 @@ export class Hero {
     this.bubbleTimer = setTimeout(() => this.bubbleOn.set(false), 1500);
   }
 
+  /** Local time in Saarbrücken, which shares Berlin's time zone. */
   private startClock(): void {
     const format = new Intl.DateTimeFormat('de-DE', {
       timeZone: 'Europe/Berlin',

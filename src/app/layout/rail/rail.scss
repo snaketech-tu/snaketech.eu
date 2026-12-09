@@ -153,7 +153,9 @@
   }
 }
 
-// phones: the rail becomes a bottom bar
+// phones: the rail becomes a bottom bar. Seven controls share it (four sections, the theme,
+// the language and GitHub); the section buttons give and take room, so all of them fit from
+// 360px up with tap targets of at least 36px.
 @media (max-width: 767.98px) {
   .rail {
     top: auto;
@@ -162,8 +164,9 @@
     height: calc(58px + env(safe-area-inset-bottom, 0px));
     flex-direction: row;
     justify-content: space-between;
-    padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px)
-      max(12px, env(safe-area-inset-left, 0px));
+    gap: 0;
+    padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px)
+      max(8px, env(safe-area-inset-left, 0px));
     border-right: 0;
     border-top: 1px solid var(--line);
   }
@@ -175,12 +178,11 @@
     display: none;
   }
 
-  .lang {
-    margin-top: 0;
-  }
-
   .ri {
-    width: 40px;
+    flex: 1 1 0;
+    min-width: 36px;
+    max-width: 48px;
+    width: auto;
 
     &::before {
       left: 8px;
@@ -198,15 +200,28 @@
   }
 
   .lang {
+    flex: none;
     flex-direction: row;
+    margin: 0 2px;
+
+    a {
+      display: grid;
+      place-items: center;
+      min-width: 36px;
+      height: 38px;
+      padding: 0 6px;
+    }
   }
 
   .go {
+    flex: none;
     writing-mode: horizontal-tb;
     transform: none;
     margin: 0;
-    padding: 6px 8px;
-    letter-spacing: 0.12em;
+    padding: 0 8px;
+    height: 38px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     white-space: nowrap;
   }
 }

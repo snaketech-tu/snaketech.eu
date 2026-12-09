@@ -84,28 +84,6 @@
     </script>
   </head>
   <body>
-    <script>
-      (function () {
-        // First visit with a German browser: go straight to the German version of this page,
-        // before anything is painted. Its address is the hreflang link in the head. Everyone
-        // else stays on the English page, and a language picked by hand is never overridden.
-        try {
-          var german = document.querySelector('link[rel="alternate"][hreflang="de"]');
-          if (
-            german &&
-            document.documentElement.lang === 'en' &&
-            !localStorage.getItem('st-lang') &&
-            !navigator.webdriver &&
-            !/bot|crawl|spider|preview/i.test(navigator.userAgent) &&
-            /^de/i.test(navigator.language || '')
-          ) {
-            localStorage.setItem('st-lang', 'de');
-            var base = new URL(document.baseURI).pathname;
-            location.replace(base + new URL(german.href).pathname.slice(1) + location.hash);
-          }
-        } catch (e) {}
-      })();
-    </script>
     <app-root></app-root>
   </body>
 </html>

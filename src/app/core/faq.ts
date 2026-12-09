@@ -1,4 +1,4 @@
-import { PROJECTS, Project } from './projects';
+import { Project } from './projects';
 import { Lang } from './texts';
 
 type Text = Record<Lang, string>;
@@ -12,14 +12,6 @@ export interface Question {
 function list(lang: Lang, items: readonly string[]): string {
   const locale = lang === 'en' ? 'en-GB' : lang;
   return new Intl.ListFormat(locale, { type: 'conjunction' }).format(items);
-}
-
-/** The names of the projects whose code is public. */
-function openSource(lang: Lang): string {
-  return list(
-    lang,
-    PROJECTS.filter((p) => p.repo).map((p) => p.name),
-  );
 }
 
 /**
@@ -495,36 +487,6 @@ const FAQ: Record<string, readonly Question[]> = {
       a: {
         de: 'Die exe ist nicht signiert, deshalb meldet SmartScreen einen unbekannten Herausgeber. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“. VRR De-Flickerer ist Open Source unter der Apache-2.0-Lizenz und ein unabhängiges Projekt, das nicht mit NVIDIA oder AMD verbunden ist.',
         en: 'The exe is not signed, so SmartScreen reports an unknown publisher. Choose "More info" and then "Run anyway". VRR De-Flickerer is open source under the Apache License 2.0 and an independent project, not affiliated with NVIDIA or AMD.',
-      },
-    },
-  ],
-
-  'custom-software': [
-    {
-      q: { de: 'Was ist das für ein Projekt?', en: 'What kind of project is this?' },
-      a: {
-        de: 'Mein Job: individuelle Softwarelösungen im großen Maßstab, gebaut mit dem Spring Framework und betrieben mit Kubernetes und Docker.',
-        en: 'My day job: custom software solutions at scale, built on the Spring Framework and run with Kubernetes and Docker.',
-      },
-    },
-    {
-      q: {
-        de: 'Warum gibt es hier keinen Code und keine Screenshots?',
-        en: 'Why is there no code and no screenshot here?',
-      },
-      a: {
-        de: 'Code, Screenshots und Zahlen gehören meinem Arbeitgeber und bleiben privat.',
-        en: 'Code, screenshots and numbers belong to my employer and stay private.',
-      },
-    },
-    {
-      q: {
-        de: 'Wo kann ich Code von snake.tech ansehen?',
-        en: 'Where can I look at code by snake.tech?',
-      },
-      a: {
-        de: `In den Projekten aus der Freizeit. ${openSource('de')} sind Open Source, ihr Code liegt öffentlich auf GitHub.`,
-        en: `In the projects from my free time. ${openSource('en')} are open source, with their code public on GitHub.`,
       },
     },
   ],

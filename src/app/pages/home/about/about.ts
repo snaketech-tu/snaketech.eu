@@ -1,19 +1,10 @@
-import {
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { I18n } from '../../../core/i18n';
 import { animate, fitCanvas, onWindow } from '../../../core/motion';
-import { PROJECTS, ProjectContext } from '../../../core/projects';
+import { PROJECTS } from '../../../core/projects';
 import { SITE } from '../../../core/site';
 import { AZURE_RGB } from '../../../core/theme';
 
-const SLIDES = 3;
 const PARTICLES = 2200;
 
 interface Particle {
@@ -23,18 +14,28 @@ interface Particle {
   s: number;
 }
 
-/** Every technology of the projects in one context, with the projects that use it. */
-function techsOf(context: ProjectContext): { name: string; projects: string[] }[] {
+/** What the day job runs on; it has no project entry of its own. */
+const DAY_JOB = ['Spring Framework', 'Kubernetes', 'Docker'];
+
+/**
+ * Every technology of the projects, with the projects that use it. Technologies used by
+ * exactly the same projects share a row ("C++ · NVAPI · ADLX"), so the list stays short.
+ */
+function techStack(): { name: string; projects: string }[] {
   const byTech = new Map<string, string[]>();
-  for (const project of PROJECTS) {
-    if (project.context !== context) continue;
+  for (const project of PROJECTS)
     for (const tech of project.stack ?? [])
       byTech.set(tech, [...(byTech.get(tech) ?? []), project.name]);
+
+  const byProjects = new Map<string, string[]>();
+  for (const [tech, projects] of byTech) {
+    const key = projects.join(' · ');
+    byProjects.set(key, [...(byProjects.get(key) ?? []), tech]);
   }
-  return [...byTech].map(([name, projects]) => ({ name, projects }));
+  return [...byProjects].map(([projects, techs]) => ({ name: techs.join(' · '), projects }));
 }
 
-/** About: a black section with a slowly turning particle cloud and a three-slide carousel. */
+/** About: a black section with a slowly turning particle cloud, a short bio and the tech stack. */
 @Component({
   selector: 'app-about',
   templateUrl: './about.html',
@@ -43,23 +44,15 @@ function techsOf(context: ProjectContext): { name: string; projects: string[] }[
 export class About {
   protected readonly i18n = inject(I18n);
   protected readonly site = SITE;
-  /** Technologies by where they are used, taken from the projects. No invented scores. */
-  protected readonly loadout = (['work', 'side'] as const).map((context) => ({
-    context,
-    techs: techsOf(context),
-  }));
-  protected readonly slides = Array.from({ length: SLIDES }, (_, i) => i);
-  protected readonly slide = signal(0);
+  /** Technologies taken from the projects, no invented scores. */
+  protected readonly techs = techStack();
+  protected readonly dayJob = DAY_JOB.join(' · ');
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('orb');
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     afterNextRender(() => this.startCloud());
-  }
-
-  protected show(index: number): void {
-    this.slide.set((index + SLIDES) % SLIDES);
   }
 
   /** A rounded-square torus of points, rotated in 3D and tilted by the mouse. */

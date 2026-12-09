@@ -19,7 +19,7 @@ Node 22 or newer.
 
 | What                                             | Where                                                   |
 | ------------------------------------------------ | ------------------------------------------------------- |
-| Projects shown in the selector                   | `src/app/core/projects.ts`                              |
+| Projects shown on the home page                  | `src/app/core/projects.ts`                              |
 | Hand-written FAQ of a project (optional)         | `src/app/core/faq.ts`                                   |
 | All texts, German and English                    | `src/app/core/texts.ts`                                 |
 | Contact address, owner                           | `src/app/core/site.ts`                                  |
@@ -30,7 +30,7 @@ Node 22 or newer.
 | The cat                                          | `src/app/shared/pixel-cat.ts`                           |
 | Background shapes of the project pages           | `src/app/shared/backdrop.ts`                            |
 
-A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, the selector shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. Name and tagline together should stay under 60 characters, which is about what a search result shows; the build says so when they do not. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
+A project without a screenshot shows animated placeholder art. Its app icon is named in the entry's `icon`; without one, its card on the home page shows the first letter of the name. `tagline` is the few words shown after the name in the browser title and in search results. Name and tagline together should stay under 60 characters, which is about what a search result shows; the build says so when they do not. `download` is the page of the latest release and adds a Download button. How to add a project is described below.
 
 The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for CSS, and `AZURE` in `src/app/core/theme.ts` for canvas drawing.
 
@@ -41,7 +41,7 @@ Add one entry to the list in `src/app/core/projects.ts`. Needed are `id`, `name`
 Everything else follows from that entry:
 
 - its page in English and German, with the next and previous links, and a link from the "More projects" list on every other project page
-- its place in the selector on the home page, in the command palette and in the sitemap
+- its card on the home page, its place in the command palette and in the sitemap
 - title, description and structured data for search engines
 - questions and answers at the bottom of its page, written from the entry (what it is, where to get it, whether the code is public, what it is built with). To write your own instead, add them under the project's id in `src/app/core/faq.ts`.
 - its share card in both languages, drawn on every deploy
@@ -57,7 +57,7 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 - **Command palette**: `Ctrl+K` (or `⌘K`) searches sections, projects and actions. Commands are listed in `src/app/layout/palette/palette.ts`.
 - **The cat** is pixel art drawn on a canvas. It watches the mouse, can be petted, remembers how often and gets a top hat after 50 pets (`HAT_AT` in `src/app/core/cat-state.ts`).
 - **404 page**: a small game with the cat, `src/app/pages/not-found/cat-game.ts`.
-- **Languages**: English is the default. A small script in `src/index.html` sends first-time visitors with a German browser to `/de` before the app has loaded; a language picked by hand is remembered and never overridden. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
+- **Languages**: English is the default. Every visitor stays on the address they opened, whatever the browser language; the `EN | DE` switch leads to the same page in the other language. Former addresses (`/en/…` and the old German words like `/projekte/…`) redirect to where the page lives now.
 - **Window frames** around project screenshots: `src/app/shared/window-frame.ts`.
 - **Picture viewer**: a click on a screenshot opens it full screen (`src/app/shared/lightbox.ts`). The picture grows out of its thumbnail and returns to it, and the arrow keys step through the others. Each picture lies on its small version, so it is there at once and sharpens when the full size has arrived. The movements are view transitions; their styles are in `src/styles/_base.scss`.
 - **Background shapes**: slanted slabs, an outlined word and small shapes fade in and out behind the home page and the project pages. A shape fades when it has the class `breathe` (`src/styles/_base.scss`), with its own rhythm in `--t` and `--d`. The turning rings (`spin`) are whole elements and not parts inside an SVG, which would make the browser lay the page out again on every frame. Nothing moves for visitors who asked for reduced motion.
@@ -80,7 +80,7 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 
 Every push to `main` builds the site and publishes it through `.github/workflows/deploy.yml`. In the repository settings, Pages must use the source "GitHub Actions".
 
-The same workflow has a second job, `check`, with ESLint and Lighthouse (settings in `lighthouserc.json`). It reports problems but does not hold back a deploy; the Lighthouse reports are attached to the workflow run. Lighthouse there measures a slow phone, so its performance score is lower than on a desktop.
+The same workflow has a second job, `check`, with ESLint and Lighthouse (settings in `lighthouserc.json`). The deploy waits for it: a lint error, or an accessibility or SEO score below the limit, holds the deploy back. The Lighthouse reports are attached to the workflow run. Lighthouse there measures a slow phone, so its performance score is lower than on a desktop.
 
 GitHub Pages has no server, so `tools/postbuild.mjs` copies the client-side app shell to `404.html`. Unknown URLs then load the app and show its "not found" page.
 

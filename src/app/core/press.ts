@@ -3,7 +3,7 @@ import { prefersReducedMotion } from './motion';
 
 /** Everything that reacts to a press: buttons, button-like links, FAQ questions, commands. */
 const PRESSABLE =
-  'button, .btn, summary, [role="option"], a.soc, a.th, a.ri, a.mark, a.go, .lang a';
+  'button, .btn, summary, [role="option"], a.soc, a.pcard, a.ri, a.mark, a.go, .lang a';
 
 /** Main actions also get the wipe. */
 const MAIN_ACTION = '.btn-primary';

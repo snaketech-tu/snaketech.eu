@@ -26,10 +26,6 @@
               <dt>Status</dt>
               <dd [class]="p.status">{{ i18n.t().status[p.status] }}</dd>
             </div>
-            <div>
-              <dt>{{ i18n.t().contextLabel }}</dt>
-              <dd>{{ i18n.t().context[p.context] }}</dd>
-            </div>
             @if (p.stack; as stack) {
               <div>
                 <dt>Stack</dt>
@@ -215,9 +211,9 @@
         <ul>
           @for (other of others(); track other.id) {
             <li>
-              <a [routerLink]="i18n.path({ kind: 'project', id: other.id })">
+              <a class="pcard" [routerLink]="i18n.path({ kind: 'project', id: other.id })">
                 @if (other.icon; as icon) {
-                  <img [src]="icon" alt="" width="40" height="40" loading="lazy" decoding="async" />
+                  <img [src]="icon" alt="" width="44" height="44" loading="lazy" decoding="async" />
                 } @else {
                   <span class="letter" aria-hidden="true">{{ other.name[0] }}</span>
                 }
@@ -225,6 +221,10 @@
                   <b>{{ other.name }}</b>
                   <span>{{ other.tagline[i18n.lang()] }}</span>
                 </span>
+                <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M8.5 7H17v8.5" />
+                </svg>
+                <span class="wm" aria-hidden="true" [attr.data-text]="other.ghost"></span>
               </a>
             </li>
           }

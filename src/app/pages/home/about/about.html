@@ -43,76 +43,31 @@
 
       <div class="col-lg-6" data-reveal style="--i: 1">
         <span class="shead lb">{{ i18n.t().aLabel }}</span>
+        <h2 class="atitle">{{ site.name }}</h2>
+        <p class="bio">{{ i18n.t().bio }}</p>
 
-        <div class="slidebox" aria-live="polite">
-          @switch (slide()) {
-            @case (0) {
-              <div class="as">
-                <h2 class="atitle">SnakeTech</h2>
-                <p>{{ i18n.t().bio }}</p>
-                <dl class="kv">
-                  <dt class="lb">{{ i18n.t().kClass }}</dt>
-                  <dd>{{ site.role }}</dd>
-                  <dt class="lb">{{ i18n.t().kSpec }}</dt>
-                  <dd>Backend, Cloud Native, DevOps</dd>
-                  <dt class="lb">{{ i18n.t().kPetK }}</dt>
-                  <dd>{{ i18n.t().kPetV }}</dd>
-                </dl>
-              </div>
-            }
-            @case (1) {
-              <div class="as">
-                <h2 class="atitle">Loadout</h2>
-                @for (group of loadout; track group.context) {
-                  <h3 class="lb">{{ i18n.t().context[group.context] }}</h3>
-                  <ul class="techs">
-                    @for (tech of group.techs; track tech.name) {
-                      <li>
-                        <b>{{ tech.name }}</b>
-                        <span>{{ tech.projects.join(' · ') }}</span>
-                      </li>
-                    }
-                  </ul>
-                }
-              </div>
-            }
-            @case (2) {
-              <div class="as">
-                <h2 class="atitle">Quest</h2>
-                <p>{{ i18n.t().quest }}</p>
-              </div>
-            }
+        <dl class="kv">
+          <dt class="lb">{{ i18n.t().kFocus }}</dt>
+          <dd>{{ i18n.t().kFocusV }}</dd>
+          <dt class="lb">{{ i18n.t().kBased }}</dt>
+          <dd>{{ i18n.t().kBasedV }}</dd>
+          <dt class="lb">{{ i18n.t().kPetK }}</dt>
+          <dd>{{ i18n.t().kPetV }}</dd>
+        </dl>
+
+        <h3 class="lb">{{ i18n.t().stackTitle }}</h3>
+        <ul class="techs">
+          @for (tech of techs; track tech.name) {
+            <li>
+              <b>{{ tech.name }}</b>
+              <span>{{ tech.projects }}</span>
+            </li>
           }
-        </div>
-
-        <div class="actl lb">
-          <div class="segs">
-            @for (i of slides; track i) {
-              <i [class.on]="i <= slide()"></i>
-            }
-          </div>
-          <span
-            ><b>{{ slide() + 1 }}</b> / {{ slides.length }}</span
-          >
-          <div class="rbs">
-            <button
-              type="button"
-              class="rb"
-              [attr.aria-label]="i18n.t().back"
-              (click)="show(slide() - 1)"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
-            </button>
-            <button
-              type="button"
-              class="rb"
-              [attr.aria-label]="i18n.t().next"
-              (click)="show(slide() + 1)"
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-            </button>
-          </div>
-        </div>
+          <li class="job">
+            <b class="lb">{{ i18n.t().dayJobStack }}</b>
+            <span>{{ dayJob }}</span>
+          </li>
+        </ul>
       </div>
     </div>
   </div>

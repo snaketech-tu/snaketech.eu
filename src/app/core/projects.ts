@@ -30,7 +30,7 @@ export interface Project {
   name: string;
   /** The project's own app icon, a file in public/projects/<project>/. Without one, its first letter is shown. */
   icon?: string;
-  /** Large hatched word behind the selector. */
+  /** Large outlined word on the project's card and behind its page. */
   ghost: string;
   /** Animated art behind the screenshot, see KeyArt. */
   art: KeyArt;
@@ -41,7 +41,7 @@ export interface Project {
    * about 60 characters: name and tagline together should stay below that (the build checks).
    */
   tagline: Text;
-  /** One or two sentences for the selector. */
+  /** One or two sentences, for the top of the project page and search results. */
   description: Text;
   /** Longer paragraphs for the project page. */
   about?: TextList;
@@ -58,7 +58,7 @@ export interface Project {
   /** Where to download the app: the page of its latest release, which lists every platform. */
   download?: string;
   stack?: readonly string[];
-  /** Screenshots; the first one is shown in the selector. */
+  /** Screenshots; the first one also goes on the share card and into search data. */
   gallery?: readonly Screenshot[];
 }
 
@@ -87,11 +87,11 @@ function shot(
 type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghost' | 'art'>>;
 
 /**
- * The projects, in the order of the selector.
+ * The projects, in the order of the cards on the home page.
  *
- * Adding one here is all it takes: it gets its page in both languages, a place in the
- * selector, the command palette and the sitemap, its data for search engines, questions and
- * answers (written from the entry by faqFor() in faq.ts unless faq.ts has its own) and a share
+ * Adding one here is all it takes: it gets its page in both languages, a card on the
+ * home page, a place in the command palette and the sitemap, its data for search engines,
+ * questions and answers (written from the entry by faqFor() in faq.ts unless faq.ts has its own) and a share
  * card (drawn by tools/make-share-cards.mjs on every deploy). Pictures go into
  * public/projects/<id>/.
  *
@@ -99,6 +99,252 @@ type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghos
  * address still arrive.
  */
 const ENTRIES: readonly ProjectEntry[] = [
+  {
+    id: 'kubri',
+    icon: 'projects/kubri/icon.webp',
+    name: 'Kubri',
+    ghost: 'KUBRI',
+    art: 'cubes',
+    status: 'open',
+    context: 'side',
+    repo: 'https://github.com/snaketech-tu/kubri',
+    download: 'https://github.com/snaketech-tu/kubri/releases/latest',
+    demo: 'https://snaketech-tu.github.io/kubri/demo/',
+    stack: ['Rust', 'Tauri', 'Svelte'],
+    tagline: {
+      de: 'Kubernetes-GUI für Desktop und Browser',
+      en: 'Kubernetes GUI for desktop and browser',
+    },
+    description: {
+      de: 'Eine schnelle, hübsche und einfache Kubernetes-Oberfläche für Desktop und Browser, mit allen Funktionen von k9s.',
+      en: 'A fast, pretty and simple Kubernetes GUI for desktop and browser, with every k9s feature.',
+    },
+    about: {
+      de: [
+        'Kubernetes, per Tastatur oder Maus. Kubri kann alles, was k9s kann, als App für den Desktop oder im Browser.',
+        'Jede Ressource und jede CRD ist live zu sehen, mit Drill-downs, Logs, Shells und Port-Forwards. Aliase, Hotkeys, Plugins und Skins aus k9s funktionieren weiter.',
+      ],
+      en: [
+        'Kubernetes, by keyboard or mouse. Kubri does everything k9s does, as an app for your desktop or your browser.',
+        'Every resource and CRD is live, with drill-downs, logs, shells and port-forwards. Your k9s aliases, hotkeys, plugins and skins keep working.',
+      ],
+    },
+    features: {
+      de: [
+        'Tastatur oder Maus: Die Tasten aus k9s funktionieren, und jede Aktion ist auch ein Button.',
+        'Desktop oder Browser: eine kleine native App, ein Container fürs Team mit Passwort-Anmeldung oder ein Pod im Cluster.',
+        'Strukturierte Logs: JSON-Felder als Spalten, Filter wie status>=500 und eine Ratenanzeige.',
+        'Arbeitsbereich: Logs und Shells laufen weiter, während du durch den Cluster gehst.',
+        'Topologie vom Deployment bis hinunter zu den Pods.',
+        'Schutz für Produktion: farbiger Kontext, und jede Änderung zuerst als Dry-Run-Diff.',
+      ],
+      en: [
+        'Keyboard or mouse: the keys you know from k9s work, and every action is a button too.',
+        'Desktop or browser: a small native app, a container for your team with a password sign-in, or a pod in the cluster.',
+        'Structured logs: JSON fields as columns, filters like status>=500 and a rate strip.',
+        'Workspace: logs and shells keep running while you browse the cluster.',
+        'Topology from a Deployment down to its pods.',
+        'Production guard rails: a colored context, and every change as a dry-run diff first.',
+      ],
+    },
+    gallery: [
+      shot(
+        'kubri/pods',
+        1440,
+        900,
+        true,
+        'Kubri zeigt die Pods eines Namespace mit CPU und Speicher im Verhältnis zu ihren Requests',
+        'Kubri listing the pods of a namespace, with CPU and memory against their requests',
+      ),
+      shot(
+        'kubri/overview',
+        1440,
+        1008,
+        true,
+        'Cluster-Übersicht: Pods und Nodes, CPU und Speicher und die Objekte, die Aufmerksamkeit brauchen',
+        'Cluster overview: pods and nodes, CPU and memory, and the objects that need attention',
+      ),
+      shot(
+        'kubri/inspector',
+        1440,
+        900,
+        true,
+        'Ein Pod in einer Absturzschleife im Inspektor neben der Liste',
+        'A crash-looping pod in the inspector beside the list',
+      ),
+      shot(
+        'kubri/logs',
+        1440,
+        881,
+        true,
+        'Die zusammengeführten Logs eines Deployments als Tabelle aus JSON-Feldern, gefiltert nach status>=500',
+        "A Deployment's merged logs as a table of JSON fields, filtered by status>=500",
+      ),
+      shot(
+        'kubri/workspace',
+        1440,
+        881,
+        true,
+        'Die Pod-Liste mit einer Shell und den Logs eines Deployments nebeneinander im Arbeitsbereich',
+        "The pod list with a shell and a Deployment's logs side by side in the workspace",
+      ),
+      shot(
+        'kubri/topology',
+        1440,
+        900,
+        true,
+        'Topologie: Deployments bis hinunter zu ihren ReplicaSets und Pods',
+        'Topology: deployments down to their replica sets and pods',
+      ),
+      shot(
+        'kubri/guard-rails',
+        1440,
+        881,
+        true,
+        'Ein Image in einem Produktionskontext setzen: das Banner und die Änderung, wie der API-Server sie speichern würde',
+        'Setting an image on a production context: the banner, and the change as the API server would store it',
+      ),
+    ],
+  },
+  {
+    id: 'faktur4j',
+    icon: 'projects/faktur4j/icon.svg',
+    name: 'faktur4j',
+    ghost: 'FAKTUR4J',
+    art: 'rings',
+    status: 'open',
+    context: 'side',
+    repo: 'https://github.com/snaketech-tu/faktur4j',
+    download: 'https://github.com/snaketech-tu/faktur4j/releases/latest',
+    demo: 'https://faktur4j.snaketech.eu/',
+    demoLabel: { de: 'ZUGFeRD-Prüfer', en: 'ZUGFeRD checker' },
+    stack: ['Java'],
+    tagline: {
+      de: 'E-Rechnungen für Java: ZUGFeRD und XRechnung',
+      en: 'E-invoices for Java: ZUGFeRD and XRechnung',
+    },
+    description: {
+      de: 'Liest, schreibt, zeichnet und prüft E-Rechnungen nach EN16931: ZUGFeRD, Factur-X und XRechnung. Als Java-Bibliothek, als Kommandozeilen-Tool oder als REST-Server für jede andere Sprache.',
+      en: 'Reads, writes, draws and validates EN16931 e-invoices: ZUGFeRD, Factur-X and XRechnung. As a Java library, a command line tool or a REST server for every other language.',
+    },
+    about: {
+      de: [
+        'faktur4j liest, schreibt und prüft E-Rechnungen nach der europäischen Norm EN16931: ZUGFeRD, Factur-X und XRechnung, in den Syntaxen CII und UBL, als reines XML oder als PDF mit dem XML darin. Es berechnet außerdem Positionsbeträge, die Aufschlüsselung der Umsatzsteuer und die Summen und zeichnet die sichtbare Rechnung auf Deutsch oder Englisch.',
+        'Es ist eine Bibliothek für Java 8 und neuer auf Maven Central. Das Kommandozeilen-Tool, der REST-Server und das Docker-Image leisten dasselbe für Programme in jeder anderen Sprache: JSON hinein, XML oder PDF heraus.',
+        'faktur4j ist allein nach den Spezifikationen geschrieben. Jeder Build prüft die erzeugten Rechnungen mit unabhängigen, offiziellen Werkzeugen: das XML mit dem KoSIT-Validator, die PDFs mit veraPDF.',
+      ],
+      en: [
+        'faktur4j reads, writes and validates e-invoices that follow the European standard EN16931: ZUGFeRD, Factur-X and XRechnung, in CII and UBL syntax, as plain XML or as a PDF with the XML inside. It also calculates line amounts, the VAT breakdown and the totals, and draws the visible invoice in German or English.',
+        'It is a library for Java 8 and newer on Maven Central. The command line tool, the REST server and the Docker image do the same work for programs in any other language: JSON in, XML or PDF out.',
+        'faktur4j is written from the specifications alone. Every build checks the generated invoices with independent, official tools: the XML with the KoSIT validator, the PDFs with veraPDF.',
+      ],
+    },
+    features: {
+      de: [
+        'Schreibt EN16931-Rechnungen als CII (ZUGFeRD, Factur-X, XRechnung) und als UBL-Rechnungen und -Gutschriften (XRechnung, Peppol).',
+        'Liest CII und UBL, auch das XML in einem hybriden PDF.',
+        'Prüft die Geschäftsregeln von EN16931, die Codelisten und die XRechnung-Regeln, mit einer Meldung pro Problem.',
+        'Hybride PDFs: bettet das XML in eine PDF/A-3-Datei ein und prüft, ob das sichtbare PDF dieselbe Rechnung zeigt wie das XML.',
+        'Kleine Module: Wer nur XML schreibt, braucht weder PDF- noch Validator-Abhängigkeiten. Die Module Core, CII, UBL und JSON haben gar keine Laufzeitabhängigkeiten.',
+        'Online-Prüfer: faktur4j.snaketech.eu prüft ZUGFeRD- und Factur-X-PDFs direkt im Browser. Die Rechnung wird nirgendwohin hochgeladen.',
+        'Ein versioniertes JSON-Format der Rechnung mit JSON Schema, für Programme in jeder Sprache.',
+        'Schnell: Das XML einer Rechnung mit zehn Positionen ist in Mikrosekunden gelesen oder geschrieben, gemessen mit JMH.',
+      ],
+      en: [
+        'Writes EN16931 invoices as CII (ZUGFeRD, Factur-X, XRechnung) and as UBL invoices and credit notes (XRechnung, Peppol).',
+        'Reads CII and UBL, including the XML inside a hybrid PDF.',
+        'Checks the EN16931 business rules, the code lists and the XRechnung rules, with one finding per problem.',
+        'Hybrid PDFs: embeds the XML in a PDF/A-3 file and checks whether the visible PDF shows the same invoice as the XML.',
+        'Small modules: writing XML needs no PDF or validator dependencies. The core, CII, UBL and JSON modules have no runtime dependencies at all.',
+        'Online checker: faktur4j.snaketech.eu checks ZUGFeRD and Factur-X PDFs right in the browser. The invoice is not uploaded anywhere.',
+        'A versioned JSON form of the invoice with a JSON Schema, for programs in any language.',
+        'Fast: the XML of an invoice with ten lines is read or written in microseconds, measured with JMH.',
+      ],
+    },
+    gallery: [
+      shot(
+        'faktur4j/invoice',
+        1440,
+        900,
+        true,
+        'Ein Terminal, in dem faktur4j aus einer JSON-Datei ein hybrides PDF erzeugt, es prüft und das eingebettete XML ausgibt, daneben die gezeichnete Rechnung',
+        'A terminal in which faktur4j creates a hybrid PDF from a JSON file, validates it and prints the embedded XML, with the drawn invoice beside it',
+      ),
+      shot(
+        'faktur4j/how-it-works',
+        1440,
+        630,
+        true,
+        'Schaubild: Deine Anwendung übergibt eine Rechnung als Java-Modell oder JSON an faktur4j, das sie berechnet, prüft und zeichnet und XML oder ein hybrides PDF schreibt',
+        'Diagram: your application passes an invoice as a Java model or as JSON to faktur4j, which calculates, checks and draws it and writes XML or a hybrid PDF',
+      ),
+    ],
+  },
+  {
+    id: 'hdrshot',
+    icon: 'projects/hdrshot/icon.svg',
+    name: 'hdrshot',
+    ghost: 'HDRSHOT',
+    art: 'bars',
+    status: 'open',
+    context: 'side',
+    repo: 'https://github.com/snaketech-tu/hdrshot',
+    download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
+    website: 'https://snaketech-tu.github.io/hdrshot/',
+    stack: ['Rust'],
+    tagline: {
+      de: 'Werkzeug für HDR-Screenshots',
+      en: 'HDR screenshot tool',
+    },
+    description: {
+      de: 'HDR-Screenshots, die überall richtig aussehen. Konvertiert außerdem die HDR-Bilder, die du schon hast.',
+      en: 'HDR screenshots that look right everywhere. Also converts the HDR images you already have.',
+    },
+    about: {
+      de: [
+        'Ein Tastendruck im Spiel, und hdrshot speichert unter Windows einen HDR-Screenshot des Fensters: als HDR-PNG, AVIF oder Ultra-HDR-JPEG, dazu eine SDR-Kopie zum Einfügen in Discord.',
+        'Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR, das kaum ein Programm öffnen kann. hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
+      ],
+      en: [
+        'Press one key in a game and hdrshot saves an HDR screenshot of its window on Windows: as HDR PNG, AVIF or Ultra HDR JPEG, with an SDR copy ready to paste into Discord.',
+        'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR, which few apps can open. hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
+      ],
+    },
+    features: {
+      de: [
+        'Liest JPEG XR, Gain-Map-JPEG, HEIC, OpenEXR, Radiance, HDR-PNG, HDR-AVIF und JPEG XL.',
+        'Schreibt HDR-PNG, HDR-AVIF, Ultra-HDR-JPEG sowie SDR als PNG oder JPEG.',
+        'Als Desktop-App, auf der Kommandozeile, im Browser, im Rechtsklick-Menü oder als überwachter Ordner.',
+        'Konvertiert auch vorhandene HDR-Bilder unter Windows, macOS und Linux.',
+        'Jeder Screenshot landet in einem Ordner pro Spiel, und eine Galerie listet alle nach Datum.',
+      ],
+      en: [
+        'Reads JPEG XR, gain map JPEG, HEIC, OpenEXR, Radiance, HDR PNG, HDR AVIF and JPEG XL.',
+        'Writes HDR PNG, HDR AVIF, Ultra HDR JPEG and SDR as PNG or JPEG.',
+        'As a desktop app, on the command line, in the browser, from the right-click menu or as a watch folder.',
+        'Also converts existing HDR images on Windows, macOS and Linux.',
+        'Each screenshot is saved in a folder per game, and a gallery lists them all by date.',
+      ],
+    },
+    gallery: [
+      shot(
+        'hdrshot/app',
+        560,
+        640,
+        false,
+        'Die Desktop-App hdrshot nach dem Konvertieren mehrerer Screenshots',
+        'The hdrshot desktop app after converting a batch of screenshots',
+      ),
+      shot(
+        'hdrshot/before-after',
+        1376,
+        576,
+        true,
+        'Ein Screenshot in zwei Hälften: links dunkel und grau, wie ihn eine App ohne HDR zeigt, rechts mit warmem Fackellicht, wie hdrshot ihn konvertiert',
+        'One screenshot split in two: on the left dark and gray, as an app without HDR shows it, on the right with warm torchlight, as hdrshot converts it',
+      ),
+    ],
+  },
   {
     id: 'chronos',
     icon: 'projects/chronos/icon.svg',
@@ -169,178 +415,6 @@ const ENTRIES: readonly ProjectEntry[] = [
         true,
         'Funktionsübersicht von Chronos: Board, Timer und Kalender',
         'The Chronos feature overview: board, timer and calendar',
-      ),
-    ],
-  },
-  {
-    id: 'hdrshot',
-    icon: 'projects/hdrshot/icon.svg',
-    name: 'hdrshot',
-    ghost: 'HDRSHOT',
-    art: 'bars',
-    status: 'open',
-    context: 'side',
-    repo: 'https://github.com/snaketech-tu/hdrshot',
-    download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
-    website: 'https://snaketech-tu.github.io/hdrshot/',
-    stack: ['Rust'],
-    tagline: {
-      de: 'Werkzeug für HDR-Screenshots',
-      en: 'HDR screenshot tool',
-    },
-    description: {
-      de: 'HDR-Screenshots, die überall richtig aussehen. Konvertiert außerdem die HDR-Bilder, die du schon hast.',
-      en: 'HDR screenshots that look right everywhere. Also converts the HDR images you already have.',
-    },
-    about: {
-      de: [
-        'Ein Tastendruck im Spiel, und hdrshot speichert unter Windows einen HDR-Screenshot des Fensters: als HDR-PNG, AVIF oder Ultra-HDR-JPEG, dazu eine SDR-Kopie zum Einfügen in Discord.',
-        'Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR, das kaum ein Programm öffnen kann. hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
-      ],
-      en: [
-        'Press one key in a game and hdrshot saves an HDR screenshot of its window on Windows: as HDR PNG, AVIF or Ultra HDR JPEG, with an SDR copy ready to paste into Discord.',
-        'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR, which few apps can open. hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
-      ],
-    },
-    features: {
-      de: [
-        'Liest JPEG XR, Gain-Map-JPEG, HEIC, OpenEXR, Radiance, HDR-PNG, HDR-AVIF und JPEG XL.',
-        'Schreibt HDR-PNG, HDR-AVIF, Ultra-HDR-JPEG sowie SDR als PNG oder JPEG.',
-        'Als Desktop-App, auf der Kommandozeile, im Browser, im Rechtsklick-Menü oder als überwachter Ordner.',
-        'Konvertiert auch vorhandene HDR-Bilder unter Windows, macOS und Linux.',
-        'Jeder Screenshot landet in einem Ordner pro Spiel, und eine Galerie listet alle nach Datum.',
-      ],
-      en: [
-        'Reads JPEG XR, gain map JPEG, HEIC, OpenEXR, Radiance, HDR PNG, HDR AVIF and JPEG XL.',
-        'Writes HDR PNG, HDR AVIF, Ultra HDR JPEG and SDR as PNG or JPEG.',
-        'As a desktop app, on the command line, in the browser, from the right-click menu or as a watch folder.',
-        'Also converts existing HDR images on Windows, macOS and Linux.',
-        'Each screenshot is saved in a folder per game, and a gallery lists them all by date.',
-      ],
-    },
-    gallery: [
-      shot(
-        'hdrshot/app',
-        560,
-        640,
-        false,
-        'Die Desktop-App hdrshot nach dem Konvertieren mehrerer Screenshots',
-        'The hdrshot desktop app after converting a batch of screenshots',
-      ),
-      shot(
-        'hdrshot/before-after',
-        1376,
-        576,
-        true,
-        'Ein Screenshot in zwei Hälften: links dunkel und grau, wie ihn eine App ohne HDR zeigt, rechts mit warmem Fackellicht, wie hdrshot ihn konvertiert',
-        'One screenshot split in two: on the left dark and grey, as an app without HDR shows it, on the right with warm torchlight, as hdrshot converts it',
-      ),
-    ],
-  },
-  {
-    id: 'kubri',
-    icon: 'projects/kubri/icon.webp',
-    name: 'Kubri',
-    ghost: 'KUBRI',
-    art: 'cubes',
-    status: 'open',
-    context: 'side',
-    repo: 'https://github.com/snaketech-tu/kubri',
-    download: 'https://github.com/snaketech-tu/kubri/releases/latest',
-    demo: 'https://snaketech-tu.github.io/kubri/demo/',
-    stack: ['Rust', 'Tauri', 'Svelte'],
-    tagline: {
-      de: 'Kubernetes-GUI für Desktop und Browser',
-      en: 'Kubernetes GUI for desktop and browser',
-    },
-    description: {
-      de: 'Eine schnelle, hübsche und einfache Kubernetes-Oberfläche für Desktop und Browser, mit allen Funktionen von k9s.',
-      en: 'A fast, pretty and simple Kubernetes GUI for desktop and browser, with every k9s feature.',
-    },
-    about: {
-      de: [
-        'Kubernetes, per Tastatur oder Maus. Kubri kann alles, was k9s kann, als App für den Desktop oder im Browser.',
-        'Jede Ressource und jede CRD ist live zu sehen, mit Drill-downs, Logs, Shells und Port-Forwards. Aliase, Hotkeys, Plugins und Skins aus k9s funktionieren weiter.',
-      ],
-      en: [
-        'Kubernetes, by keyboard or mouse. Kubri does everything k9s does, as an app for your desktop or your browser.',
-        'Every resource and CRD is live, with drill-downs, logs, shells and port-forwards. Your k9s aliases, hotkeys, plugins and skins keep working.',
-      ],
-    },
-    features: {
-      de: [
-        'Tastatur oder Maus: Die Tasten aus k9s funktionieren, und jede Aktion ist auch ein Button.',
-        'Desktop oder Browser: eine kleine native App, ein Container fürs Team mit Passwort-Anmeldung oder ein Pod im Cluster.',
-        'Strukturierte Logs: JSON-Felder als Spalten, Filter wie status>=500 und eine Ratenanzeige.',
-        'Arbeitsbereich: Logs und Shells laufen weiter, während du durch den Cluster gehst.',
-        'Topologie vom Deployment bis hinunter zu den Pods.',
-        'Schutz für Produktion: farbiger Kontext, und jede Änderung zuerst als Dry-Run-Diff.',
-      ],
-      en: [
-        'Keyboard or mouse: the keys you know from k9s work, and every action is a button too.',
-        'Desktop or browser: a small native app, a container for your team with a password sign-in, or a pod in the cluster.',
-        'Structured logs: JSON fields as columns, filters like status>=500 and a rate strip.',
-        'Workspace: logs and shells keep running while you browse the cluster.',
-        'Topology from a Deployment down to its pods.',
-        'Production guard rails: a coloured context, and every change as a dry-run diff first.',
-      ],
-    },
-    gallery: [
-      shot(
-        'kubri/pods',
-        1440,
-        900,
-        true,
-        'Kubri zeigt die Pods eines Namespace mit CPU und Speicher im Verhältnis zu ihren Requests',
-        'Kubri listing the pods of a namespace, with CPU and memory against their requests',
-      ),
-      shot(
-        'kubri/overview',
-        1440,
-        1008,
-        true,
-        'Cluster-Übersicht: Pods und Nodes, CPU und Speicher und die Objekte, die Aufmerksamkeit brauchen',
-        'Cluster overview: pods and nodes, CPU and memory, and the objects that need attention',
-      ),
-      shot(
-        'kubri/inspector',
-        1440,
-        900,
-        true,
-        'Ein Pod in einer Absturzschleife im Inspektor neben der Liste',
-        'A crash-looping pod in the inspector beside the list',
-      ),
-      shot(
-        'kubri/logs',
-        1440,
-        881,
-        true,
-        'Die zusammengeführten Logs eines Deployments als Tabelle aus JSON-Feldern, gefiltert nach status>=500',
-        "A Deployment's merged logs as a table of JSON fields, filtered by status>=500",
-      ),
-      shot(
-        'kubri/workspace',
-        1440,
-        881,
-        true,
-        'Die Pod-Liste mit einer Shell und den Logs eines Deployments nebeneinander im Arbeitsbereich',
-        "The pod list with a shell and a Deployment's logs side by side in the workspace",
-      ),
-      shot(
-        'kubri/topology',
-        1440,
-        900,
-        true,
-        'Topologie: Deployments bis hinunter zu ihren ReplicaSets und Pods',
-        'Topology: deployments down to their replica sets and pods',
-      ),
-      shot(
-        'kubri/guard-rails',
-        1440,
-        881,
-        true,
-        'Ein Image in einem Produktionskontext setzen: das Banner und die Änderung, wie der API-Server sie speichern würde',
-        'Setting an image on a production context: the banner, and the change as the API server would store it',
       ),
     ],
   },
@@ -481,80 +555,6 @@ const ENTRIES: readonly ProjectEntry[] = [
     },
   },
   {
-    id: 'faktur4j',
-    icon: 'projects/faktur4j/icon.svg',
-    name: 'faktur4j',
-    ghost: 'FAKTUR4J',
-    art: 'rings',
-    status: 'open',
-    context: 'side',
-    repo: 'https://github.com/snaketech-tu/faktur4j',
-    download: 'https://github.com/snaketech-tu/faktur4j/releases/latest',
-    demo: 'https://faktur4j.snaketech.eu/',
-    demoLabel: { de: 'ZUGFeRD-Prüfer', en: 'ZUGFeRD checker' },
-    stack: ['Java'],
-    tagline: {
-      de: 'E-Rechnungen für Java: ZUGFeRD und XRechnung',
-      en: 'E-invoices for Java: ZUGFeRD and XRechnung',
-    },
-    description: {
-      de: 'Liest, schreibt, zeichnet und prüft E-Rechnungen nach EN16931: ZUGFeRD, Factur-X und XRechnung. Als Java-Bibliothek, als Kommandozeilen-Tool oder als REST-Server für jede andere Sprache.',
-      en: 'Reads, writes, draws and validates EN16931 e-invoices: ZUGFeRD, Factur-X and XRechnung. As a Java library, a command line tool or a REST server for every other language.',
-    },
-    about: {
-      de: [
-        'faktur4j liest, schreibt und prüft E-Rechnungen nach der europäischen Norm EN16931: ZUGFeRD, Factur-X und XRechnung, in den Syntaxen CII und UBL, als reines XML oder als PDF mit dem XML darin. Es berechnet außerdem Positionsbeträge, die Aufschlüsselung der Umsatzsteuer und die Summen und zeichnet die sichtbare Rechnung auf Deutsch oder Englisch.',
-        'Es ist eine Bibliothek für Java 8 und neuer auf Maven Central. Das Kommandozeilen-Tool, der REST-Server und das Docker-Image leisten dasselbe für Programme in jeder anderen Sprache: JSON hinein, XML oder PDF heraus.',
-        'faktur4j ist allein nach den Spezifikationen geschrieben. Jeder Build prüft die erzeugten Rechnungen mit unabhängigen, offiziellen Werkzeugen: das XML mit dem KoSIT-Validator, die PDFs mit veraPDF.',
-      ],
-      en: [
-        'faktur4j reads, writes and validates e-invoices that follow the European standard EN16931: ZUGFeRD, Factur-X and XRechnung, in CII and UBL syntax, as plain XML or as a PDF with the XML inside. It also calculates line amounts, the VAT breakdown and the totals, and draws the visible invoice in German or English.',
-        'It is a library for Java 8 and newer on Maven Central. The command line tool, the REST server and the Docker image do the same work for programs in any other language: JSON in, XML or PDF out.',
-        'faktur4j is written from the specifications alone. Every build checks the generated invoices with independent, official tools: the XML with the KoSIT validator, the PDFs with veraPDF.',
-      ],
-    },
-    features: {
-      de: [
-        'Schreibt EN16931-Rechnungen als CII (ZUGFeRD, Factur-X, XRechnung) und als UBL-Rechnungen und -Gutschriften (XRechnung, Peppol).',
-        'Liest CII und UBL, auch das XML in einem hybriden PDF.',
-        'Prüft die Geschäftsregeln von EN16931, die Codelisten und die XRechnung-Regeln, mit einer Meldung pro Problem.',
-        'Hybride PDFs: bettet das XML in eine PDF/A-3-Datei ein und prüft, ob das sichtbare PDF dieselbe Rechnung zeigt wie das XML.',
-        'Kleine Module: Wer nur XML schreibt, braucht weder PDF- noch Validator-Abhängigkeiten. Die Module Core, CII, UBL und JSON haben gar keine Laufzeitabhängigkeiten.',
-        'Online-Prüfer: faktur4j.snaketech.eu prüft ZUGFeRD- und Factur-X-PDFs direkt im Browser. Die Rechnung wird nirgendwohin hochgeladen.',
-        'Ein versioniertes JSON-Format der Rechnung mit JSON Schema, für Programme in jeder Sprache.',
-        'Schnell: Das XML einer Rechnung mit zehn Positionen ist in Mikrosekunden gelesen oder geschrieben, gemessen mit JMH.',
-      ],
-      en: [
-        'Writes EN16931 invoices as CII (ZUGFeRD, Factur-X, XRechnung) and as UBL invoices and credit notes (XRechnung, Peppol).',
-        'Reads CII and UBL, including the XML inside a hybrid PDF.',
-        'Checks the EN16931 business rules, the code lists and the XRechnung rules, with one finding per problem.',
-        'Hybrid PDFs: embeds the XML in a PDF/A-3 file and checks whether the visible PDF shows the same invoice as the XML.',
-        'Small modules: writing XML needs no PDF or validator dependencies. The core, CII, UBL and JSON modules have no runtime dependencies at all.',
-        'Online checker: faktur4j.snaketech.eu checks ZUGFeRD and Factur-X PDFs right in the browser. The invoice is not uploaded anywhere.',
-        'A versioned JSON form of the invoice with a JSON Schema, for programs in any language.',
-        'Fast: the XML of an invoice with ten lines is read or written in microseconds, measured with JMH.',
-      ],
-    },
-    gallery: [
-      shot(
-        'faktur4j/invoice',
-        1440,
-        900,
-        true,
-        'Ein Terminal, in dem faktur4j aus einer JSON-Datei ein hybrides PDF erzeugt, es prüft und das eingebettete XML ausgibt, daneben die gezeichnete Rechnung',
-        'A terminal in which faktur4j creates a hybrid PDF from a JSON file, validates it and prints the embedded XML, with the drawn invoice beside it',
-      ),
-      shot(
-        'faktur4j/how-it-works',
-        1440,
-        630,
-        true,
-        'Schaubild: Deine Anwendung übergibt eine Rechnung als Java-Modell oder JSON an faktur4j, das sie berechnet, prüft und zeichnet und XML oder ein hybrides PDF schreibt',
-        'Diagram: your application passes an invoice as a Java model or as JSON to faktur4j, which calculates, checks and draws it and writes XML or a hybrid PDF',
-      ),
-    ],
-  },
-  {
     id: 'vrr-deflicker',
     icon: 'projects/vrr-deflicker/icon.webp',
     name: 'VRR De-Flickerer',
@@ -604,29 +604,6 @@ const ENTRIES: readonly ProjectEntry[] = [
         'Games near 60 fps (NVIDIA, experimental): an opt-in driver setting that makes the driver double frames only when it has to.',
         'Undo by exiting: the app puts the display back when a listed program loses focus, when it exits and when Windows shuts down.',
       ],
-    },
-  },
-  {
-    id: 'custom-software',
-    formerIds: ['b2b-shop'],
-    name: 'Custom Software',
-    art: 'nodes',
-    status: 'locked',
-    context: 'work',
-    stack: ['Spring Framework', 'Kubernetes', 'Docker'],
-    tagline: {
-      de: 'Mein Job mit Spring, Kubernetes und Docker',
-      en: 'My day job: Spring, Kubernetes and Docker',
-    },
-    description: {
-      de: 'In meinem Job arbeite ich an individuellen Softwarelösungen im großen Maßstab, gebaut mit dem Spring Framework und betrieben mit Kubernetes und Docker. Der Code gehört meinem Arbeitgeber und bleibt privat.',
-      en: 'At my day job I work on custom software solutions at scale, built on the Spring Framework and run with Kubernetes and Docker. The code belongs to my employer and stays private.',
-    },
-    about: {
-      de: [
-        'Mehr kann ich hier nicht zeigen: Code, Screenshots und Zahlen gehören meinem Arbeitgeber.',
-      ],
-      en: ['I cannot show more here: code, screenshots and numbers belong to my employer.'],
     },
   },
 ];

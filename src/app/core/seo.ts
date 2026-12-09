@@ -35,9 +35,13 @@ const KNOWS_ABOUT = [
   'Software Engineering',
   'Spring Framework',
   'Spring Boot',
+  'Java',
   'Kubernetes',
   'Docker',
   'Rust',
+  'Tauri',
+  'Svelte',
+  'C++',
 ];
 
 const PERSON_ID = `${SITE.url}/#person`;
@@ -185,8 +189,8 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
   const person = {
     '@type': 'Person',
     '@id': PERSON_ID,
-    name: SITE.brand,
-    alternateName: [SITE.name, SITE.githubUser],
+    name: SITE.owner.name,
+    alternateName: [SITE.brand, SITE.name, SITE.githubUser],
     url: `${SITE.url}/`,
     image: absolute('icon-512.png'),
     jobTitle: SITE.role,

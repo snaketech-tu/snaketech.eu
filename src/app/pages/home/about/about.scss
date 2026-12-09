@@ -30,27 +30,12 @@
   margin: 10px 0 14px;
 }
 
-.slidebox {
-  min-height: 250px;
-
-  p {
-    font-size: 17px;
-    color: var(--text2);
-    max-width: 46ch;
-    margin: 0;
-    text-wrap: pretty;
-  }
-}
-
-.as {
-  animation: slide-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes slide-in {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
+.bio {
+  font-size: 17px;
+  color: var(--text2);
+  max-width: 50ch;
+  margin: 0;
+  text-wrap: pretty;
 }
 
 .kv {
@@ -70,29 +55,29 @@
   }
 }
 
-// ---- loadout: technologies by where they are used ----
+// ---- tech stack: technologies with the projects that use them ----
 h3 {
   color: var(--azure-hi);
-  margin: 16px 0 6px;
+  margin: 28px 0 8px;
 }
 
 .techs {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 460px;
+  max-width: 520px;
 
   li {
     display: flex;
     align-items: baseline;
-    gap: 14px;
-    padding: 5px 0;
+    gap: 6px 14px;
+    padding: 6px 0;
     border-bottom: 1px solid var(--line2);
   }
 
   b {
     flex: none;
-    min-width: 9.5em;
+    min-width: 10em;
     font-weight: 600;
   }
 
@@ -100,77 +85,11 @@ h3 {
     color: var(--muted);
     font-size: 14px;
   }
-}
 
-.actl {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 26px;
-
-  b {
-    font-variant-numeric: tabular-nums;
+  // the day job closes the list: its label in azure, its stack beside it
+  .job b {
     color: var(--azure-hi);
-  }
-}
-
-.segs {
-  display: flex;
-  gap: 6px;
-  flex: 1;
-  max-width: 240px;
-
-  i {
-    flex: 1;
-    height: 3px;
-    background: var(--line);
-    transition: background 0.3s;
-
-    &.on {
-      background: var(--azure);
-    }
-  }
-}
-
-.rbs {
-  display: flex;
-  gap: 8px;
-  padding: 6px;
-  background: repeating-linear-gradient(-60deg, var(--soft2) 0 3px, transparent 3px 7px);
-  border-radius: 999px;
-}
-
-.rb {
-  all: unset;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--plate);
-  color: var(--plate-fg);
-  transition:
-    transform 0.2s,
-    background 0.2s;
-
-  &:hover {
-    transform: scale(1.1);
-    background: var(--azure);
-    color: var(--ink);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--azure-hi);
-    outline-offset: 3px;
-  }
-
-  svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.6;
+    font-size: 12px;
   }
 }
 
@@ -181,5 +100,17 @@ h3 {
 
   .cloud {
     max-width: 320px;
+  }
+}
+
+// phones: a technology and its projects one below the other
+@media (max-width: 575.98px) {
+  .techs li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .techs b {
+    min-width: 0;
   }
 }

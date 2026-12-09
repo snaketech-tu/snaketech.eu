@@ -68,6 +68,9 @@ import { Component, input } from '@angular/core';
       z-index: -1;
       pointer-events: none;
       color: var(--fg);
+      // middle of the empty margin beside the 1320px text column, less half a small shape
+      // (the percentage is taken where it is used, of the width of .pin)
+      --margin: max(12px, calc((100% - 1320px) / 4 - 12px));
     }
 
     // one screen tall and held in place while the page moves under it
@@ -192,7 +195,7 @@ import { Component, input } from '@angular/core';
 
     // dot grid with a line of small print, upright in the margin beside the text
     .grid {
-      left: 24px;
+      left: var(--margin);
       bottom: 40px;
     }
 
@@ -221,6 +224,7 @@ import { Component, input } from '@angular/core';
       opacity: 0.35;
     }
 
+    // plus signs only in the outer margins, beside the text column and never on it
     .plus {
       width: 21px;
       height: 21px;
@@ -228,7 +232,7 @@ import { Component, input } from '@angular/core';
       &::before,
       &::after {
         content: '';
-        opacity: 0.45;
+        opacity: 0.3;
       }
 
       &::before {
@@ -241,39 +245,43 @@ import { Component, input } from '@angular/core';
     }
 
     .p1 {
-      left: 46%;
-      top: 11%;
+      left: var(--margin);
+      top: 12%;
     }
 
     .p2 {
-      right: 4%;
-      top: 43%;
+      right: var(--margin);
+      top: 38%;
     }
 
     .p3 {
-      left: 21%;
-      bottom: 9%;
+      left: var(--margin);
+      top: 46%;
     }
 
     .p4 {
-      left: 61%;
-      bottom: 27%;
+      right: var(--margin);
+      bottom: 14%;
     }
 
     // ---- less room, fewer shapes ----
-    // the margin is too slim for the grid here
-    @media (max-width: 1399.98px) {
-      .grid {
+    // The margin beside the text column (container-xxl, 1320px wide) is too slim for the
+    // grid and the plus signs here: they would sit on the text.
+    @media (max-width: 1499.98px) {
+      .grid,
+      .plus {
         display: none;
       }
+    }
 
+    @media (max-width: 1399.98px) {
       .corner {
         right: 12px;
         width: 72px;
       }
     }
 
-    // a narrow screen keeps the slabs, the word and the plus signs; the rest would only
+    // a narrow screen keeps the slabs and the word; the rest would only
     // crowd the text
     @media (max-width: 991.98px) {
       .diamond,

@@ -52,9 +52,10 @@ jobs:
         with:
           path: dist/snaketech/browser
 
+  # Publishes only when the build and the quality check both pass.
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [build, check]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -66,7 +67,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Code and page quality. Reports problems but never holds back a deploy.
+  # Code and page quality: ESLint and Lighthouse. A failure here holds back the deploy.
   check:
     runs-on: ubuntu-latest
     steps:

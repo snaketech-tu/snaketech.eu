@@ -16,7 +16,7 @@ export const SITE = {
   email: 'info@snaketech.eu',
   /** Who is legally responsible for the site (Impressum). `address` holds one entry per line. */
   owner: {
-    name: 'snake.tech',
-    address: ['TBD'],
+    name: 'Tolga Urhan',
+    address: ['Ziegelstraße 10', '66113 Saarbrücken'],
   },
 } as const;

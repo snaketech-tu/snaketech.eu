@@ -1,5 +1,8 @@
+// A full screen like the other sections, so the end of the page shows only this one and
+// never a cut-off slice of the section above.
 .contact {
-  min-height: 70svh;
+  min-height: 100svh;
+  padding-top: clamp(48px, 9vh, 104px);
   background: linear-gradient(180deg, var(--bg), var(--bg2));
 }
 

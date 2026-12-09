@@ -23,6 +23,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.HomePage),
     data: { reuse: 'home' },
   },
+  // retired project pages
+  { path: `${SEGMENTS.project}/custom-software`, redirectTo: '/' },
+  { path: `de/${SEGMENTS.project}/custom-software`, redirectTo: '/de' },
+  { path: `${SEGMENTS.project}/b2b-shop`, redirectTo: '/' },
+  { path: `de/${SEGMENTS.project}/b2b-shop`, redirectTo: '/de' },
   // a renamed project: the addresses of its former ids lead to its page
   ...PROJECTS.flatMap((project) =>
     (project.formerIds ?? []).flatMap((former) => [
