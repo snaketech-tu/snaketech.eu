@@ -7,8 +7,8 @@
     <div class="glass card-box">
       <h2>{{ kind() === 'legal' ? i18n.t().legalProvider : i18n.t().legalController }}</h2>
       <address>
-        {{ site.owner.name }}
-        @for (line of site.owner.address; track $index) {
+        {{ owner.name }}
+        @for (line of owner.address; track $index) {
           <br />{{ line }}
         }
       </address>

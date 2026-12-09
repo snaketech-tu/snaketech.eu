@@ -189,8 +189,9 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
   const person = {
     '@type': 'Person',
     '@id': PERSON_ID,
-    name: SITE.owner.name,
-    alternateName: [SITE.brand, SITE.name, SITE.githubUser],
+    // the brand, not the legal name: that appears only in the Impressum and privacy policy
+    name: SITE.name,
+    alternateName: [SITE.brand, SITE.githubUser],
     url: `${SITE.url}/`,
     image: absolute('icon-512.png'),
     jobTitle: SITE.role,

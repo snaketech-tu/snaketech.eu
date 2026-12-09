@@ -14,9 +14,6 @@ export const SITE = {
   kofi: 'https://ko-fi.com/snake_tech',
   kofiUser: 'snake_tech',
   email: 'info@snaketech.eu',
-  /** Who is legally responsible for the site (Impressum). `address` holds one entry per line. */
-  owner: {
-    name: 'Tolga Urhan',
-    address: ['Ziegelstraße 10', '66113 Saarbrücken'],
-  },
+  // The owner's legal name and address are kept in `pages/legal/legal-texts.ts`, so they ship
+  // only with the lazily loaded legal page and appear nowhere else on the site.
 } as const;

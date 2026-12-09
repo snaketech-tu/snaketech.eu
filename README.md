@@ -22,7 +22,8 @@ Node 22 or newer.
 | Projects shown on the home page                  | `src/app/core/projects.ts`                              |
 | Hand-written FAQ of a project (optional)         | `src/app/core/faq.ts`                                   |
 | All texts, German and English                    | `src/app/core/texts.ts`                                 |
-| Contact address, owner                           | `src/app/core/site.ts`                                  |
+| Contact links and e-mail                         | `src/app/core/site.ts`                                  |
+| Owner name and address (legal pages only)        | `src/app/pages/legal/legal-texts.ts`                    |
 | Project screenshots                              | `public/projects/`                                      |
 | Colours and fonts                                | `src/styles/_tokens.scss`, `src/styles/_bootstrap.scss` |
 | Font files and their stand-ins                   | `src/styles/_fonts.scss`, `src/index.html`              |

@@ -66,7 +66,7 @@ export class Hero {
     this.bubbleTimer = setTimeout(() => this.bubbleOn.set(false), 1500);
   }
 
-  /** Local time in Saarbrücken, which shares Berlin's time zone. */
+  /** Local time in Germany (Berlin's time zone). */
   private startClock(): void {
     const format = new Intl.DateTimeFormat('de-DE', {
       timeZone: 'Europe/Berlin',

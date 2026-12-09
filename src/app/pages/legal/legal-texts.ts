@@ -11,8 +11,18 @@ export interface LegalDoc {
 }
 
 /**
- * Impressum and privacy policy. The owner's name, address and e-mail are filled in from
- * `SITE` by the page; this file holds the wording only.
+ * Who is legally responsible for the site. `address` holds one entry per line.
+ * Kept here rather than in `SITE` so the name and city ship only with the legal page:
+ * they must not appear anywhere else on the site.
+ */
+export const OWNER = {
+  name: 'Tolga Urhan',
+  address: ['Ziegelstraße 10', '66113 Saarbrücken'],
+} as const;
+
+/**
+ * Impressum and privacy policy. The owner's name and address come from `OWNER`, the e-mail
+ * from `SITE`; both are filled in by the page.
  */
 export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
   legal: {

@@ -5,7 +5,7 @@ const de = {
   // description 110 to 160, and each language has its own (the build checks all of it).
   metaTitle: 'snake.tech · Unabhängige Software & Open-Source-Tools',
   metaDescription:
-    'Software von snake.tech: Desktop-Apps, Entwickler-Tools und Web-Apps von Tolga Urhan — darunter Kubri, faktur4j, hdrshot, Stackline und Chronos.',
+    'Software von snake.tech: Desktop-Apps, Entwickler-Tools und Web-Apps — darunter Kubri, faktur4j, hdrshot, Stackline und Chronos.',
   metaLegalTitle: 'Impressum und Kontakt',
   metaLegal:
     'Impressum von snake.tech: wer diese Website betreibt, wie du per E-Mail Kontakt aufnimmst und was für Inhalte, Links und Urheberrecht gilt.',
@@ -22,6 +22,7 @@ const de = {
   kickerRight: 'Tools · Apps · Open Source',
   lead: 'Desktop-Apps, Entwickler-Tools und Web-Apps für echte Probleme — größtenteils Open Source, entwickelt neben meinem Hauptberuf.',
   cta: 'Projekte ansehen',
+  hTime: 'Ortszeit',
   hPets: 'Katze gestreichelt',
   petLabel: 'Katze streicheln',
   say: ['miau!', 'prrr…', 'nochmal!', 'sudo snack', '404: Leckerli fehlt', 'git purr'],
@@ -64,11 +65,11 @@ const de = {
   cap: 'Screenshot folgt',
   codePrivate: 'Code privat',
   aLabel: 'snake.tech // Über mich',
-  bio: 'Hi, ich bin Tolga. Hauptberuflich entwickle ich Software mit Spring, Kubernetes und Docker. Daneben entstehen unter snake.tech eigene Desktop-Apps, Entwickler-Tools und Web-Apps — größtenteils Open Source, aus Problemen heraus, die mir selbst begegnet sind.',
+  bio: 'Hi! Hauptberuflich entwickle ich Software mit Spring, Kubernetes und Docker. Daneben entstehen unter snake.tech eigene Desktop-Apps, Entwickler-Tools und Web-Apps — größtenteils Open Source, aus Problemen heraus, die mir selbst begegnet sind.',
   kFocus: 'Fokus',
   kFocusV: 'Desktop-Apps, DevTools, Cloud Native',
   kBased: 'Standort',
-  kBasedV: 'Saarbrücken, Deutschland',
+  kBasedV: 'Deutschland',
   kPetK: 'Begleiter',
   kPetV: 'Graue Tigerkatze im Smoking, 8 Bit',
   stackTitle: 'Technologien',
@@ -104,7 +105,7 @@ export type Texts = typeof de;
 const en: Texts = {
   metaTitle: 'snake.tech · Independent Software & Open-Source Tools',
   metaDescription:
-    'Software by snake.tech: desktop apps, developer tools and web services by Tolga Urhan — including Kubri, faktur4j, hdrshot, Stackline and Chronos.',
+    'Software by snake.tech: desktop apps, developer tools and web services — including Kubri, faktur4j, hdrshot, Stackline and Chronos.',
   metaLegalTitle: 'Legal notice and contact',
   metaLegal:
     'Legal notice of snake.tech: who runs this website, how to get in touch by e-mail and what applies to its content, links and copyright.',
@@ -121,6 +122,7 @@ const en: Texts = {
   kickerRight: 'Tools · Apps · Open Source',
   lead: 'Desktop apps, developer tools and web services built for real problems — mostly open source, made alongside my day job.',
   cta: 'View projects',
+  hTime: 'Local time',
   hPets: 'Cat petted',
   petLabel: 'Pet the cat',
   say: ['meow!', 'prrr…', 'again!', 'sudo snack', '404: treat not found', 'git purr'],
@@ -163,11 +165,11 @@ const en: Texts = {
   cap: 'Screenshot to follow',
   codePrivate: 'Code private',
   aLabel: 'snake.tech // About',
-  bio: 'Hi, I’m Tolga. By day I build backend systems with Spring, Kubernetes and Docker. Outside work I build independent desktop apps, developer tools and web services under snake.tech — mostly open source, born from problems I ran into myself.',
+  bio: 'Hi! By day I build backend systems with Spring, Kubernetes and Docker. Outside work I build independent desktop apps, developer tools and web services under snake.tech — mostly open source, born from problems I ran into myself.',
   kFocus: 'Focus',
   kFocusV: 'Desktop Apps, DevTools, Cloud Native',
   kBased: 'Based in',
-  kBasedV: 'Saarbrücken, Germany',
+  kBasedV: 'Germany',
   kPetK: 'Companion',
   kPetV: 'Gray tabby in a tuxedo, 8 bit',
   stackTitle: 'Tech stack',
