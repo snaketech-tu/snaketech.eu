@@ -1,4 +1,11 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { I18n } from '../../../core/i18n';
 import { animate, fitCanvas, onWindow } from '../../../core/motion';
 import { PROJECTS } from '../../../core/projects';
@@ -50,9 +57,16 @@ export class About {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('orb');
   private readonly destroyRef = inject(DestroyRef);
+  /** 1 while the pointer is on the tech list, 0 otherwise: the cloud eases towards it. */
+  private charge = 0;
 
   constructor() {
     afterNextRender(() => this.startCloud());
+  }
+
+  /** Hovering the tech list powers the cloud up, like a menu entry lighting up its preview. */
+  protected setCharge(on: boolean): void {
+    this.charge = on ? 1 : 0;
   }
 
   /** A rounded-square torus of points, rotated in 3D and tilted by the mouse. */
@@ -62,6 +76,7 @@ export class About {
     if (!ctx) return;
 
     let t = 0;
+    let energy = 0;
     let mx = 0;
     let my = 0;
     onWindow(
@@ -90,6 +105,9 @@ export class About {
         const h = canvas.clientHeight;
         const radius = Math.min(w, h) * 0.3;
         ctx.clearRect(0, 0, w, h);
+        // eases towards the charge, so the cloud spins up and calms down instead of jumping
+        energy += (this.charge - energy) * 0.05;
+        const azure = 0.9 - 0.3 * energy;
 
         const ay = t * 0.0035 + mx * 0.8;
         const ax = 0.75 + my * 0.5;
@@ -121,7 +139,7 @@ export class About {
           const size = (0.7 + 1.3 * depth) * perspective;
 
           ctx.fillStyle =
-            p.s > 0.9
+            p.s > azure
               ? `rgba(${AZURE_RGB},${0.3 + 0.6 * depth})`
               : `rgba(255,255,255,${0.1 + 0.62 * depth})`;
           ctx.fillRect(px, py, size, size);
@@ -130,7 +148,7 @@ export class About {
             ctx.fillRect(px, 0, 0.6, py);
           }
         }
-        t++;
+        t += 1 + 2.5 * energy;
       },
       this.destroyRef,
     );

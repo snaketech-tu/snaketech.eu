@@ -81,6 +81,24 @@ h3 {
     font-weight: 600;
   }
 
+  b,
+  span {
+    transition:
+      translate 0.2s ease,
+      color 0.2s ease;
+  }
+
+  // the row under the pointer steps forward like a menu entry; the cloud powers up with it
+  @media (hover: hover) {
+    li:hover > * {
+      translate: 6px 0;
+    }
+
+    li:hover b {
+      color: var(--azure-hi);
+    }
+  }
+
   span {
     color: var(--muted);
     font-size: 14px;

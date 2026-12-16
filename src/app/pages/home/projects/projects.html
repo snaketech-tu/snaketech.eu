@@ -1,64 +1,137 @@
 <section class="sec proj" id="projects">
-  <div class="container-xxl stage">
-    <h2 class="shead lb" data-reveal>{{ i18n.t().nProj }}</h2>
+  <!-- Behind the grid: two slanted slabs and the name of the selected tile, large and outlined.
+       The name changes with the selection, like the backdrop of a select screen. -->
+  <div class="backdrop" aria-hidden="true">
+    <svg class="slabs" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+      <polygon points="760,-40 1080,-40 760,800 440,800" fill="currentColor" fill-opacity=".03" />
+      <polygon points="1150,-40 1210,-40 890,800 830,800" class="az-fill" fill-opacity=".07" />
+    </svg>
+    @for (word of [ghost()]; track word) {
+      <span
+        class="ghostword"
+        [attr.data-text]="word"
+        animate.enter="word-in"
+        animate.leave="word-out"
+      ></span>
+    }
+  </div>
 
-    <ul class="cards">
-      @for (p of projects; track p.id; let i = $index) {
-        <li data-reveal [style.--i]="i % 2">
-          <a class="pcard" [routerLink]="i18n.path({ kind: 'project', id: p.id })">
-            <span class="meta lb">
-              <i class="dot" [class.live]="metas()[i].live"></i>{{ metas()[i].text }}
-            </span>
+  <div class="container-xxl stage">
+    <div class="bar" data-reveal>
+      <h2 class="shead lb">{{ i18n.t().nProj }}</h2>
+      <!-- the selection readout of a game menu: which slot is picked, out of how many -->
+      <span class="readout lb" aria-hidden="true">
+        <span class="keys">
+          <kbd>←</kbd><kbd>→</kbd> {{ i18n.t().keySelect }} <kbd>↵</kbd> {{ i18n.t().keyOpen }}
+        </span>
+        <span class="count"
+          ><b>{{ slot() }}</b> / {{ total }}</span
+        >
+      </span>
+    </div>
+
+    <div class="grid" #grid>
+      <!-- The selection frame: corner brackets that glide to the tile under the mouse or
+           the keyboard focus. -->
+      <i
+        class="reticle"
+        aria-hidden="true"
+        [class.on]="aim() !== null"
+        [class.glide]="glide()"
+        [style.translate]="frame() ? frame()!.x + 'px ' + frame()!.y + 'px' : null"
+        [style.width.px]="frame()?.w"
+        [style.height.px]="frame()?.h"
+        ><b></b><b></b><b></b><b></b
+      ></i>
+
+      <ul
+        class="cards"
+        [class.aiming]="aim() !== null"
+        (pointerover)="onPointer($event)"
+        (pointerleave)="onLeave()"
+        (focusin)="onFocus($event)"
+        (focusout)="onBlur($event)"
+      >
+        @for (p of projects; track p.id; let i = $index) {
+          <li data-reveal [style.--i]="i" [class.aimed]="aim() === i">
+            <a
+              class="pcard"
+              [attr.data-project]="p.id"
+              (keydown)="steer($event)"
+              [routerLink]="i18n.path({ kind: 'project', id: p.id })"
+            >
+              <span class="slot lb" aria-hidden="true">{{ slotOf(i) }}</span>
+              <span class="meta lb">
+                <i class="dot" [class.live]="metas()[i].live"></i>{{ metas()[i].text }}
+              </span>
+
+              <span class="icon">
+                @if (p.icon; as icon) {
+                  <img
+                    data-morph="icon"
+                    [src]="icon"
+                    alt=""
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                } @else {
+                  <span aria-hidden="true">{{ p.name[0] }}</span>
+                }
+              </span>
+
+              <h3 class="name" data-morph="name">{{ p.name }}</h3>
+              <span class="desc">{{ p.tagline[i18n.lang()] }}</span>
+
+              <span class="chips">
+                @for (chip of chips(p); track chip) {
+                  <span class="chip lb">{{ chip }}</span>
+                }
+              </span>
+
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M8.5 7H17v8.5" />
+              </svg>
+              <span class="wm" aria-hidden="true" [attr.data-text]="p.ghost"></span>
+              <span class="glint" aria-hidden="true"></span>
+            </a>
+          </li>
+        }
+
+        <!-- The eighth tile evens out the grid: everything else lives on GitHub. -->
+        <li data-reveal [style.--i]="projects.length" [class.aimed]="aim() === projects.length">
+          <a
+            class="pcard more"
+            [href]="site.github"
+            target="_blank"
+            rel="noopener"
+            (keydown)="steer($event)"
+          >
+            <span class="slot lb" aria-hidden="true">{{ slotOf(projects.length) }}</span>
+            <span class="meta lb"><i class="dot"></i>{{ site.githubUser }}</span>
 
             <span class="icon">
-              @if (p.icon; as icon) {
-                <img [src]="icon" alt="" width="64" height="64" loading="lazy" decoding="async" />
-              } @else {
-                <span aria-hidden="true">{{ p.name[0] }}</span>
-              }
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                />
+              </svg>
             </span>
 
-            <h3 class="name">{{ p.name }}</h3>
-            <span class="desc">{{ p.tagline[i18n.lang()] }}</span>
+            <h3 class="name">{{ i18n.t().ghTitle }}</h3>
+            <span class="desc">{{ i18n.t().ghText }}</span>
 
-            <span class="chips">
-              @for (chip of chips(p); track chip) {
-                <span class="chip lb">{{ chip }}</span>
-              }
-            </span>
+            <span class="chips"><span class="chip lb">Open Source</span></span>
 
             <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 17L17 7M8.5 7H17v8.5" />
             </svg>
-            <span class="wm" aria-hidden="true" [attr.data-text]="p.ghost"></span>
+            <span class="wm" aria-hidden="true" data-text="GITHUB"></span>
+            <span class="glint" aria-hidden="true"></span>
           </a>
         </li>
-      }
-
-      <!-- The eighth tile evens out the grid: everything else lives on GitHub. -->
-      <li data-reveal style="--i: 1">
-        <a class="pcard more" [href]="site.github" target="_blank" rel="noopener">
-          <span class="meta lb"><i class="dot"></i>{{ site.githubUser }}</span>
-
-          <span class="icon">
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-              />
-            </svg>
-          </span>
-
-          <h3 class="name">{{ i18n.t().ghTitle }}</h3>
-          <span class="desc">{{ i18n.t().ghText }}</span>
-
-          <span class="chips"><span class="chip lb">Open Source</span></span>
-
-          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17L17 7M8.5 7H17v8.5" />
-          </svg>
-          <span class="wm" aria-hidden="true" data-text="GITHUB"></span>
-        </a>
-      </li>
-    </ul>
+      </ul>
+    </div>
   </div>
 </section>

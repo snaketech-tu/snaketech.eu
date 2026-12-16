@@ -93,7 +93,12 @@
               stroke-dasharray="170 70 16 70"
             />
           </svg>
-          <app-pixel-cat class="cat" [label]="i18n.t().petLabel" (petted)="onPet($event)" />
+          <app-pixel-cat
+            class="cat"
+            data-quiet
+            [label]="i18n.t().petLabel"
+            (petted)="onPet($event)"
+          />
           <span class="bubble lb" aria-live="polite" [class.on]="bubbleOn()">{{ bubble() }}</span>
         </div>
       </div>
@@ -130,5 +135,7 @@
         >{{ i18n.t().hPets }} <b>{{ pets() }}</b></span
       >
     }
+    <!-- button prompt: the number keys jump between the sections (Ctrl K is on the rail's search button) -->
+    <span class="keys" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> {{ i18n.t().keyJump }}</span>
   </div>
 </section>

@@ -42,6 +42,8 @@ const de = {
   palGithub: 'GitHub öffnen',
   palKofi: 'Auf Ko-fi unterstützen',
   palDiscord: 'Discord-Namen kopieren',
+  palSound: 'Töne einschalten',
+  palMute: 'Töne ausschalten',
   copyDiscord: 'Discord-Namen kopieren',
   skip: 'Zum Inhalt springen',
   status: { open: 'Öffentlich', locked: 'Privat', soon: 'In Arbeit' },
@@ -98,6 +100,10 @@ const de = {
   gameScore: 'Fische',
   gameBest: 'Rekord',
   gameLives: 'Leben',
+  // button prompts, as a game shows them: a key and what it does
+  keySelect: 'Auswählen',
+  keyOpen: 'Öffnen',
+  keyJump: 'Bereiche',
 };
 
 export type Texts = typeof de;
@@ -142,6 +148,8 @@ const en: Texts = {
   palGithub: 'Open GitHub',
   palKofi: 'Support on Ko-fi',
   palDiscord: 'Copy Discord name',
+  palSound: 'Turn sounds on',
+  palMute: 'Turn sounds off',
   copyDiscord: 'Copy Discord name',
   skip: 'Skip to content',
   status: { open: 'Public', locked: 'Private', soon: 'In progress' },
@@ -198,6 +206,9 @@ const en: Texts = {
   gameScore: 'Fish',
   gameBest: 'Best',
   gameLives: 'Lives',
+  keySelect: 'Select',
+  keyOpen: 'Open',
+  keyJump: 'Sections',
 };
 
 export const TEXTS: Record<Lang, Texts> = { de, en };

@@ -11,6 +11,7 @@ import { CatState, HAT_AT } from '../../../core/cat-state';
 import { I18n } from '../../../core/i18n';
 import { onWindow, prefersReducedMotion } from '../../../core/motion';
 import { Nav } from '../../../core/nav';
+import { Sound } from '../../../core/sound';
 import { Toast } from '../../../core/toast';
 import { PixelCat } from '../../../shared/pixel-cat';
 
@@ -47,6 +48,7 @@ export class Hero {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(Toast);
+  private readonly sound = inject(Sound);
   private bubbleTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -58,6 +60,7 @@ export class Hero {
   }
 
   protected onPet(count: number): void {
+    this.sound.play('cat');
     const lines = this.i18n.t().say;
     if (count === HAT_AT) this.toast.show(this.i18n.t().unlockHat, 4200);
     this.bubble.set(lines[(count - 1) % lines.length]);

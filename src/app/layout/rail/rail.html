@@ -15,19 +15,28 @@
     </svg>
   </a>
 
-  @for (item of items; track item.id) {
-    <a
-      class="ri"
-      [class.on]="nav.active() === item.id"
-      [attr.href]="nav.href(item.id)"
-      [attr.aria-label]="i18n.t()[item.label]"
-      [attr.aria-current]="nav.active() === item.id ? 'true' : null"
-      (click)="nav.go($event, item.id)"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
-      <span class="tt lb" aria-hidden="true">{{ i18n.t()[item.label] }}</span>
-    </a>
-  }
+  <!-- The section buttons share one selection plate that glides to the active one. -->
+  <div class="sects">
+    <i
+      class="glider"
+      aria-hidden="true"
+      [class.on]="activeIndex() >= 0"
+      [style.--n]="activeIndex() < 0 ? 0 : activeIndex()"
+    ></i>
+    @for (item of items; track item.id) {
+      <a
+        class="ri"
+        [class.on]="nav.active() === item.id"
+        [attr.href]="nav.href(item.id)"
+        [attr.aria-label]="i18n.t()[item.label]"
+        [attr.aria-current]="nav.active() === item.id ? 'true' : null"
+        (click)="nav.go($event, item.id)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+        <span class="tt lb" aria-hidden="true">{{ i18n.t()[item.label] }}</span>
+      </a>
+    }
+  </div>
 
   <span class="sp"></span>
 
@@ -53,6 +62,20 @@
     </svg>
     <span class="tt lb" aria-hidden="true">{{
       appearance.dark() ? i18n.t().themeLight : i18n.t().themeDark
+    }}</span>
+  </button>
+
+  <button
+    type="button"
+    class="ri snd"
+    [attr.aria-label]="sound.enabled() ? i18n.t().palMute : i18n.t().palSound"
+    (click)="sound.toggle()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path [attr.d]="sound.enabled() ? soundOn : soundOff" />
+    </svg>
+    <span class="tt lb" aria-hidden="true">{{
+      sound.enabled() ? i18n.t().palMute : i18n.t().palSound
     }}</span>
   </button>
 

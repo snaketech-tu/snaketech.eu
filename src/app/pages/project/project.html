@@ -5,7 +5,7 @@
       class="back lb link-line"
       [attr.href]="nav.href('projects')"
       (click)="nav.go($event, 'projects')"
-      >‹ {{ i18n.t().allProjects }}</a
+      >‹ {{ i18n.t().allProjects }} <kbd aria-hidden="true">Esc</kbd></a
     >
 
     @if (project(); as p) {
@@ -14,9 +14,16 @@
           <span class="shead lb">{{ i18n.t().nProj }}</span>
           <div class="phead">
             @if (p.icon; as icon) {
-              <img class="picon" [src]="icon" alt="" width="80" height="80" />
+              <img
+                class="picon"
+                data-morph-target="icon"
+                [src]="icon"
+                alt=""
+                width="80"
+                height="80"
+              />
             }
-            <h1>{{ p.name }}</h1>
+            <h1 data-morph-target="name">{{ p.name }}</h1>
           </div>
           <div class="rule"></div>
           <p class="intro">{{ p.description[i18n.lang()] }}</p>
@@ -211,14 +218,26 @@
         <ul>
           @for (other of others(); track other.id) {
             <li>
-              <a class="pcard" [routerLink]="i18n.path({ kind: 'project', id: other.id })">
+              <a
+                class="pcard"
+                [attr.data-project]="other.id"
+                [routerLink]="i18n.path({ kind: 'project', id: other.id })"
+              >
                 @if (other.icon; as icon) {
-                  <img [src]="icon" alt="" width="44" height="44" loading="lazy" decoding="async" />
+                  <img
+                    data-morph="icon"
+                    [src]="icon"
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 } @else {
                   <span class="letter" aria-hidden="true">{{ other.name[0] }}</span>
                 }
                 <span class="what">
-                  <b>{{ other.name }}</b>
+                  <b data-morph="name">{{ other.name }}</b>
                   <span>{{ other.tagline[i18n.lang()] }}</span>
                 </span>
                 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">

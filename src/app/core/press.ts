@@ -2,7 +2,7 @@ import { DestroyRef } from '@angular/core';
 import { prefersReducedMotion } from './motion';
 
 /** Everything that reacts to a press: buttons, button-like links, FAQ questions, commands. */
-const PRESSABLE =
+export const PRESSABLE =
   'button, .btn, summary, [role="option"], a.soc, a.pcard, a.ri, a.mark, a.go, .lang a';
 
 /** Main actions also get the wipe. */

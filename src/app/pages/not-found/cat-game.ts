@@ -198,7 +198,10 @@ export class CatGame {
       this.ctx = canvas.getContext('2d') ?? undefined;
       this.draw();
     });
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    // no frame runs on the server, where cancelAnimationFrame does not exist
+    inject(DestroyRef).onDestroy(() => {
+      if (this.frame) cancelAnimationFrame(this.frame);
+    });
   }
 
   protected start(): void {

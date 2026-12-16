@@ -1,4 +1,5 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { decode } from '../../core/decode';
 import { prefersReducedMotion } from '../../core/motion';
 import { Nav, SECTIONS, SectionId } from '../../core/nav';
 import { About } from './about/about';
@@ -45,6 +46,8 @@ export class HomePage {
   /**
    * The parts of a section marked with data-reveal slide in when the section is first seen.
    * Sections already on screen count as seen, so nothing that is visible ever hides.
+   * A section that comes into view later also gets `arrive`: its own entrance (the projects
+   * cascade) and its label decoding like a HUD readout.
    */
   private revealOnScroll(sections: HTMLElement[], destroyRef: DestroyRef): void {
     if (prefersReducedMotion()) return;
@@ -55,9 +58,18 @@ export class HomePage {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const visible = started ? entry.intersectionRatio >= 0.3 : entry.isIntersecting;
+          // (a section whose edge only touches the screen's edge reports as intersecting, with
+          // nothing of it visible: that one has not been seen yet)
+          const visible = started
+            ? entry.intersectionRatio >= 0.3
+            : entry.isIntersecting && entry.intersectionRatio > 0;
           if (!visible) continue;
           entry.target.classList.add('seen');
+          if (started) {
+            entry.target.classList.add('arrive');
+            const label = entry.target.querySelector('.shead');
+            if (label) decode(label);
+          }
           observer.unobserve(entry.target);
         }
         if (!started) {

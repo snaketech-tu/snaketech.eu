@@ -83,6 +83,24 @@ a {
   }
 }
 
+// a key on the keyboard, the way a game shows its button prompts
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font: 600 10px / 1 var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+  background: var(--soft2);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
 // slanted button, built on Bootstrap's .btn: <a class="btn btn-primary btn-slant"><span>Text</span></a>
 .btn-slant {
   --bs-btn-padding-x: 26px;
@@ -371,32 +389,135 @@ app-window {
   transition-delay: calc(var(--i, 0) * 90ms);
 }
 
-// A new screen fades in and settles, for page changes (router) and for jumps between
-// the home sections (Nav.go). Quiet on purpose.
-::view-transition-old(root),
-::view-transition-new(root) {
-  mix-blend-mode: normal;
-  animation: 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+// ---- screen change (src/app/core/screen.ts) ----
+// Page changes and jumps between the home sections: a slanted azure bar sweeps across the
+// screen and the new screen is uncovered behind it. <html data-screen> gives the way:
+// "on" sweeps left to right, "back" right to left. The menu stays where it is.
+//
+// The bar is an element of its own (.wipe in app.html), shown only during the change. Its
+// slant is the brand's 14deg: skewing a full-height bar shifts its top and bottom edge by
+// tan(14deg) * 50vh = 12.46vh each, which the numbers below account for.
+.wipe {
+  display: none;
 }
 
-::view-transition-old(root) {
-  animation-name: screen-out;
+html[data-screen] .wipe {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 96px;
+  height: 100vh;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--azure), var(--azure-hi) 70%, #fff);
+  view-transition-name: wipe;
 }
 
-::view-transition-new(root) {
-  animation-name: screen-in;
-}
+html[data-screen] {
+  --screen-time: 0.58s;
+  --screen-ease: cubic-bezier(0.65, 0, 0.35, 1);
 
-@keyframes screen-out {
-  to {
-    opacity: 0;
+  &::view-transition-old(root) {
+    animation: var(--screen-time) ease-in both screen-dim;
+  }
+
+  &::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: var(--screen-time) var(--screen-ease) both screen-on;
+  }
+
+  &::view-transition-group(wipe) {
+    animation: var(--screen-time) var(--screen-ease) both wipe-on;
+  }
+
+  &::view-transition-old(wipe) {
+    display: none;
+  }
+
+  &::view-transition-new(wipe) {
+    animation: none;
+  }
+
+  // a project tile's icon and name flying into the page they open, in step with the bar
+  &::view-transition-group(morph-icon),
+  &::view-transition-group(morph-name) {
+    animation-duration: var(--screen-time);
+    animation-timing-function: var(--screen-ease);
   }
 }
 
-@keyframes screen-in {
+html[data-screen='back'] {
+  &::view-transition-new(root) {
+    animation-name: screen-back;
+  }
+
+  &::view-transition-group(wipe) {
+    animation-name: wipe-back;
+  }
+}
+
+// The new screen shows to the left of the bar's middle (going on) or to the right of it
+// (going back); both edges move with the bar.
+@keyframes screen-on {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    clip-path: polygon(-50vh 0, -48px 0, calc(-24.92vh - 48px) 100%, -50vh 100%);
+  }
+
+  to {
+    clip-path: polygon(
+      -50vh 0,
+      calc(100vw + 24.92vh + 48px) 0,
+      calc(100vw + 48px) 100%,
+      -50vh 100%
+    );
+  }
+}
+
+@keyframes screen-back {
+  from {
+    clip-path: polygon(
+      calc(100vw + 24.92vh + 48px) 0,
+      calc(100vw + 50vh) 0,
+      calc(100vw + 50vh) 100%,
+      calc(100vw + 48px) 100%
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      -48px 0,
+      calc(100vw + 50vh) 0,
+      calc(100vw + 50vh) 100%,
+      calc(-24.92vh - 48px) 100%
+    );
+  }
+}
+
+@keyframes wipe-on {
+  from {
+    transform: translateX(calc(-12.46vh - 96px)) skewX(-14deg);
+  }
+
+  to {
+    transform: translateX(calc(100vw + 12.46vh)) skewX(-14deg);
+  }
+}
+
+@keyframes wipe-back {
+  from {
+    transform: translateX(calc(100vw + 12.46vh)) skewX(-14deg);
+  }
+
+  to {
+    transform: translateX(calc(-12.46vh - 96px)) skewX(-14deg);
+  }
+}
+
+// the old screen sinks back a little while it is covered
+@keyframes screen-dim {
+  to {
+    filter: brightness(0.7);
   }
 }
 

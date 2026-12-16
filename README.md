@@ -64,6 +64,20 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 - **Background shapes**: slanted slabs, an outlined word and small shapes fade in and out behind the home page and the project pages. A shape fades when it has the class `breathe` (`src/styles/_base.scss`), with its own rhythm in `--t` and `--d`. The turning rings (`spin`) are whole elements and not parts inside an SVG, which would make the browser lay the page out again on every frame. Nothing moves for visitors who asked for reduced motion.
 - **Click feedback**: whatever is pressed sinks a little, stays down while the mouse button is held and springs back on release; the azure main buttons are also crossed by a light bar. Taps and key presses play the same movement once. One place for the whole site: `src/app/core/press.ts` (the list of elements that react is at the top; a new kind of button-like link has to be added there). Nothing moves for visitors who asked for reduced motion.
 
+### Game-menu feel
+
+The site is meant to feel like the menu of a game. What does that, and where:
+
+- **Project cards** slide in one after the other the first time the section comes into view, each lit up along its edge as it lands; a card's place in the cascade is its `--i`. The card under the mouse or keyboard is locked on by a frame that jumps from card to card, the others dim, the counter above the grid shows its number and the big word in the background changes to its name (`src/app/pages/home/projects/`).
+- **Changing screens**: a slanted azure bar sweeps across and uncovers the new screen, left to right going deeper (home → project) and right to left going back. On the way into a project, its icon and name fly from the card into the page header. `src/app/core/screen.ts` starts both, `src/styles/_base.scss` has their styles. The first visit of a section also unscrambles its small label (`src/app/core/decode.ts`).
+- **Start screen**: the hero builds up piece by piece when the site opens, and a light drop runs down the Scroll line. A project page builds up the same way, header first and picture last.
+- **Keys** (`src/app/core/keys.ts`): `1`–`4` jump to the sections, `Esc` goes back from a project page, the arrow keys move through the project cards (and `Home`/`End` to the first and last) and `Enter` opens one. Small keycaps next to the things they do show the keys to anyone with a mouse.
+- **Sounds**: short tones for pointing at and pressing things, a whoosh on a screen change and a chirp for the cat. All are made in the browser with Web Audio, no sound files. They are off until switched on with the speaker in the menu or in the command palette; that choice is kept in the browser (`src/app/core/sound.ts`). Something inside an element with `data-quiet` plays no select sound.
+- **Menu**: the highlight glides to the section in view instead of jumping.
+- **About**: the particle cloud spins faster and turns more azure while the mouse is on the tech list.
+
+Nothing moves for visitors who asked for reduced motion; screen changes are then instant.
+
 ## Speed and search engines
 
 - **Bootstrap is cut down** to what the site uses (`src/styles/_bootstrap.scss`). A Bootstrap class that does nothing is probably not in the lists there yet.

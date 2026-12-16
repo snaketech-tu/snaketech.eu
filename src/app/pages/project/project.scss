@@ -14,6 +14,17 @@
   &:hover {
     color: var(--fg-strong);
   }
+
+  // the key that does the same, for those with a keyboard (see Keys)
+  kbd {
+    display: none;
+    margin-left: 10px;
+    vertical-align: 1px;
+
+    @media (hover: hover) and (pointer: fine) {
+      display: inline-grid;
+    }
+  }
 }
 
 // the project's own app icon next to its name
@@ -436,5 +447,76 @@ summary {
 @media (max-width: 991.98px) {
   .page {
     padding-block: 72px 56px;
+  }
+}
+
+// ---- entrance ----
+// The page builds up the way a game's detail screen does: the header first, then the facts,
+// the buttons and the picture, one after the other. The icon and the name are left alone,
+// because on the way in from a project card they fly into place (see Screen.morph).
+.back,
+.col-lg-6 > .shead,
+.intro,
+.attrs,
+.col-lg-6 > .d-flex,
+.body {
+  animation: enter-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.back {
+  animation-delay: 0.1s;
+}
+
+.col-lg-6 > .shead {
+  animation-delay: 0.18s;
+}
+
+.rule {
+  transform-origin: left;
+  animation: enter-rule 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.32s backwards;
+}
+
+.intro {
+  animation-delay: 0.38s;
+}
+
+.attrs {
+  animation-delay: 0.46s;
+}
+
+.col-lg-6 > .d-flex {
+  animation-delay: 0.54s;
+}
+
+.pvis {
+  animation: enter-pic 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+}
+
+.body {
+  animation-delay: 0.66s;
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes enter-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes enter-pic {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    translate: 24px 0;
+  }
+
+  to {
+    clip-path: polygon(-30% -30%, 130% -30%, 130% 130%, -30% 130%);
   }
 }

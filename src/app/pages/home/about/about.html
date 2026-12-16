@@ -56,7 +56,7 @@
         </dl>
 
         <h3 class="lb">{{ i18n.t().stackTitle }}</h3>
-        <ul class="techs">
+        <ul class="techs" (pointerenter)="setCharge(true)" (pointerleave)="setCharge(false)">
           @for (tech of techs; track tech.name) {
             <li>
               <b>{{ tech.name }}</b>

@@ -1,9 +1,11 @@
 import { Component, DestroyRef, afterNextRender, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
+import { Keys } from './core/keys';
 import { pressFeedback } from './core/press';
 import { findProject } from './core/projects';
 import { Seo, pageTitle } from './core/seo';
+import { Sound } from './core/sound';
 import { Toast } from './core/toast';
 import { Palette } from './layout/palette/palette';
 import { Rail } from './layout/rail/rail';
@@ -50,8 +52,15 @@ export class App {
       });
     });
 
-    // Buttons sink a little when pressed; main actions get a quick light bar.
+    // Buttons sink a little when pressed; main actions get a quick light bar. The keyboard
+    // drives the menu, and menu sounds play once the visitor turns them on.
     const destroyRef = inject(DestroyRef);
-    afterNextRender(() => pressFeedback(destroyRef));
+    const keys = inject(Keys);
+    const sound = inject(Sound);
+    afterNextRender(() => {
+      pressFeedback(destroyRef);
+      keys.start(destroyRef);
+      sound.start(destroyRef);
+    });
   }
 }

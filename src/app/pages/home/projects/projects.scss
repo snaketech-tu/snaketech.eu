@@ -1,13 +1,193 @@
+// The card edge as a registered property, so its colour can flash and fade (a plain custom
+// property would switch at once).
+@property --edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .proj {
   background: linear-gradient(180deg, var(--bg2), var(--bg));
 }
 
 .stage {
+  position: relative;
   padding-block: 80px;
 }
 
-h2 {
+// ---- backdrop: slanted slabs and the selected tile's name, outlined ----
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.slabs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--fg);
+}
+
+.backdrop .ghostword {
+  top: 34px;
+  right: -0.04em;
+  font-size: clamp(90px, 13vw, 190px);
+}
+
+.word-in {
+  animation: word-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.word-out {
+  animation: word-out 0.3s ease-in forwards;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    translate: 60px 0;
+  }
+}
+
+@keyframes word-out {
+  to {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+
+// ---- heading bar: the title, and the readout of the selection on the right ----
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
   margin: 0 0 26px;
+}
+
+h2 {
+  margin: 0;
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+// keys only mean something with a keyboard and a mouse at hand
+.keys {
+  display: none;
+
+  @media (hover: hover) and (pointer: fine) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  kbd + kbd {
+    margin-left: -2px;
+  }
+
+  kbd:not(:first-child):not(kbd + kbd) {
+    margin-left: 10px;
+  }
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+
+  b {
+    font: 700 22px var(--font-display);
+    letter-spacing: 0;
+    color: var(--azure-hi);
+    margin-right: 2px;
+  }
+}
+
+// ---- the selection frame: four corner brackets that glide between the tiles ----
+.grid {
+  position: relative;
+}
+
+.reticle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  scale: 1.05;
+  transition:
+    opacity 0.18s,
+    scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &.on {
+    opacity: 1;
+    scale: 1;
+  }
+
+  // a little overshoot, so the frame snaps onto its tile
+  &.glide {
+    transition:
+      opacity 0.18s,
+      scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.36s cubic-bezier(0.3, 1.3, 0.5, 1),
+      width 0.36s cubic-bezier(0.3, 1.3, 0.5, 1),
+      height 0.36s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+
+  // the brackets breathe outwards a little while a tile is held
+  b {
+    --dx: -1;
+    --dy: -1;
+
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    width: 16px;
+    height: 16px;
+    border: 0 solid var(--azure);
+    border-width: 2px 0 0 2px;
+    filter: drop-shadow(0 0 6px var(--glow));
+    animation: lock 1.6s ease-in-out infinite;
+
+    &:nth-child(2) {
+      --dx: 1;
+
+      left: auto;
+      right: -7px;
+      border-width: 2px 2px 0 0;
+    }
+
+    &:nth-child(3) {
+      --dx: 1;
+      --dy: 1;
+
+      inset: auto -7px -7px auto;
+      border-width: 0 2px 2px 0;
+    }
+
+    &:nth-child(4) {
+      --dy: 1;
+
+      top: auto;
+      bottom: -7px;
+      border-width: 0 0 2px 2px;
+    }
+  }
+}
+
+@keyframes lock {
+  50% {
+    translate: calc(var(--dx) * 3px) calc(var(--dy) * 3px);
+  }
 }
 
 // ---- the grid: one column on phones, two from tablets up ----
@@ -45,7 +225,7 @@ h2 {
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
-    'meta meta meta'
+    'slot meta meta'
     'icon name name'
     'icon desc desc'
     '. chips arrow';
@@ -57,7 +237,8 @@ h2 {
   color: var(--fg);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
   transition:
-    border-color 0.2s,
+    --edge 0.25s,
+    opacity 0.25s,
     background-color 0.2s;
 
   // azure edge on the left that grows on hover
@@ -107,6 +288,10 @@ h2 {
     .wm {
       transform: translateX(10px);
     }
+
+    .glint {
+      animation: glint 0.7s cubic-bezier(0.3, 0.6, 0.3, 1);
+    }
   }
 
   &:focus-visible {
@@ -114,6 +299,21 @@ h2 {
 
     outline: 2px solid var(--azure-hi);
     outline-offset: -3px;
+  }
+}
+
+// the tile's number, like a save slot
+.slot {
+  grid-area: slot;
+  align-self: start;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  transition: color 0.2s;
+
+  .pcard:hover &,
+  .aimed & {
+    color: var(--azure-hi);
   }
 }
 
@@ -238,6 +438,95 @@ h2 {
 
   &::before {
     content: attr(data-text);
+  }
+}
+
+// a band of light that sweeps across the card when it lands and when it is selected
+.glint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in srgb, var(--azure-hi) 16%, transparent) 50%,
+    transparent 62%
+  );
+  translate: -100% 0;
+}
+
+@keyframes glint {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 100% 0;
+  }
+}
+
+// while a tile is selected, the others step back
+.cards.aiming > li:not(.aimed) .pcard {
+  opacity: 0.55;
+}
+
+.aimed .pcard {
+  --edge: var(--azure);
+
+  .glint {
+    animation: glint 0.7s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+}
+
+// ---- the cascade: when the section comes into view (see HomePage), the tiles slot in one
+// after another along the brand's slant, their edge lights up and light sweeps across ----
+:host-context(.reveal) .arrive .cards > li {
+  transition: none;
+  animation: slot-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(140ms + var(--i, 0) * 75ms) backwards;
+
+  .pcard {
+    animation: edge-flash 0.9s ease-out calc(300ms + var(--i, 0) * 75ms) backwards;
+  }
+
+  .pcard::before {
+    animation: edge-lock 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(320ms + var(--i, 0) * 75ms)
+      backwards;
+  }
+
+  .glint {
+    animation: glint 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) calc(420ms + var(--i, 0) * 75ms) backwards;
+  }
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+    clip-path: polygon(0 0, 44px 0, 0 100%, 0 100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: polygon(0 0, calc(100% + 44px) 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes edge-flash {
+  from {
+    --edge: var(--azure-hi);
+  }
+}
+
+@keyframes edge-lock {
+  from {
+    height: 0;
+  }
+
+  45% {
+    height: calc(100% - 36px);
+    box-shadow: 0 0 14px var(--glow);
   }
 }
 

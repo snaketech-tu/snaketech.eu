@@ -185,11 +185,108 @@ h1 {
   gap: 10px;
   color: var(--azure-hi);
 
+  // the line, with a drop of light running down it again and again
   &::after {
     content: '';
     width: 1px;
     height: 34px;
-    background: linear-gradient(var(--azure-hi), transparent);
+    background:
+      linear-gradient(transparent, var(--fg-strong) 50%, transparent) 0 -14px / 1px 14px no-repeat,
+      linear-gradient(var(--azure-hi), transparent);
+    animation: scroll-drop 1.8s cubic-bezier(0.5, 0, 0.5, 1) 1.2s infinite;
+  }
+}
+
+@keyframes scroll-drop {
+  60%,
+  100% {
+    background-position:
+      0 34px,
+      0 0;
+  }
+}
+
+// key prompts only where there is a keyboard and a mouse, and room beside the clock
+.keys {
+  display: none;
+  align-items: center;
+  gap: 5px;
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 992px) {
+    display: inline-flex;
+  }
+}
+
+// ---- boot: on arrival the title screen powers up piece by piece ----
+// Plain CSS, so it starts with the first paint of the prerendered page. With reduced motion
+// every animation is off (see _base.scss) and everything is simply there.
+.shapes {
+  animation: boot-fade 1.2s ease-out backwards;
+}
+
+.slash {
+  animation: boot-slash 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.05s backwards;
+}
+
+.ring {
+  animation: boot-ring 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+}
+
+.kicker {
+  animation: boot-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+
+h1 {
+  animation: boot-wipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.32s backwards;
+}
+
+.lead-text {
+  animation: boot-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards;
+}
+
+.cta {
+  animation: boot-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s backwards;
+}
+
+.hud {
+  animation: boot-fade 0.8s ease-out 0.8s backwards;
+}
+
+@keyframes boot-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-slash {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes boot-ring {
+  from {
+    opacity: 0;
+    scale: 0.86;
+    rotate: -10deg;
+  }
+}
+
+@keyframes boot-up {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+// the wordmark is uncovered from left to right, along the slant
+@keyframes boot-wipe {
+  from {
+    clip-path: polygon(-10% -20%, -10% -20%, -20% 120%, -20% 120%);
+  }
+
+  to {
+    clip-path: polygon(-10% -20%, 120% -20%, 110% 120%, -20% 120%);
   }
 }
 

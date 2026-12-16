@@ -18,6 +18,7 @@ import { Nav, SECTIONS } from '../../core/nav';
 import { PaletteControl } from '../../core/palette-control';
 import { PROJECTS } from '../../core/projects';
 import { SITE } from '../../core/site';
+import { Sound } from '../../core/sound';
 import { Toast } from '../../core/toast';
 
 interface Command {
@@ -45,6 +46,7 @@ export class Palette {
   private readonly nav = inject(Nav);
   private readonly router = inject(Router);
   private readonly appearance = inject(Appearance);
+  private readonly sound = inject(Sound);
   private readonly cat = inject(CatState);
   private readonly toast = inject(Toast);
   private readonly destroyRef = inject(DestroyRef);
@@ -75,6 +77,12 @@ export class Palette {
         group: t.palAction,
         title: this.appearance.dark() ? t.themeLight : t.themeDark,
         run: () => this.appearance.toggle(),
+      },
+      {
+        id: 'sound',
+        group: t.palAction,
+        title: this.sound.enabled() ? t.palMute : t.palSound,
+        run: () => this.sound.toggle(),
       },
       {
         id: 'lang',
