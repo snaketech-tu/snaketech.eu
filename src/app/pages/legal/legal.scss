@@ -16,6 +16,16 @@
   &:hover {
     color: var(--fg-strong);
   }
+
+  kbd {
+    display: none;
+    margin-left: 10px;
+    vertical-align: 1px;
+
+    @media (hover: hover) and (pointer: fine) {
+      display: inline-grid;
+    }
+  }
 }
 
 h1 {

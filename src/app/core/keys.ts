@@ -25,8 +25,8 @@ export class Keys {
   start(destroyRef: DestroyRef): void {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return;
-      const target = event.target as Element;
-      if (target.closest?.(TYPING) || this.doc.querySelector('dialog[open]')) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest(TYPING) || this.doc.querySelector('dialog[open]')) return;
       const page = this.i18n.page().kind;
 
       const section = SECTIONS[Number(event.key) - 1];
@@ -43,10 +43,15 @@ export class Keys {
         return;
       }
 
-      // nothing focused yet in the projects section: the first arrow selects the first tile
-      const idle = target === this.doc.body || target.matches?.('main');
+      // in the projects section with focus outside the grid (including after clicking the
+      // rail or CTA): the first horizontal arrow locks onto the first tile
       const arrow = event.key === 'ArrowRight' || event.key === 'ArrowLeft';
-      if (arrow && idle && page === 'home' && this.nav.section() === 'projects') {
+      if (
+        arrow &&
+        !target?.closest('#projects .cards') &&
+        page === 'home' &&
+        this.nav.section() === 'projects'
+      ) {
         const first = this.doc.querySelector<HTMLElement>('#projects .cards a');
         if (!first) return;
         event.preventDefault();

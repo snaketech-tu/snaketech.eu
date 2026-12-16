@@ -58,12 +58,7 @@ export class HomePage {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          // (a section whose edge only touches the screen's edge reports as intersecting, with
-          // nothing of it visible: that one has not been seen yet)
-          const visible = started
-            ? entry.intersectionRatio >= 0.3
-            : entry.isIntersecting && entry.intersectionRatio > 0;
-          if (!visible) continue;
+          if (!entry.isIntersecting) continue;
           entry.target.classList.add('seen');
           if (started) {
             entry.target.classList.add('arrive');
@@ -77,7 +72,9 @@ export class HomePage {
           root.classList.add('reveal');
         }
       },
-      { threshold: [0, 0.3] },
+      // Requiring 10% of the viewport instead of a fraction of the section's own height keeps
+      // edge-touching sections hidden while ensuring tall mobile sections still reveal reliably.
+      { rootMargin: '0px 0px -10% 0px', threshold: 0 },
     );
     sections.forEach((section) => observer.observe(section));
     destroyRef.onDestroy(() => {

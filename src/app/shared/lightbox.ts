@@ -317,9 +317,10 @@ export class Lightbox {
     const root = document.documentElement;
     const move = ++this.moves;
     root.dataset['viewer'] = kind;
-    return document.startViewTransition(change).finished.finally(() => {
+    const clear = () => {
       if (move === this.moves) delete root.dataset['viewer'];
-    });
+    };
+    return document.startViewTransition(change).finished.then(clear, clear);
   }
 
   /** Fetches the pictures next to the one at `index`, so a step shows them sharp at once. */

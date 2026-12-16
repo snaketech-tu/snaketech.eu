@@ -185,24 +185,30 @@ h1 {
   gap: 10px;
   color: var(--azure-hi);
 
-  // the line, with a drop of light running down it again and again
-  &::after {
-    content: '';
+  // the line, with a composited drop of light running down it again and again
+  i {
+    position: relative;
+    overflow: hidden;
     width: 1px;
     height: 34px;
-    background:
-      linear-gradient(transparent, var(--fg-strong) 50%, transparent) 0 -14px / 1px 14px no-repeat,
-      linear-gradient(var(--azure-hi), transparent);
-    animation: scroll-drop 1.8s cubic-bezier(0.5, 0, 0.5, 1) 1.2s infinite;
+    background: linear-gradient(var(--azure-hi), transparent);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 14px;
+      background: linear-gradient(transparent, var(--fg-strong) 50%, transparent);
+      transform: translateY(-14px);
+      animation: scroll-drop 1.8s cubic-bezier(0.5, 0, 0.5, 1) 0.9s infinite;
+    }
   }
 }
 
 @keyframes scroll-drop {
   60%,
   100% {
-    background-position:
-      0 34px,
-      0 0;
+    transform: translateY(34px);
   }
 }
 
@@ -221,35 +227,35 @@ h1 {
 // Plain CSS, so it starts with the first paint of the prerendered page. With reduced motion
 // every animation is off (see _base.scss) and everything is simply there.
 .shapes {
-  animation: boot-fade 1.2s ease-out backwards;
+  animation: boot-fade 0.8s ease-out backwards;
 }
 
 .slash {
-  animation: boot-slash 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.05s backwards;
+  animation: boot-slash 0.55s cubic-bezier(0.7, 0, 0.2, 1) backwards;
 }
 
 .ring {
-  animation: boot-ring 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+  animation: boot-ring 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s backwards;
 }
 
 .kicker {
-  animation: boot-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+  animation: boot-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
 }
 
 h1 {
-  animation: boot-wipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) 0.32s backwards;
+  animation: boot-wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.12s backwards;
 }
 
 .lead-text {
-  animation: boot-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards;
+  animation: boot-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s backwards;
 }
 
 .cta {
-  animation: boot-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s backwards;
+  animation: boot-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.24s backwards;
 }
 
 .hud {
-  animation: boot-fade 0.8s ease-out 0.8s backwards;
+  animation: boot-fade 0.55s ease-out 0.36s backwards;
 }
 
 @keyframes boot-fade {

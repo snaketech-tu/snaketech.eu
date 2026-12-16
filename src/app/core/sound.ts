@@ -36,19 +36,21 @@ export class Sound {
   start(destroyRef: DestroyRef): void {
     let hovered: Element | null = null;
     const over = (event: Event) => {
-      const el = (event.target as Element).closest?.(PRESSABLE) ?? null;
+      const el = event.target instanceof Element ? event.target.closest(PRESSABLE) : null;
       if (el && el !== hovered && (event as PointerEvent).pointerType !== 'touch') {
         this.play('tick');
       }
       hovered = el;
     };
     const focus = (event: Event) => {
-      const el = event.target as Element;
-      if (el.matches?.(':focus-visible') && el.matches(PRESSABLE)) this.play('tick');
+      const el = event.target;
+      if (el instanceof Element && el.matches(':focus-visible') && el.matches(PRESSABLE)) {
+        this.play('tick');
+      }
     };
     // things with a sound of their own (the cat) are marked data-quiet
     const click = (event: Event) => {
-      const el = (event.target as Element).closest?.(PRESSABLE);
+      const el = event.target instanceof Element ? event.target.closest(PRESSABLE) : null;
       if (el && !el.closest('[data-quiet]')) this.play('select');
     };
     this.doc.addEventListener('pointerover', over, { passive: true });
@@ -65,6 +67,21 @@ export class Sound {
     if (!this.enabled()) return;
     const ctx = this.audio();
     if (!ctx || !this.out) return;
+    if (ctx.state === 'suspended') {
+      // Passive ticks before a gesture are dropped; deliberate cues wait for resume.
+      if (cue === 'tick') return;
+      void ctx.resume().then(
+        () => {
+          if (this.enabled() && ctx.state === 'running') this.trigger(ctx, cue);
+        },
+        () => undefined,
+      );
+      return;
+    }
+    if (ctx.state === 'running') this.trigger(ctx, cue);
+  }
+
+  private trigger(ctx: AudioContext, cue: Cue): void {
     const now = ctx.currentTime;
     // The same sound twice at once is one sound (a click that a component answers too), and
     // a fast sweep over the grid ticks at a steady pace instead of buzzing.
@@ -98,15 +115,17 @@ export class Sound {
     const view = this.doc.defaultView;
     if (!view || typeof view.AudioContext !== 'function') return null;
     if (!this.context) {
+      // Wait for a user gesture before creating the context, so passive hover never logs a
+      // browser autoplay warning.
+      if (view.navigator.userActivation && !view.navigator.userActivation.hasBeenActive) {
+        return null;
+      }
       this.context = new view.AudioContext();
       this.out = this.context.createGain();
       this.out.gain.value = 0.8;
       this.out.connect(this.context.destination);
     }
-    // Before the visitor has clicked or typed, the browser keeps the context silent; sounds
-    // asked for then are dropped rather than all played at once later.
-    if (this.context.state === 'suspended') void this.context.resume();
-    return this.context.state === 'running' ? this.context : null;
+    return this.context;
   }
 
   /** One tone with a short attack and a quick fall, gliding from one pitch to another. */
@@ -136,7 +155,7 @@ export class Sound {
   private whoosh(at: number): void {
     const ctx = this.context!;
     if (!this.noise) {
-      this.noise = ctx.createBuffer(1, ctx.sampleRate * 0.6, ctx.sampleRate);
+      this.noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.6), ctx.sampleRate);
       const data = this.noise.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     }

@@ -25,9 +25,10 @@ export class Screen {
     const token = ++this.token;
     this.root.dataset['screen'] = way;
     this.sound.play('screen');
-    transition.finished.finally(() => {
+    const clear = () => {
       if (token === this.token) delete this.root.dataset['screen'];
-    });
+    };
+    transition.finished.then(clear, clear);
   }
 
   /**
@@ -36,8 +37,13 @@ export class Screen {
    * this one transition, so they never clash with anything else on either page.
    */
   morph(transition: ViewTransition, project: string): void {
-    const tile = this.root.querySelector(`a[data-project="${CSS.escape(project)}"]`);
+    const tile = this.root.querySelector<HTMLElement>(`a[data-project="${CSS.escape(project)}"]`);
     if (!tile) return;
+    // Only morph from a card that is actually on screen (not e.g. via Ctrl+K from the hero).
+    const box = tile.getBoundingClientRect();
+    const view = this.root.ownerDocument.defaultView;
+    if (!view || box.bottom <= 0 || box.top >= view.innerHeight) return;
+
     const named: HTMLElement[] = [];
     const name = (el: HTMLElement | null, part: string) => {
       if (!el) return;
@@ -47,15 +53,21 @@ export class Screen {
     for (const part of MORPH) name(tile.querySelector(`[data-morph="${part}"]`), part);
     if (!named.length) return;
 
+    let done = false;
     const clear = () => named.forEach((el) => el.style.removeProperty('view-transition-name'));
+    const finish = () => {
+      done = true;
+      clear();
+    };
     // the old page has been captured: its tile lets go of the names, the new header takes them
     transition.updateCallbackDone.then(() => {
+      if (done) return;
       clear();
       named.length = 0;
       for (const part of MORPH) {
         name(this.root.querySelector<HTMLElement>(`[data-morph-target="${part}"]`), part);
       }
-    }, clear);
-    transition.finished.finally(clear);
+    }, finish);
+    transition.finished.then(finish, finish);
   }
 }

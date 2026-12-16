@@ -1,6 +1,8 @@
 <section class="sec legal">
   <div class="container-xxl">
-    <a class="back lb" [routerLink]="i18n.home()">‹ {{ i18n.t().nfBack }}</a>
+    <a class="back lb link-line" [routerLink]="i18n.home()"
+      >‹ {{ i18n.t().nfBack }} <kbd aria-hidden="true">Esc</kbd></a
+    >
     <span class="shead lb d-flex">snake.tech // {{ doc().title }}</span>
     <h1>{{ doc().title }}</h1>
 

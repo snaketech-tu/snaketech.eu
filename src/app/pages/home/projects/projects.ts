@@ -114,19 +114,37 @@ export class Projects {
     // The frame follows the selection. It appears without gliding, then glides from tile to
     // tile; when the grid changes size (window, language), it is placed again.
     let shown = false;
+    let glideFrame = 0;
+    const cancelGlide = () => {
+      if (glideFrame) {
+        cancelAnimationFrame(glideFrame);
+        glideFrame = 0;
+      }
+    };
     afterRenderEffect(() => {
       const aim = this.aim();
+      cancelGlide();
       if (aim === null) {
         shown = false;
+        this.glide.set(false);
         return;
       }
       this.glide.set(shown);
       this.place(aim);
-      if (!shown) requestAnimationFrame(() => this.glide.set(true));
+      if (!shown) {
+        // Wait two frames so the initial placement paints before transitions turn on.
+        glideFrame = requestAnimationFrame(() => {
+          glideFrame = requestAnimationFrame(() => {
+            glideFrame = 0;
+            if (this.aim() !== null) this.glide.set(true);
+          });
+        });
+      }
       shown = true;
     });
 
     const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(cancelGlide);
     afterNextRender(() => {
       const resized = new ResizeObserver(() => {
         const aim = this.aim();

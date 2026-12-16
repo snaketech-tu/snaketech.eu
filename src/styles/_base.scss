@@ -1,3 +1,11 @@
+// Registered custom property for card borders so --edge transitions smoothly across both
+// the box border and the chamfered corner's diagonal gradient.
+@property --edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 // Page-wide rules and the small set of shared building blocks.
 
 [hidden] {
@@ -405,13 +413,23 @@ html[data-screen] .wipe {
   display: block;
   position: fixed;
   top: 0;
+  bottom: 0;
   left: 0;
   z-index: 40;
   width: 96px;
-  height: 100vh;
   pointer-events: none;
   background: linear-gradient(90deg, var(--azure), var(--azure-hi) 70%, #fff);
   view-transition-name: wipe;
+  // The bar itself rests just off the left edge. data-screen is set before the old screen is
+  // captured and stays until the transition finishes, so a bar at left: 0 would sit visibly
+  // on screen while the new route loads (noticeable on phones). Keeping it just outside the
+  // viewport avoids any flash while staying within mobile GPU raster bounds; the keyframes
+  // below position the captured snapshot during the sweep.
+  translate: -150% 0;
+}
+
+html[data-screen='back'] .wipe {
+  background: linear-gradient(270deg, var(--azure), var(--azure-hi) 70%, #fff);
 }
 
 html[data-screen] {
@@ -444,6 +462,14 @@ html[data-screen] {
   &::view-transition-group(morph-name) {
     animation-duration: var(--screen-time);
     animation-timing-function: var(--screen-ease);
+  }
+
+  // keep the flying name's letter proportions instead of stretching to the box
+  &::view-transition-old(morph-name),
+  &::view-transition-new(morph-name) {
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
   }
 }
 

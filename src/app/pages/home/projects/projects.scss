@@ -1,11 +1,3 @@
-// The card edge as a registered property, so its colour can flash and fade (a plain custom
-// property would switch at once).
-@property --edge {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: transparent;
-}
-
 .proj {
   background: linear-gradient(180deg, var(--bg2), var(--bg));
 }
@@ -289,7 +281,7 @@ h2 {
       transform: translateX(10px);
     }
 
-    .glint {
+    .glint::after {
       animation: glint 0.7s cubic-bezier(0.3, 0.6, 0.3, 1);
     }
   }
@@ -376,6 +368,7 @@ h2 {
 .name {
   grid-area: name;
   align-self: end;
+  justify-self: start;
   font: 700 clamp(21px, 2vw, 26px) / 1.15 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--fg-strong);
@@ -441,19 +434,28 @@ h2 {
   }
 }
 
-// a band of light that sweeps across the card when it lands and when it is selected
+// A band of light that sweeps across the card on arrival (.glint) and on selection
+// (.glint::after). Keeping them on separate layers prevents the cascade rule from blocking
+// hover/focus sweeps or replaying on leave.
 .glint {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    color-mix(in srgb, var(--azure-hi) 16%, transparent) 50%,
-    transparent 62%
-  );
-  translate: -100% 0;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 38%,
+      color-mix(in srgb, var(--azure-hi) 16%, transparent) 50%,
+      transparent 62%
+    );
+    translate: -100% 0;
+  }
 }
 
 @keyframes glint {
@@ -474,7 +476,21 @@ h2 {
 .aimed .pcard {
   --edge: var(--azure);
 
-  .glint {
+  &::before {
+    width: 4px;
+    height: calc(100% - 36px);
+  }
+
+  .arrow {
+    color: var(--azure-hi);
+    transform: translate(2px, -2px);
+  }
+
+  .wm {
+    transform: translateX(10px);
+  }
+
+  .glint::after {
     animation: glint 0.7s cubic-bezier(0.3, 0.6, 0.3, 1);
   }
 }
@@ -494,7 +510,7 @@ h2 {
       backwards;
   }
 
-  .glint {
+  .glint::before {
     animation: glint 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) calc(420ms + var(--i, 0) * 75ms) backwards;
   }
 }

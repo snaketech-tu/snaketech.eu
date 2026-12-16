@@ -65,7 +65,8 @@ export class About {
   }
 
   /** Hovering the tech list powers the cloud up, like a menu entry lighting up its preview. */
-  protected setCharge(on: boolean): void {
+  protected setCharge(event: PointerEvent, on: boolean): void {
+    if (event.pointerType === 'touch') return;
     this.charge = on ? 1 : 0;
   }
 
