@@ -193,7 +193,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     name: SITE.name,
     alternateName: [SITE.brand, SITE.githubUser],
     url: `${SITE.url}/`,
-    logo: absolute('icon-512.png'),
+    logo: absolute('pwa-512x512.png'),
     email: SITE.email,
     description: shorten(t.metaDescription),
     sameAs: [SITE.github, SITE.kofi],
