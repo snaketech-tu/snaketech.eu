@@ -51,26 +51,22 @@
           <dd>{{ i18n.t().kFocusV }}</dd>
           <dt class="lb">{{ i18n.t().kBased }}</dt>
           <dd>{{ i18n.t().kBasedV }}</dd>
-          <dt class="lb">{{ i18n.t().kPetK }}</dt>
-          <dd>{{ i18n.t().kPetV }}</dd>
+          <dt class="lb">{{ i18n.t().kHosting }}</dt>
+          <dd>{{ i18n.t().kHostingV }}</dd>
         </dl>
 
-        <h3 class="lb">{{ i18n.t().stackTitle }}</h3>
+        <h3 class="lb">{{ i18n.t().principlesTitle }}</h3>
         <ul
           class="techs"
           (pointerenter)="setCharge($event, true)"
           (pointerleave)="setCharge($event, false)"
         >
-          @for (tech of techs; track tech.name) {
+          @for (item of i18n.t().principles; track item.name) {
             <li>
-              <b>{{ tech.name }}</b>
-              <span>{{ tech.projects }}</span>
+              <b>{{ item.name }}</b>
+              <span>{{ item.detail }}</span>
             </li>
           }
-          <li class="job">
-            <b class="lb">{{ i18n.t().dayJobStack }}</b>
-            <span>{{ dayJob }}</span>
-          </li>
         </ul>
       </div>
     </div>

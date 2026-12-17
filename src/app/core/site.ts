@@ -5,7 +5,6 @@ export const SITE = {
   name: 'SnakeTech',
   /** Public address of the site, used for canonical links and share previews. */
   url: 'https://snaketech.eu',
-  role: 'Senior Software Engineer',
   github: 'https://github.com/snaketech-tu',
   githubUser: 'snaketech-tu',
   /** Discord user name. Discord has no public profile links, so the site offers to copy it. */

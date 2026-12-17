@@ -94,7 +94,6 @@ svg.bg{position:absolute;inset:0}
 .wm{font:900 90px/1 'Wordmark';letter-spacing:-.03em;white-space:nowrap;color:var(--fg)}
 .wm i{font-style:normal;color:var(--az)}
 .lb{font:600 17px/1 'Saira Condensed';letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.lb b{display:inline-block;width:44px;height:2px;background:var(--az);vertical-align:middle;margin:0 16px}
 .tiny{position:absolute;left:44px;top:40px;font:600 12px/1 'Saira Condensed';letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:.85}
 .logo{display:block}
 .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding-top:6px}
@@ -155,11 +154,11 @@ const homeCard = () =>
   <rect x="42" y="430" width="92" height="46" fill="url(#hatch)" opacity=".8"/>
   ${cross(560, 72)}${cross(1160, 424)}${cross(250, 560)}${corner}
 </svg>
-<div class="tiny">${host} // Portfolio</div>
+<div class="tiny">${host} // Software</div>
 <div class="centre">
   ${logo(136)}
   <div class="wm">snake<i>.</i>tech</div>
-  <div class="lb">${escape(SITE.role)}<b></b>Spring · Kubernetes · Docker</div>
+  <div class="lb">${escape(TEXTS.en.kickerRight)}</div>
 </div>`,
   );
 
@@ -173,7 +172,8 @@ const unbroken = (text) => escape(text).replaceAll('-', '\u2011');
 function projectCard(project, lang) {
   const t = TEXTS[lang];
   const shot = project.gallery?.[0];
-  const facts = project.stack ?? [t.status[project.status], t.context[project.context]];
+  const facts =
+    project.stack ?? (project.webApp ? ['Web App', 'SaaS', 'EU Hosted'] : [t.status[project.status]]);
   const icon = (size, radius) =>
     `<img src="${file(`public/${project.icon}`)}" width="${size}" height="${size}" style="display:block;border-radius:${radius}px">`;
   return page(

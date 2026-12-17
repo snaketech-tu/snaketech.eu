@@ -33,8 +33,8 @@ const FAQ: Record<string, readonly Question[]> = {
     {
       q: { de: 'Kostet Chronos etwas?', en: 'Does Chronos cost anything?' },
       a: {
-        de: 'Nein. Deine Seite, das Board, der Timer, die Anfrageformulare und die Zahlungsanfragen sind kostenlos.',
-        en: 'No. Your page, the board, the timer, request forms and payment requests are free to use.',
+        de: 'Der Einstieg ist kostenlos: Deine Auftragsseite, das Board, der Timer, Anfrageformulare und Zahlungsanfragen sind kostenlos nutzbar.',
+        en: 'Getting started is free: your commission page, the board, the timer, request forms and payment requests are included in the free plan.',
       },
     },
     {
@@ -542,12 +542,7 @@ function fromFacts(p: Project): Question[] {
           en: `Yes. The code is on GitHub: ${address(p.repo)}.`,
           de: `Ja. Der Code liegt auf GitHub: ${address(p.repo)}.`,
         }
-      : p.context === 'work'
-        ? {
-            en: 'No. The code belongs to my employer and stays private.',
-            de: 'Nein. Der Code gehört meinem Arbeitgeber und bleibt privat.',
-          }
-        : { en: 'No, the code is private.', de: 'Nein, der Code ist privat.' },
+      : { en: 'No, the code is private.', de: 'Nein, der Code ist privat.' },
   });
   if (p.stack?.length) {
     questions.push({
@@ -557,16 +552,10 @@ function fromFacts(p: Project): Question[] {
   }
   questions.push({
     q: { en: `Who builds ${p.name}?`, de: `Wer baut ${p.name}?` },
-    a:
-      p.context === 'work'
-        ? {
-            en: 'I work on it in my day job as a software engineer.',
-            de: 'Ich arbeite daran in meinem Job als Softwareentwickler.',
-          }
-        : {
-            en: 'I build it on my own, in my free time.',
-            de: 'Ich baue es allein, in meiner Freizeit.',
-          },
+    a: {
+      en: 'Built and maintained independently by snake.tech.',
+      de: 'Unabhängig entwickelt und gepflegt von snake.tech.',
+    },
   });
   return questions;
 }

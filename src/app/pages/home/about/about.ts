@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { I18n } from '../../../core/i18n';
 import { animate, fitCanvas, onWindow } from '../../../core/motion';
-import { PROJECTS } from '../../../core/projects';
 import { SITE } from '../../../core/site';
 import { AZURE_RGB } from '../../../core/theme';
 
@@ -21,28 +20,7 @@ interface Particle {
   s: number;
 }
 
-/** What the day job runs on; it has no project entry of its own. */
-const DAY_JOB = ['Spring Framework', 'Kubernetes', 'Docker'];
-
-/**
- * Every technology of the projects, with the projects that use it. Technologies used by
- * exactly the same projects share a row ("C++ · NVAPI · ADLX"), so the list stays short.
- */
-function techStack(): { name: string; projects: string }[] {
-  const byTech = new Map<string, string[]>();
-  for (const project of PROJECTS)
-    for (const tech of project.stack ?? [])
-      byTech.set(tech, [...(byTech.get(tech) ?? []), project.name]);
-
-  const byProjects = new Map<string, string[]>();
-  for (const [tech, projects] of byTech) {
-    const key = projects.join(' · ');
-    byProjects.set(key, [...(byProjects.get(key) ?? []), tech]);
-  }
-  return [...byProjects].map(([projects, techs]) => ({ name: techs.join(' · '), projects }));
-}
-
-/** About: a black section with a slowly turning particle cloud, a short bio and the tech stack. */
+/** Studio overview: a black section with a slowly turning particle cloud, studio pitch and principles. */
 @Component({
   selector: 'app-about',
   templateUrl: './about.html',
@@ -51,20 +29,17 @@ function techStack(): { name: string; projects: string }[] {
 export class About {
   protected readonly i18n = inject(I18n);
   protected readonly site = SITE;
-  /** Technologies taken from the projects, no invented scores. */
-  protected readonly techs = techStack();
-  protected readonly dayJob = DAY_JOB.join(' · ');
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('orb');
   private readonly destroyRef = inject(DestroyRef);
-  /** 1 while the pointer is on the tech list, 0 otherwise: the cloud eases towards it. */
+  /** 1 while the pointer is on the principles list, 0 otherwise: the cloud eases towards it. */
   private charge = 0;
 
   constructor() {
     afterNextRender(() => this.startCloud());
   }
 
-  /** Hovering the tech list powers the cloud up, like a menu entry lighting up its preview. */
+  /** Hovering the principles list powers the cloud up, like a menu entry lighting up its preview. */
   protected setCharge(event: PointerEvent, on: boolean): void {
     if (event.pointerType === 'touch') return;
     this.charge = on ? 1 : 0;

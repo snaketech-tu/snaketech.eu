@@ -13,7 +13,7 @@ const slugs = [...source.matchAll(/repo:\s*'https:\/\/github\.com\/([^'/]+\/[^'/
 );
 const stats = JSON.parse(await readFile(statsFile, 'utf8'));
 
-const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-build' };
+const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'snaketech-build' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 async function get(path) {

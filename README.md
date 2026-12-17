@@ -1,6 +1,6 @@
 # snaketech.eu
 
-Portfolio website of **snake.tech**, served by GitHub Pages at [snaketech.eu](https://snaketech.eu).
+Website of **snake.tech**, served by GitHub Pages at [snaketech.eu](https://snaketech.eu).
 
 Built with [Angular](https://angular.dev) and [Bootstrap](https://getbootstrap.com). Both languages are prerendered to static HTML at build time: English at `/`, German at `/de`. The paths are English in both languages, for example `/projects/kubri` and `/de/projects/kubri`. Former addresses (`/en/…` from when English was the second language, and the German words `/projekte/…`, `/impressum`, `/datenschutz`) redirect to the current ones.
 
@@ -37,7 +37,7 @@ The accent colour is set twice: `$primary` in `src/styles/_bootstrap.scss` for C
 
 ## Add a project
 
-Add one entry to the list in `src/app/core/projects.ts`. Needed are `id`, `name`, `status`, `context`, `tagline` and `description`; everything else is optional. Pictures (icon, screenshots) go into `public/projects/<id>/`.
+Add one entry to the list in `src/app/core/projects.ts`. Needed are `id`, `name`, `status`, `kind`, `tagline` and `description`; everything else is optional. Pictures (icon, screenshots) go into `public/projects/<id>/`.
 
 Everything else follows from that entry:
 
@@ -68,7 +68,7 @@ To rename a project, change its `id` and list the old one in `formerIds`. The ol
 
 The site is meant to feel like the menu of a game. What does that, and where:
 
-- **Project cards** slide in one after the other the first time the section comes into view, each lit up along its edge as it lands; a card's place in the cascade is its `--i`. The card under the mouse or keyboard is locked on by a frame that jumps from card to card, the others dim, the counter above the grid shows its number and the big word in the background changes to its name (`src/app/pages/home/projects/`).
+- **Project cards** slide in one after the other the first time the section comes into view, each lit up along its edge as it lands; a card's place in the cascade is its `--i`. The card under the mouse or keyboard is locked on by a frame that jumps from card to card, the counter above the grid shows its number and the big word in the background changes to its name (`src/app/pages/home/projects/`).
 - **Changing screens**: a slanted azure bar sweeps across and uncovers the new screen, left to right going deeper (home → project) and right to left going back. On the way into a project, its icon and name fly from the card into the page header. `src/app/core/screen.ts` starts both, `src/styles/_base.scss` has their styles. The first visit of a section also unscrambles its small label (`src/app/core/decode.ts`).
 - **Start screen**: the hero builds up piece by piece when the site opens, and a light drop runs down the Scroll line. A project page builds up the same way, header first and picture last.
 - **Keys** (`src/app/core/keys.ts`): `1`–`4` jump to the sections, `Esc` goes back from a project page, the arrow keys move through the project cards (and `Home`/`End` to the first and last) and `Enter` opens one. Small keycaps next to the things they do show the keys to anyone with a mouse.

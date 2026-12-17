@@ -55,7 +55,7 @@
   }
 }
 
-// ---- tech stack: technologies with the projects that use them ----
+// ---- studio principles ----
 h3 {
   color: var(--azure-hi);
   margin: 28px 0 8px;
@@ -65,19 +65,19 @@ h3 {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 520px;
+  max-width: 560px;
 
   li {
     display: flex;
     align-items: baseline;
     gap: 6px 14px;
-    padding: 6px 0;
+    padding: 8px 0;
     border-bottom: 1px solid var(--line2);
   }
 
   b {
     flex: none;
-    min-width: 10em;
+    min-width: 11em;
     font-weight: 600;
   }
 
@@ -102,12 +102,6 @@ h3 {
   span {
     color: var(--muted);
     font-size: 14px;
-  }
-
-  // the day job closes the list: its label in azure, its stack beside it
-  .job b {
-    color: var(--azure-hi);
-    font-size: 12px;
   }
 }
 

@@ -182,6 +182,27 @@ h2 {
   }
 }
 
+// ---- project groups: Products, Games, Open-Source Tools ----
+.group + .group {
+  margin-top: 28px;
+}
+
+.glabel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+  font-size: 11px;
+  color: var(--muted);
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line2);
+  }
+}
+
 // ---- the grid: one column on phones, two from tablets up ----
 .cards {
   list-style: none;
@@ -198,7 +219,7 @@ h2 {
   @media (min-width: 768px) {
     grid-template-columns: 1fr 1fr;
 
-    // an odd last tile runs across both columns instead of leaving a hole
+    > li.span-all,
     > li:last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
@@ -468,11 +489,6 @@ h2 {
   }
 }
 
-// while a tile is selected, the others step back
-.cards.aiming > li:not(.aimed) .pcard {
-  opacity: 0.55;
-}
-
 .aimed .pcard {
   --edge: var(--azure);
 
@@ -546,10 +562,69 @@ h2 {
   }
 }
 
-// the GitHub tile: same shape, a dashed outline
+// ---- featured product card: full width with a live screenshot preview ----
+.preview {
+  grid-area: preview;
+  display: block;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0b0c0f;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 34px -20px var(--shadow);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: left top;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+.pcard.featured {
+  grid-template-rows: auto auto auto auto auto;
+  grid-template-areas:
+    'slot meta meta'
+    'icon name name'
+    'icon desc desc'
+    'preview preview preview'
+    '. chips arrow';
+
+  .desc {
+    max-width: 54ch;
+  }
+
+  &:hover .preview img,
+  .aimed & .preview img {
+    transform: scale(1.03);
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(300px, 40%) auto;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      'slot meta meta meta'
+      'icon name preview .'
+      'icon desc preview .'
+      '. chips preview arrow';
+    column-gap: 22px;
+    padding: 18px 24px 20px 28px;
+
+    .preview {
+      margin-top: 6px;
+      align-self: center;
+    }
+  }
+}
+
+// the GitHub tile: same shape, a dashed outline, compact full-width footer card
 .more {
   border-style: dashed;
   background: var(--soft);
+  min-height: 124px;
 }
 
 @media (max-width: 991.98px) {

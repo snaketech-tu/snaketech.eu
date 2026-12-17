@@ -3,7 +3,6 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { I18n } from './i18n';
 import { prefersReducedMotion } from './motion';
-import { Screen } from './screen';
 
 export const SECTIONS = ['home', 'projects', 'about', 'contact'] as const;
 export type SectionId = (typeof SECTIONS)[number];
@@ -15,7 +14,6 @@ export class Nav {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
-  private readonly screen = inject(Screen);
 
   /** The home section in view. */
   readonly section = signal<SectionId>('home');
@@ -39,19 +37,10 @@ export class Nav {
       void this.router.navigate([this.i18n.home()], { fragment: id });
       return;
     }
-    const still = prefersReducedMotion();
-    if (still || this.section() === id || !('startViewTransition' in this.doc)) {
-      target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-      return;
-    }
-    // The next screen comes in behind a sweeping bar: from the left for a section further
-    // down, from the right for one further up (see Screen).
-    const way = SECTIONS.indexOf(id) > SECTIONS.indexOf(this.section()) ? 'on' : 'back';
-    const transition = this.doc.startViewTransition(() => {
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
-      this.section.set(id);
+    target.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
     });
-    this.screen.change(transition, way);
   }
 
   /** Called by the scroll spy. Keeps the #hash in step without adding history entries. */

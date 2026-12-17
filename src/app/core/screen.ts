@@ -11,7 +11,7 @@ const MORPH = ['icon', 'name'] as const;
 /**
  * Screen changes, as a game menu makes them: a slanted azure bar sweeps across and the new
  * screen comes in behind it, left to right going on, right to left going back.
- * Used for page changes (router) and jumps between home sections (Nav.go); the picture
+ * Used for page changes (router); the picture
  * viewer has its own transitions. The styles are in _base.scss, under "screen change".
  */
 @Injectable({ providedIn: 'root' })

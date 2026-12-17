@@ -44,7 +44,7 @@ const KNOWS_ABOUT = [
   'C++',
 ];
 
-const PERSON_ID = `${SITE.url}/#person`;
+const ORG_ID = `${SITE.url}/#organization`;
 const WEBSITE_ID = `${SITE.url}/#website`;
 
 /**
@@ -167,8 +167,8 @@ export class Seo {
 }
 
 /**
- * The page described with schema.org terms: the website and its owner on every page, the
- * profile on the home page, and the software plus a breadcrumb trail on a project page.
+ * The page described with schema.org terms: the website and its publisher on every page,
+ * and the software plus a breadcrumb trail on a project page.
  */
 function graph({ title, description, lang, page, project }: PageMeta): object[] {
   const t = TEXTS[lang];
@@ -184,33 +184,32 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     alternateName: [SITE.name, new URL(SITE.url).host],
     description: shorten(t.metaDescription),
     inLanguage: ['en', 'de'],
-    publisher: { '@id': PERSON_ID },
+    publisher: { '@id': ORG_ID },
   };
-  const person = {
-    '@type': 'Person',
-    '@id': PERSON_ID,
+  const organization = {
+    '@type': 'Organization',
+    '@id': ORG_ID,
     // the brand, not the legal name: that appears only in the Impressum and privacy policy
     name: SITE.name,
     alternateName: [SITE.brand, SITE.githubUser],
     url: `${SITE.url}/`,
-    image: absolute('icon-512.png'),
-    jobTitle: SITE.role,
+    logo: absolute('icon-512.png'),
     email: SITE.email,
     description: shorten(t.metaDescription),
     sameAs: [SITE.github, SITE.kofi],
     knowsAbout: KNOWS_ABOUT,
   };
   const webPage = {
-    '@type': page.kind === 'home' ? 'ProfilePage' : 'WebPage',
+    '@type': 'WebPage',
     '@id': `${url}#page`,
     url,
     name: title,
     description,
     inLanguage: lang,
     isPartOf: { '@id': WEBSITE_ID },
-    ...(page.kind === 'home' ? { mainEntity: { '@id': PERSON_ID } } : {}),
+    ...(page.kind === 'home' ? { mainEntity: { '@id': ORG_ID } } : {}),
   };
-  if (page.kind !== 'project' || !project) return [website, person, webPage];
+  if (page.kind !== 'project' || !project) return [website, organization, webPage];
 
   const picture = project.gallery?.[0] ?? (project.icon ? { src: project.icon } : undefined);
   const stats = statsFor(project.repo);
@@ -226,7 +225,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
     url: project.website ?? url,
     mainEntityOfPage: { '@id': `${url}#page` },
     inLanguage: lang,
-    author: { '@id': PERSON_ID },
+    author: { '@id': ORG_ID },
     ...(picture ? { image: absolute(picture.src) } : {}),
     ...(project.stack ? { keywords: project.stack.join(', ') } : {}),
     ...(project.repo ? { codeRepository: project.repo, sameAs: [project.repo] } : {}),
@@ -245,7 +244,7 @@ function graph({ title, description, lang, page, project }: PageMeta): object[] 
   };
   return [
     website,
-    person,
+    organization,
     {
       ...webPage,
       mainEntity: { '@id': `${url}#project` },

@@ -1,7 +1,7 @@
 {
   "name": "snake.tech",
   "short_name": "snake.tech",
-  "description": "Portfolio of snake.tech, senior software engineer.",
+  "description": "Independent software, desktop apps, developer tools and web services by snake.tech.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",

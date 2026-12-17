@@ -3,8 +3,8 @@ import { Lang } from './texts';
 /** open: public with code link. locked: code is private. soon: still in progress. */
 export type ProjectStatus = 'open' | 'locked' | 'soon';
 
-/** work: built in the day job. side: built in free time. */
-export type ProjectContext = 'work' | 'side';
+/** product: commercial/SaaS web apps. game: indie games. tool: open-source tools & libraries. */
+export type ProjectKind = 'product' | 'game' | 'tool';
 
 /** Animated art behind the screenshot; the only visual while a project has no screenshot. */
 export type KeyArt = 'rings' | 'bars' | 'cubes' | 'wave' | 'nodes' | 'logs';
@@ -35,7 +35,7 @@ export interface Project {
   /** Animated art behind the screenshot, see KeyArt. */
   art: KeyArt;
   status: ProjectStatus;
-  context: ProjectContext;
+  kind: ProjectKind;
   /**
    * What it is in a few words. Shown in the browser title and in search results, which show
    * about 60 characters: name and tagline together should stay below that (the build checks).
@@ -81,7 +81,7 @@ function shot(
 }
 
 /**
- * A project as it is written down below. Only id, name, status, context, tagline and
+ * A project as it is written down below. Only id, name, status, kind, tagline and
  * description are needed; everything else is optional, and `ghost` and `art` are filled in.
  */
 type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghost' | 'art'>>;
@@ -100,13 +100,86 @@ type ProjectEntry = Omit<Project, 'ghost' | 'art'> & Partial<Pick<Project, 'ghos
  */
 const ENTRIES: readonly ProjectEntry[] = [
   {
+    id: 'chronos',
+    icon: 'projects/chronos/icon.svg',
+    name: 'Chronos',
+    ghost: 'CHRONOS',
+    art: 'rings',
+    status: 'locked',
+    kind: 'product',
+    website: 'https://chronosapp.eu',
+    webApp: true,
+    tagline: {
+      de: 'Auftragsverwaltung für Künstler und Freelancer',
+      en: 'Commission management for artists and freelancers',
+    },
+    description: {
+      de: 'Für Künstler, die Aufträge annehmen, und alle Freelancer mit Kunden. Eine Seite, auf der Kunden anfragen, den Fortschritt verfolgen und direkt bezahlen. Dahinter halten Board und Timer jedes Werk und jede Stunde in Ordnung.',
+      en: 'For artists who take commissions and every freelancer with clients. One page where clients request, follow the progress and pay directly. Behind it, a board and a timer keep every piece and every hour in order.',
+    },
+    about: {
+      de: [
+        'Chronos hält Tickets, Zeit und Kunden zusammen. Board, Kalender und Zeitliste sind drei Ansichten derselben Arbeit: Eine Änderung in einer Ansicht zeigt sich sofort in den anderen.',
+        'Wer Aufträge annimmt, bekommt eine eigene Seite. Dort fragen Kunden an, sehen den Stand ihrer Arbeit und bezahlen direkt, ohne Gebühren.',
+      ],
+      en: [
+        'Chronos keeps tickets, time and clients together. The board, the calendar and the time list are three views of the same work, so a change in one shows in the others.',
+        'If you take commissions, you get your own page. Clients send requests there, see where their work is and pay you directly, with no fees.',
+      ],
+    },
+    features: {
+      de: [
+        'Anfrageformular: Kunden beschreiben ihre Idee, wählen eine Leistung und hängen Referenzen an. Jede Anfrage landet als Ticket auf dem Board.',
+        'Leistungen und Preise, dazu die Anzeige, ob Aufträge offen sind und wie viele Plätze frei sind.',
+        'Angebote und Zahlungsanfragen mit den eigenen PayPal- oder Bankdaten. Das Geld geht direkt an dich.',
+        'Timer: Start drücken und arbeiten. Danach zeigt Chronos, was gespeichert wurde und wie sich der Tag summiert.',
+        'Eine Seite nur zum Lesen, auf der Kunden den Fortschritt sehen, ohne nachfragen zu müssen.',
+        'In 17 Sprachen verfügbar.',
+      ],
+      en: [
+        'Request form: clients describe their idea, pick a service and add references. Each request lands on the board as a ticket.',
+        'Services and prices, plus whether commissions are open and how many slots are free.',
+        'Quotes and payment requests with your own PayPal or bank details. The money goes straight to you.',
+        'Timer: press play and work. Afterwards Chronos shows what was saved and how the day adds up.',
+        'A read-only page where clients see the progress without having to ask.',
+        'Available in 17 languages.',
+      ],
+    },
+    gallery: [
+      shot(
+        'chronos/landing',
+        1440,
+        1080,
+        true,
+        'Startseite von Chronos mit einer Beispielseite für Auftragsanfragen und einem Board',
+        'The Chronos landing page with an example commission page and board',
+      ),
+      shot(
+        'chronos/board',
+        1440,
+        1080,
+        true,
+        'Das Board von Chronos mit den Spalten Geplant, In Arbeit und Fertig',
+        'The Chronos board with the columns planned, in progress and done',
+      ),
+      shot(
+        'chronos/features',
+        1440,
+        1080,
+        true,
+        'Funktionsübersicht von Chronos: Board, Timer und Kalender',
+        'The Chronos feature overview: board, timer and calendar',
+      ),
+    ],
+  },
+  {
     id: 'kubri',
     icon: 'projects/kubri/icon.webp',
     name: 'Kubri',
     ghost: 'KUBRI',
     art: 'cubes',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/kubri',
     download: 'https://github.com/snaketech-tu/kubri/releases/latest',
     demo: 'https://snaketech-tu.github.io/kubri/demo/',
@@ -213,7 +286,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     ghost: 'FAKTUR4J',
     art: 'rings',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/faktur4j',
     download: 'https://github.com/snaketech-tu/faktur4j/releases/latest',
     demo: 'https://faktur4j.snaketech.eu/',
@@ -287,7 +360,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     ghost: 'HDRSHOT',
     art: 'bars',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/hdrshot',
     download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
     website: 'https://snaketech-tu.github.io/hdrshot/',
@@ -346,86 +419,13 @@ const ENTRIES: readonly ProjectEntry[] = [
     ],
   },
   {
-    id: 'chronos',
-    icon: 'projects/chronos/icon.svg',
-    name: 'Chronos',
-    ghost: 'CHRONOS',
-    art: 'rings',
-    status: 'locked',
-    context: 'side',
-    website: 'https://chronosapp.eu',
-    webApp: true,
-    tagline: {
-      de: 'Auftragsverwaltung für Künstler und Freelancer',
-      en: 'Commission management for artists and freelancers',
-    },
-    description: {
-      de: 'Für Künstler, die Aufträge annehmen, und alle Freelancer mit Kunden. Eine Seite, auf der Kunden anfragen, den Fortschritt verfolgen und direkt bezahlen. Dahinter halten Board und Timer jedes Werk und jede Stunde in Ordnung.',
-      en: 'For artists who take commissions and every freelancer with clients. One page where clients request, follow the progress and pay directly. Behind it, a board and a timer keep every piece and every hour in order.',
-    },
-    about: {
-      de: [
-        'Chronos hält Tickets, Zeit und Kunden zusammen. Board, Kalender und Zeitliste sind drei Ansichten derselben Arbeit: Eine Änderung in einer Ansicht zeigt sich sofort in den anderen.',
-        'Wer Aufträge annimmt, bekommt eine eigene Seite. Dort fragen Kunden an, sehen den Stand ihrer Arbeit und bezahlen direkt, ohne Gebühren.',
-      ],
-      en: [
-        'Chronos keeps tickets, time and clients together. The board, the calendar and the time list are three views of the same work, so a change in one shows in the others.',
-        'If you take commissions, you get your own page. Clients send requests there, see where their work is and pay you directly, with no fees.',
-      ],
-    },
-    features: {
-      de: [
-        'Anfrageformular: Kunden beschreiben ihre Idee, wählen eine Leistung und hängen Referenzen an. Jede Anfrage landet als Ticket auf dem Board.',
-        'Leistungen und Preise, dazu die Anzeige, ob Aufträge offen sind und wie viele Plätze frei sind.',
-        'Angebote und Zahlungsanfragen mit den eigenen PayPal- oder Bankdaten. Das Geld geht direkt an dich.',
-        'Timer: Start drücken und arbeiten. Danach zeigt Chronos, was gespeichert wurde und wie sich der Tag summiert.',
-        'Eine Seite nur zum Lesen, auf der Kunden den Fortschritt sehen, ohne nachfragen zu müssen.',
-        'In 17 Sprachen verfügbar.',
-      ],
-      en: [
-        'Request form: clients describe their idea, pick a service and add references. Each request lands on the board as a ticket.',
-        'Services and prices, plus whether commissions are open and how many slots are free.',
-        'Quotes and payment requests with your own PayPal or bank details. The money goes straight to you.',
-        'Timer: press play and work. Afterwards Chronos shows what was saved and how the day adds up.',
-        'A read-only page where clients see the progress without having to ask.',
-        'Available in 17 languages.',
-      ],
-    },
-    gallery: [
-      shot(
-        'chronos/landing',
-        1440,
-        1080,
-        true,
-        'Startseite von Chronos mit einer Beispielseite für Auftragsanfragen und einem Board',
-        'The Chronos landing page with an example commission page and board',
-      ),
-      shot(
-        'chronos/board',
-        1440,
-        1080,
-        true,
-        'Das Board von Chronos mit den Spalten Geplant, In Arbeit und Fertig',
-        'The Chronos board with the columns planned, in progress and done',
-      ),
-      shot(
-        'chronos/features',
-        1440,
-        1080,
-        true,
-        'Funktionsübersicht von Chronos: Board, Timer und Kalender',
-        'The Chronos feature overview: board, timer and calendar',
-      ),
-    ],
-  },
-  {
     id: 'immersive-chat',
     icon: 'projects/immersive-chat/icon.svg',
     name: 'Immersive Chat',
     ghost: 'IMMERSIVE',
     art: 'wave',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/immersive-chat',
     download: 'https://github.com/snaketech-tu/immersive-chat/releases/latest',
     stack: ['Rust', 'Tauri'],
@@ -513,7 +513,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     ghost: 'STACKLINE',
     art: 'logs',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/stackline',
     download: 'https://github.com/snaketech-tu/stackline/releases/latest',
     stack: ['Rust', 'Tauri', 'Svelte'],
@@ -561,7 +561,7 @@ const ENTRIES: readonly ProjectEntry[] = [
     ghost: 'DEFLICKER',
     art: 'wave',
     status: 'open',
-    context: 'side',
+    kind: 'tool',
     repo: 'https://github.com/snaketech-tu/vrr-deflicker',
     download: 'https://github.com/snaketech-tu/vrr-deflicker/releases/latest',
     stack: ['C++', 'NVAPI', 'ADLX'],
