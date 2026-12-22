@@ -1,0 +1,634 @@
+@font-face {
+  font-family: Mali;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/mali-latin-500-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: Mali;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/mali-latin-700-normal.woff2) format('woff2');
+}
+
+/* Colours come from the drawings: her teal bow, their hoodies, blush cheeks, plum outlines. */
+:root {
+  color-scheme: light;
+  --sky: #86b0bd;
+  --moon: #a9cfd4;
+  --ink: #4a3444;
+  --paper: #fffaf3;
+  --blush: #f6c3bf;
+  --blush-light: #fbd9d4;
+  --jam: #c93f62;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--ink);
+  font:
+    500 18px/1.45 Mali,
+    'Comic Sans MS',
+    'Chalkboard SE',
+    cursive;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* popping balloons quickly must not zoom */
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus {
+  outline: none;
+}
+button:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+/* ---------- backdrop ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.moon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(118vmin, 1000px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--moon);
+  transform: translate(-50%, -50%);
+}
+.flower {
+  position: absolute;
+  width: clamp(34px, 6vmin, 62px);
+  aspect-ratio: 1;
+  animation: turn 14s ease-in-out infinite alternate;
+}
+.f1 {
+  left: 7%;
+  top: 12%;
+}
+.f2 {
+  right: 9%;
+  top: 8%;
+  width: clamp(26px, 4vmin, 44px);
+  animation-delay: -5s;
+}
+.f3 {
+  left: 11%;
+  bottom: 13%;
+  width: clamp(28px, 4.5vmin, 48px);
+  animation-delay: -9s;
+}
+.f4 {
+  right: 6%;
+  bottom: 20%;
+  animation-delay: -3s;
+}
+.f5 {
+  left: 46%;
+  bottom: 4%;
+  width: clamp(22px, 3.4vmin, 36px);
+  animation-delay: -7s;
+}
+@media (max-height: 600px) {
+  /* no room for it under the password */
+  .f5 {
+    display: none;
+  }
+}
+@keyframes turn {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(30deg) scale(1.08);
+  }
+}
+
+/* ---------- envelope ---------- */
+#envelope {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  top: 54%;
+  width: min(80vw, 62vh, 460px);
+  aspect-ratio: 400 / 270;
+  transform: translate(-50%, -50%);
+  transition: top 0.7s var(--spring);
+}
+#envelope.locked {
+  top: 37%;
+}
+.keyhole {
+  fill: var(--ink);
+  transition: opacity 0.3s;
+}
+#envelope:not(.locked) .keyhole {
+  opacity: 0;
+}
+#envelope svg {
+  overflow: visible;
+}
+.bob {
+  position: absolute;
+  inset: 0;
+  animation: bob 2.6s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+.back,
+.pocket {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.back rect {
+  fill: #d98f92;
+}
+.pocket .side {
+  fill: var(--blush);
+}
+.pocket .front {
+  fill: var(--blush-light);
+}
+.flap path {
+  fill: var(--blush);
+}
+.back rect,
+.pocket path,
+.flap path {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.back {
+  z-index: 1;
+}
+.sheet {
+  position: absolute;
+  z-index: 2;
+  inset: 7% 6% 5%;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+}
+.pocket {
+  z-index: 3;
+}
+.flap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform-origin: 50% 1.7%;
+}
+.flap.behind {
+  z-index: 1;
+}
+.flap.behind path {
+  fill: #e5a3a4;
+}
+.to {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  text-align: center;
+  font-size: clamp(20px, 5.4vmin, 32px);
+  font-weight: 700;
+  line-height: 1;
+}
+.seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 44%;
+  width: 21%;
+  aspect-ratio: 100 / 92;
+  margin-left: -10.5%;
+  color: #e4617c;
+  animation: beat 1.3s ease-in-out infinite;
+}
+@keyframes beat {
+  0%,
+  55%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+}
+.peek {
+  position: absolute;
+  z-index: 0;
+  width: auto;
+  height: 46%;
+  bottom: 95%;
+  animation: peek 5s ease-in-out infinite;
+}
+.peek.left {
+  left: 7%;
+}
+.peek.right {
+  right: 7%;
+  animation-delay: -2.2s;
+}
+@keyframes peek {
+  0%,
+  12%,
+  100% {
+    transform: translateY(94%);
+  }
+  24%,
+  78% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5%) rotate(4deg);
+  }
+}
+.opening .bob,
+.opening .peek,
+.opening .seal {
+  animation: none;
+}
+.opening .peek {
+  transform: translateY(0);
+}
+
+/* ---------- password ---------- */
+#gate {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  top: calc(37% + min(27vw, 20.9vh, 155px) + 26px);
+  width: min(88vw, 380px);
+  translate: -50%;
+  text-align: center;
+}
+#gate label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: clamp(17px, 5.3vw, 20px);
+  white-space: nowrap;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+#password {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 18px;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+}
+#password:focus {
+  outline: 4px solid var(--blush);
+}
+#unlock {
+  padding: 9px 20px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--jam);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+}
+#hint {
+  min-height: 1.45em;
+  margin: 6px 0 0;
+}
+.noscript {
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 12px;
+  text-align: center;
+}
+
+/* ---------- letter ---------- */
+#letter {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  --buddy: clamp(64px, 11.5vmin, 96px);
+  padding: calc(var(--buddy) + 14px) 16px 42px;
+  pointer-events: none;
+}
+.stage {
+  position: relative;
+  width: min(100%, 640px);
+  pointer-events: auto;
+}
+.paper {
+  position: relative;
+  max-height: calc(100vh - var(--buddy) - 66px);
+  max-height: calc(100dvh - var(--buddy) - 66px);
+  display: flex;
+  padding: 16px;
+  font-size: clamp(16px, min(4.5vw, 2.35vh), 22px);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  outline: 3px dashed var(--blush);
+  outline-offset: -15px;
+}
+/* The part that scrolls on small screens; its text fades out towards the edges of the paper. */
+.text {
+  flex: 1;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  padding: clamp(10px, 3vmin, 28px) clamp(6px, 4.5vmin, 38px) 40px;
+  --fade: linear-gradient(transparent, #000 12px calc(100% - 38px), transparent calc(100% - 12px));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.text:focus {
+  outline: none;
+}
+.text:focus-visible {
+  outline: 3px solid var(--ink);
+  border-radius: 14px;
+}
+.text::-webkit-scrollbar {
+  display: none;
+}
+.paper p {
+  margin: 0 0 0.62em;
+  text-wrap: pretty;
+}
+.hey {
+  font-weight: 700;
+  font-size: 1.35em;
+}
+.paper .ps {
+  margin-bottom: 0;
+}
+.paper .bye {
+  text-align: right;
+  font-weight: 700;
+  font-size: 1.35em;
+}
+.say {
+  visibility: hidden;
+  scroll-margin: 60px;
+}
+.say.on {
+  visibility: visible;
+}
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.paper b {
+  font-weight: 700;
+  color: var(--jam);
+}
+
+#next {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  min-width: 168px;
+  padding: 11px 28px 12px;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--jam);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--ink);
+  translate: -50% 50%;
+  transition:
+    transform 0.18s var(--spring),
+    box-shadow 0.18s;
+}
+#next:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+#next:focus-visible {
+  border-radius: 999px;
+}
+
+.perch {
+  position: absolute;
+  z-index: 1;
+  left: 26px;
+  right: 26px;
+  bottom: calc(100% - 7px);
+  height: 0;
+}
+.buddy {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: var(--buddy);
+  transform-origin: 50% 100%;
+  animation: breathe 3.4s ease-in-out infinite;
+}
+#hopHer {
+  animation-duration: 4.6s;
+}
+@keyframes breathe {
+  50% {
+    scale: 1 1.035;
+  }
+}
+.spark {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--buddy) - 14px);
+  width: 24px;
+  height: 22px;
+  margin-left: -12px;
+  color: #e4617c;
+  overflow: visible;
+  opacity: 0;
+}
+
+/* ---------- finale ---------- */
+#wish {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  left: 50%;
+  top: 48%;
+  width: max-content;
+  max-width: 92vw;
+  margin: 0;
+  translate: -50% -50%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(26px, min(8.4vw, 9vh), 60px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+#pictures,
+#air {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#pictures {
+  z-index: 2;
+}
+#air {
+  z-index: 4;
+  pointer-events: none;
+}
+#air.front {
+  z-index: 6;
+}
+.pic {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* drawings with a background get a white rim here; cut-out ones have it in the file */
+.pic.card img {
+  border: 7px solid #fff;
+  border-radius: 22px;
+}
+.sway {
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+.pic .sway {
+  width: 100%;
+  height: 100%;
+}
+@keyframes sway {
+  from {
+    transform: translateY(5px) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(2.5deg);
+  }
+}
+.emoji {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  will-change: transform;
+}
+.balloon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.balloon svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.balloon .skin {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#again {
+  position: fixed;
+  z-index: 7;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 78px;
+  margin-left: -39px;
+  color: #e4617c;
+  transition: transform 0.25s var(--spring);
+}
+#again svg {
+  display: block;
+  overflow: visible;
+}
+#again rect,
+#again path {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+/* only with a mouse: a touch screen would keep the last tapped button in this state */
+@media (hover: hover) {
+  #envelope:hover .seal {
+    animation-duration: 0.7s;
+  }
+  #next:hover:not(:active) {
+    transform: scale(1.06) rotate(-2deg);
+  }
+  #again:hover {
+    transform: scale(1.14) rotate(-5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .peek {
+    transform: none;
+  }
+}

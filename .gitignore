@@ -45,3 +45,6 @@ Thumbs.db
 
 # Lighthouse reports
 .lighthouseci/
+
+# The readable letter and pictures; only the encrypted version (public/muru/letter.bin) is published
+/private
