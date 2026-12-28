@@ -65,6 +65,7 @@
                 <a
                   class="pcard"
                   [class.featured]="isFeatured(entry.project)"
+                  [class.spotlight]="entry.project.spotlight !== undefined"
                   [attr.data-project]="entry.project.id"
                   (keydown)="steer($event)"
                   [routerLink]="i18n.path({ kind: 'project', id: entry.project.id })"
@@ -93,7 +94,7 @@
 
                   <h4 class="name" data-morph="name">{{ entry.project.name }}</h4>
                   <span class="desc">{{
-                    isFeatured(entry.project)
+                    preview(entry.project)
                       ? entry.project.description[i18n.lang()]
                       : entry.project.tagline[i18n.lang()]
                   }}</span>
@@ -104,7 +105,7 @@
                     }
                   </span>
 
-                  @if (isFeatured(entry.project) && entry.project.gallery?.[0]; as shot) {
+                  @if (preview(entry.project); as shot) {
                     <span class="preview" aria-hidden="true">
                       <img
                         [src]="shot.small ?? shot.src"

@@ -62,8 +62,16 @@
           </dl>
 
           <div class="d-flex flex-wrap gap-3 mt-4">
-            @if (p.download; as download) {
-              <a class="btn btn-primary btn-slant" [href]="download" target="_blank" rel="noopener"
+            @if (ownFile(); as file) {
+              <a class="btn btn-primary btn-slant" [href]="file.url"
+                ><span>{{ i18n.t().downloadFor }} {{ file.label }}</span></a
+              >
+            } @else if (p.download) {
+              <a
+                class="btn btn-primary btn-slant"
+                [href]="p.download"
+                target="_blank"
+                rel="noopener"
                 ><span>{{ i18n.t().download }} ↗</span></a
               >
             }
@@ -101,6 +109,23 @@
               >
             }
           </div>
+          @if (files().length) {
+            <div class="files">
+              <span id="files-title">{{ i18n.t().directDownload }}</span>
+              <ul aria-labelledby="files-title">
+                @for (file of files(); track file.url) {
+                  <li>
+                    <a [href]="file.url">{{ file.label }}</a>
+                  </li>
+                }
+                <li>
+                  <a [href]="p.download" target="_blank" rel="noopener"
+                    >{{ i18n.t().allFiles }} ↗</a
+                  >
+                </li>
+              </ul>
+            </div>
+          }
         </div>
 
         <div class="col-lg-6">

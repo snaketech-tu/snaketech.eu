@@ -1,4 +1,5 @@
 import { signal } from '@angular/core';
+import { ReleaseFile, pickFiles } from './release-files';
 import snapshot from './stats.json';
 import { store } from './store';
 
@@ -9,9 +10,11 @@ export interface RepoStats {
   release: string | null;
   /** Downloads of release files, summed over all releases. */
   downloads: number | null;
+  /** The latest release's file for each system, see pickFiles(). */
+  files: ReleaseFile[];
 }
 
-const repos: Record<string, RepoStats> = snapshot.repos;
+const repos = snapshot.repos as Record<string, RepoStats>;
 
 /** Small numbers say little, so they are only shown from these values up. */
 const MIN_STARS = 10;
@@ -29,12 +32,19 @@ export function statsFor(repoUrl: string | undefined): StatFacts | null {
   const stats = slug ? repos[slug] : undefined;
   if (!slug || !stats) return null;
   const facts: StatFacts = {
-    release: liveReleases()[slug] ?? stats.release,
+    release: liveReleases()[slug]?.tag ?? stats.release,
     stars: stats.stars !== null && stats.stars >= MIN_STARS ? stats.stars : null,
     downloads:
       stats.downloads !== null && stats.downloads >= MIN_DOWNLOADS ? stats.downloads : null,
   };
   return facts.release || facts.stars !== null || facts.downloads !== null ? facts : null;
+}
+
+/** Direct links to the files of the latest release; empty when it has none to run. */
+export function filesFor(repoUrl: string | undefined): readonly ReleaseFile[] {
+  const slug = slugOf(repoUrl);
+  if (!slug) return [];
+  return (liveReleases()[slug] ?? repos[slug])?.files ?? [];
 }
 
 /** Downloads of all projects together, rounded down to full hundreds. */
@@ -43,7 +53,7 @@ export function totalDownloads(): number {
   return Math.floor(sum / 100) * 100;
 }
 
-// ---- the version number, live ----
+// ---- the latest release, live ----
 //
 // The numbers above are as old as the last build. A release published since then would be
 // missing, so the visitor's browser asks GitHub for the latest release of the project on
@@ -54,11 +64,16 @@ export function totalDownloads(): number {
 const MAX_AGE = 15 * 60 * 1000;
 const CACHE_KEY = 'releases';
 
-/** What the browser remembers per repository: the tag, and when GitHub was last asked. */
-type ReleaseCache = Record<string, { tag: string | null; at: number }>;
+interface Release {
+  tag: string;
+  files: ReleaseFile[];
+}
 
-/** Release tags that GitHub gave this visitor; they win over the tags of the build. */
-const liveReleases = signal<Record<string, string>>({});
+/** What the browser remembers per repository: the release, and when GitHub was last asked. */
+type ReleaseCache = Record<string, { release?: Release; at: number }>;
+
+/** Releases that GitHub gave this visitor; they win over the ones of the build. */
+const liveReleases = signal<Record<string, Release>>({});
 
 /**
  * Brings the release shown for a repository up to date. Call it in the browser only, once
@@ -74,27 +89,28 @@ export async function refreshRelease(repoUrl: string | undefined): Promise<void>
   const cache = readCache();
   const known = cache[slug];
   if (known && Date.now() - known.at < MAX_AGE) {
-    show(slug, known.tag);
+    show(slug, known.release);
     return;
   }
   // Noted before the answer is in, so a second call does not ask again meanwhile.
-  writeCache({ ...cache, [slug]: { tag: null, at: Date.now() } });
+  writeCache({ ...cache, [slug]: { at: Date.now() } });
 
   try {
     const response = await fetch(`https://api.github.com/repos/${slug}/releases/latest`);
     if (!response.ok) return; // GitHub's hourly limit, most likely: the build's tag stays
-    const tag: unknown = (await response.json()).tag_name;
+    const { tag_name: tag, assets } = await response.json();
     if (typeof tag !== 'string') return;
-    show(slug, tag);
-    writeCache({ ...readCache(), [slug]: { tag, at: Date.now() } });
+    const release = { tag, files: pickFiles(assets ?? []) };
+    show(slug, release);
+    writeCache({ ...readCache(), [slug]: { release, at: Date.now() } });
   } catch {
     // offline, or the request was blocked: the build's tag stays
   }
 }
 
-function show(slug: string, tag: string | null): void {
-  if (tag && liveReleases()[slug] !== tag)
-    liveReleases.update((tags) => ({ ...tags, [slug]: tag }));
+function show(slug: string, release: Release | undefined): void {
+  if (release && liveReleases()[slug]?.tag !== release.tag)
+    liveReleases.update((releases) => ({ ...releases, [slug]: release }));
 }
 
 function slugOf(repoUrl: string | undefined): string | undefined {

@@ -620,6 +620,45 @@ h2 {
   }
 }
 
+// ---- the most-used tools: half width, the preview below the text ----
+.pcard.spotlight {
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas:
+    'slot meta meta'
+    'icon name name'
+    'icon desc desc'
+    'preview preview preview'
+    'chips chips arrow';
+
+  // the middle of the picture: a before/after pair is split there
+  .preview img {
+    object-position: center;
+  }
+
+  &:hover .preview img,
+  .aimed & .preview img {
+    transform: scale(1.03);
+  }
+
+  // narrow cards: the longer text gets the full width instead of a slim column by the icon
+  @media (max-width: 991.98px) {
+    grid-template-areas:
+      'slot meta meta'
+      'icon name name'
+      'desc desc desc'
+      'preview preview preview'
+      'chips chips arrow';
+
+    .name {
+      align-self: center;
+    }
+
+    .desc {
+      margin-top: 12px;
+    }
+  }
+}
+
 // the GitHub tile: same shape, a dashed outline, compact full-width footer card
 .more {
   border-style: dashed;

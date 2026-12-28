@@ -1,8 +1,21 @@
-// Refreshes src/app/core/stats.json with public GitHub numbers (stars, latest release, downloads)
-// for every repository linked in src/app/core/projects.ts. Runs in the deploy workflow before
+// Refreshes src/app/core/stats.json with public GitHub numbers (stars, latest release and its
+// files, downloads) for every repository linked in src/app/core/projects.ts. Runs in the deploy workflow before
 // the build, so the pages carry the numbers themselves. If a request fails, the saved numbers
-// are kept. Only the version number is also asked from the browser (src/app/core/stats.ts).
+// are kept. The latest release is also asked from the browser (src/app/core/stats.ts).
 import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+
+// Which files of a release to link is decided in one place, for this script and the site.
+const bundle = await build({
+  entryPoints: [fileURLToPath(new URL('../src/app/core/release-files.ts', import.meta.url))],
+  format: 'esm',
+  write: false,
+  logLevel: 'silent',
+});
+const { pickFiles } = await import(
+  `data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`
+);
 
 const projectsFile = new URL('../src/app/core/projects.ts', import.meta.url);
 const statsFile = new URL('../src/app/core/stats.json', import.meta.url);
@@ -35,6 +48,7 @@ for (const slug of slugs) {
         (sum, r) => sum + r.assets.reduce((n, a) => n + a.download_count, 0),
         0,
       ),
+      files: pickFiles(latest?.assets ?? []),
     };
     refreshed++;
   } catch (error) {

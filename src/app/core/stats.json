@@ -1,35 +1,116 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-28",
   "repos": {
     "snaketech-tu/hdrshot": {
-      "stars": 1,
-      "release": "v2.5.0",
-      "downloads": 1140
+      "stars": 10,
+      "release": "v2.11.0",
+      "downloads": 2411,
+      "files": [
+        {
+          "system": "windows",
+          "label": "Windows",
+          "url": "https://github.com/snaketech-tu/hdrshot/releases/download/v2.11.0/hdrshot.exe"
+        },
+        {
+          "system": "mac",
+          "label": "macOS",
+          "url": "https://github.com/snaketech-tu/hdrshot/releases/download/v2.11.0/hdrshot-gui-macos.dmg"
+        },
+        {
+          "system": "linux",
+          "label": "Linux",
+          "url": "https://github.com/snaketech-tu/hdrshot/releases/download/v2.11.0/hdrshot-gui-linux-x64.tar.gz"
+        }
+      ]
     },
     "snaketech-tu/kubri": {
-      "stars": 2,
-      "release": "v1.13.2",
-      "downloads": 871
+      "stars": 4,
+      "release": "v1.15.2",
+      "downloads": 1439,
+      "files": [
+        {
+          "system": "windows",
+          "label": "Windows",
+          "url": "https://github.com/snaketech-tu/kubri/releases/download/v1.15.2/Kubri_1.15.2_x64-setup.exe"
+        },
+        {
+          "system": "mac",
+          "label": "macOS (Apple Silicon)",
+          "url": "https://github.com/snaketech-tu/kubri/releases/download/v1.15.2/Kubri_1.15.2_aarch64.dmg"
+        },
+        {
+          "system": "mac",
+          "label": "macOS (Intel)",
+          "url": "https://github.com/snaketech-tu/kubri/releases/download/v1.15.2/Kubri_1.15.2_x64.dmg"
+        },
+        {
+          "system": "linux",
+          "label": "Linux",
+          "url": "https://github.com/snaketech-tu/kubri/releases/download/v1.15.2/Kubri_1.15.2_amd64.AppImage"
+        }
+      ]
     },
     "snaketech-tu/immersive-chat": {
-      "stars": 0,
-      "release": "v0.4.2",
-      "downloads": 146
+      "stars": 1,
+      "release": "v0.10.1",
+      "downloads": 426,
+      "files": [
+        {
+          "system": "windows",
+          "label": "Windows",
+          "url": "https://github.com/snaketech-tu/immersive-chat/releases/download/v0.10.1/Immersive-Chat-Windows-x64-setup.exe"
+        },
+        {
+          "system": "mac",
+          "label": "macOS",
+          "url": "https://github.com/snaketech-tu/immersive-chat/releases/download/v0.10.1/Immersive-Chat-macOS-universal.dmg"
+        },
+        {
+          "system": "linux",
+          "label": "Linux",
+          "url": "https://github.com/snaketech-tu/immersive-chat/releases/download/v0.10.1/Immersive-Chat-Linux-x86_64.AppImage"
+        }
+      ]
     },
     "snaketech-tu/stackline": {
       "stars": 0,
-      "release": "v0.8.0",
-      "downloads": 818
+      "release": "v0.9.1",
+      "downloads": 967,
+      "files": [
+        {
+          "system": "windows",
+          "label": "Windows",
+          "url": "https://github.com/snaketech-tu/stackline/releases/download/v0.9.1/Stackline_0.9.1_x64-setup.exe"
+        },
+        {
+          "system": "mac",
+          "label": "macOS",
+          "url": "https://github.com/snaketech-tu/stackline/releases/download/v0.9.1/Stackline_0.9.1_universal.dmg"
+        },
+        {
+          "system": "linux",
+          "label": "Linux",
+          "url": "https://github.com/snaketech-tu/stackline/releases/download/v0.9.1/Stackline_0.9.1_amd64.AppImage"
+        }
+      ]
     },
     "snaketech-tu/faktur4j": {
       "stars": 0,
-      "release": "v1.1.0",
-      "downloads": 9
+      "release": "v1.3.0",
+      "downloads": 17,
+      "files": []
     },
     "snaketech-tu/vrr-deflicker": {
       "stars": 0,
-      "release": "v1.0.0",
-      "downloads": 2
+      "release": "v1.2.0",
+      "downloads": 12,
+      "files": [
+        {
+          "system": "windows",
+          "label": "Windows",
+          "url": "https://github.com/snaketech-tu/vrr-deflicker/releases/download/v1.2.0/VrrDeflicker.exe"
+        }
+      ]
     }
   }
 }

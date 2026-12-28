@@ -1,13 +1,23 @@
-import { Component, DestroyRef, afterRenderEffect, computed, effect, inject } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  afterNextRender,
+  afterRenderEffect,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { faqFor } from '../../core/faq';
 import { I18n } from '../../core/i18n';
 import { prefersReducedMotion } from '../../core/motion';
 import { Nav } from '../../core/nav';
 import { PROJECTS, findProject, windowRatio, windowTitle } from '../../core/projects';
+import { System } from '../../core/release-files';
 import { Seo } from '../../core/seo';
 import { SITE } from '../../core/site';
-import { refreshRelease, statsFor } from '../../core/stats';
+import { filesFor, refreshRelease, statsFor } from '../../core/stats';
 import { Backdrop } from '../../shared/backdrop';
 import { KeyArtCanvas } from '../../shared/key-art';
 import { Lightbox } from '../../shared/lightbox';
@@ -49,6 +59,14 @@ export class ProjectPage {
       : '',
   );
   protected readonly stats = computed(() => statsFor(this.project()?.repo));
+  protected readonly files = computed(() => filesFor(this.project()?.repo));
+  /** The visitor's system, known once the page runs in the browser. */
+  private readonly system = signal<System | null>(null);
+  /** The one file for the visitor's system; none when they have to choose, as with two for Mac. */
+  protected readonly ownFile = computed(() => {
+    const own = this.files().filter((file) => file.system === this.system());
+    return own.length === 1 ? own[0] : null;
+  });
   protected readonly gallery = computed(() => this.project()?.gallery ?? []);
   protected readonly title = computed(() => {
     const project = this.project();
@@ -61,6 +79,8 @@ export class ProjectPage {
   });
 
   constructor() {
+    afterNextRender(() => this.system.set(visitorSystem()));
+
     // The version number comes with the build; GitHub is asked for a newer one.
     afterRenderEffect(() => void refreshRelease(this.project()?.repo));
 
@@ -118,6 +138,16 @@ export class ProjectPage {
   protected format(value: number): string {
     return new Intl.NumberFormat(this.i18n.lang()).format(value);
   }
+}
+
+/** The desktop system the browser runs on; null on phones, tablets and anything unknown. */
+function visitorSystem(): System | null {
+  const agent = navigator.userAgent;
+  if (/Windows NT/.test(agent)) return 'windows';
+  // an iPad calls itself a Mac, but no Mac has a touch screen
+  if (/Macintosh/.test(agent)) return navigator.maxTouchPoints > 1 ? null : 'mac';
+  if (/Linux/.test(agent) && !/Android/.test(agent)) return 'linux';
+  return null;
 }
 
 function twoDigits(value: number): string {

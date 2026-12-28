@@ -12,7 +12,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n';
 import { Nav } from '../../../core/nav';
-import { PROJECTS, Project, ProjectKind, windowTitle } from '../../../core/projects';
+import { PROJECTS, Project, ProjectKind, Screenshot, windowTitle } from '../../../core/projects';
 import { SITE } from '../../../core/site';
 import { refreshRelease, statsFor } from '../../../core/stats';
 
@@ -47,9 +47,9 @@ const GROUP_ORDER: readonly {
 
 /**
  * Projects: grouped into products, games and open-source tools, with flagship products featured
- * at full width and a screenshot preview. Works like the select screen of a game: tiles slot in
- * one by one, a frame follows the tile under the mouse or keyboard, and the backdrop shows the
- * name of the selected one.
+ * at full width and a screenshot preview, and the most-used tools with a preview at half width.
+ * Works like the select screen of a game: tiles slot in one by one, a frame follows the tile
+ * under the mouse or keyboard, and the backdrop shows the name of the selected one.
  */
 @Component({
   selector: 'app-projects',
@@ -176,6 +176,11 @@ export class Projects {
   /** Products and games with screenshots render as full-width featured cards with a preview. */
   protected isFeatured(project: Project): boolean {
     return project.kind !== 'tool' && !!project.gallery?.length;
+  }
+
+  /** The picture on a card: featured products show their first, spotlight tools the one they name. */
+  protected preview(project: Project): Screenshot | undefined {
+    return project.gallery?.[project.spotlight ?? (this.isFeatured(project) ? 0 : -1)];
   }
 
   /** A tile's number as a game shows a save slot: 01, 02, ... */

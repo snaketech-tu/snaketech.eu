@@ -57,6 +57,36 @@ h1 {
   margin: 20px 0 0;
 }
 
+// ---- the release's file for each system, below the buttons ----
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: var(--text2);
+    text-decoration: underline;
+    text-decoration-color: var(--azure);
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--azure-hi);
+    }
+  }
+}
+
 // ---- the project's picture in a window, on a soft azure glow ----
 .pvis {
   position: relative;

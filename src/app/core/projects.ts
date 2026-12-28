@@ -55,11 +55,19 @@ export interface Project {
   demo?: string;
   /** What the button to `demo` says when "Live demo" does not fit, for example "Online checker". */
   demoLabel?: Text;
-  /** Where to download the app: the page of its latest release, which lists every platform. */
+  /**
+   * Where to download the app: the page of its latest release, which lists every platform.
+   * The project page also links each system's file directly, see release-files.ts.
+   */
   download?: string;
   stack?: readonly string[];
   /** Screenshots; the first one also goes on the share card and into search data. */
   gallery?: readonly Screenshot[];
+  /**
+   * Set for the most-used tools: a larger card on the home page, with the description and this
+   * picture of the gallery (0 is the first).
+   */
+  spotlight?: number;
 }
 
 /** Screenshots live in public/projects/<project>/<name>.webp, plus <name>-720.webp when `small`. */
@@ -182,15 +190,15 @@ const ENTRIES: readonly ProjectEntry[] = [
     kind: 'tool',
     repo: 'https://github.com/snaketech-tu/kubri',
     download: 'https://github.com/snaketech-tu/kubri/releases/latest',
-    demo: 'https://snaketech-tu.github.io/kubri/demo/',
+    demo: 'https://kubri.snaketech.eu/demo/',
     stack: ['Rust', 'Tauri', 'Svelte'],
     tagline: {
       de: 'Kubernetes-GUI für Desktop und Browser',
       en: 'Kubernetes GUI for desktop and browser',
     },
     description: {
-      de: 'Eine schnelle, hübsche und einfache Kubernetes-Oberfläche für Desktop und Browser, mit allen Funktionen von k9s.',
-      en: 'A fast, pretty and simple Kubernetes GUI for desktop and browser, with every k9s feature.',
+      de: 'Sieh, was in deinem Kubernetes-Cluster Aufmerksamkeit braucht, lies die Logs und behebe es. Eine schnelle App mit allem, was k9s kann, auch im Browser.',
+      en: 'See what needs attention in your Kubernetes cluster, read the logs and fix it in one fast app. With every k9s feature, for desktop and browser.',
     },
     about: {
       de: [
@@ -220,6 +228,7 @@ const ENTRIES: readonly ProjectEntry[] = [
         'Production guard rails: a colored context, and every change as a dry-run diff first.',
       ],
     },
+    spotlight: 1,
     gallery: [
       shot(
         'kubri/pods',
@@ -276,6 +285,72 @@ const ENTRIES: readonly ProjectEntry[] = [
         true,
         'Ein Image in einem Produktionskontext setzen: das Banner und die Änderung, wie der API-Server sie speichern würde',
         'Setting an image on a production context: the banner, and the change as the API server would store it',
+      ),
+    ],
+  },
+  {
+    id: 'hdrshot',
+    icon: 'projects/hdrshot/icon.svg',
+    name: 'hdrshot',
+    ghost: 'HDRSHOT',
+    art: 'bars',
+    status: 'open',
+    kind: 'tool',
+    repo: 'https://github.com/snaketech-tu/hdrshot',
+    download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
+    website: 'https://snaketech-tu.github.io/hdrshot/',
+    stack: ['Rust'],
+    tagline: {
+      de: 'HDR-Screenshots, die überall richtig aussehen',
+      en: 'HDR screenshots that look right everywhere',
+    },
+    description: {
+      de: 'Geteilte HDR-Screenshots wirken oft dunkel und grau. hdrshot speichert sie so, dass Discord, Browser und Handys sie richtig zeigen, und konvertiert alte.',
+      en: 'HDR screenshots often look dark and gray once shared. hdrshot saves them so Discord, browsers and phones show them right, and converts the ones you have.',
+    },
+    about: {
+      de: [
+        'Ein Tastendruck im Spiel, und hdrshot speichert unter Windows einen HDR-Screenshot des Fensters: als HDR-PNG, AVIF oder Ultra-HDR-JPEG, dazu eine SDR-Kopie zum Einfügen in Discord.',
+        'Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR, das kaum ein Programm öffnen kann. hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
+      ],
+      en: [
+        'Press one key in a game and hdrshot saves an HDR screenshot of its window on Windows: as HDR PNG, AVIF or Ultra HDR JPEG, with an SDR copy ready to paste into Discord.',
+        'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR, which few apps can open. hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
+      ],
+    },
+    features: {
+      de: [
+        'Liest JPEG XR, Gain-Map-JPEG, HEIC, OpenEXR, Radiance, HDR-PNG, HDR-AVIF und JPEG XL.',
+        'Schreibt HDR-PNG, HDR-AVIF, Ultra-HDR-JPEG sowie SDR als PNG oder JPEG.',
+        'Als Desktop-App, auf der Kommandozeile, im Browser, im Rechtsklick-Menü oder als überwachter Ordner.',
+        'Konvertiert auch vorhandene HDR-Bilder unter Windows, macOS und Linux.',
+        'Jeder Screenshot landet in einem Ordner pro Spiel, und eine Galerie listet alle nach Datum.',
+      ],
+      en: [
+        'Reads JPEG XR, gain map JPEG, HEIC, OpenEXR, Radiance, HDR PNG, HDR AVIF and JPEG XL.',
+        'Writes HDR PNG, HDR AVIF, Ultra HDR JPEG and SDR as PNG or JPEG.',
+        'As a desktop app, on the command line, in the browser, from the right-click menu or as a watch folder.',
+        'Also converts existing HDR images on Windows, macOS and Linux.',
+        'Each screenshot is saved in a folder per game, and a gallery lists them all by date.',
+      ],
+    },
+    spotlight: 1,
+    gallery: [
+      shot(
+        'hdrshot/app',
+        560,
+        640,
+        false,
+        'Die Desktop-App hdrshot nach dem Konvertieren mehrerer Screenshots',
+        'The hdrshot desktop app after converting a batch of screenshots',
+      ),
+      shot(
+        'hdrshot/before-after',
+        1376,
+        576,
+        true,
+        'Ein Screenshot in zwei Hälften: links dunkel und grau, wie ihn eine App ohne HDR zeigt, rechts mit warmem Fackellicht, wie hdrshot ihn konvertiert',
+        'One screenshot split in two: on the left dark and gray, as an app without HDR shows it, on the right with warm torchlight, as hdrshot converts it',
       ),
     ],
   },
@@ -350,71 +425,6 @@ const ENTRIES: readonly ProjectEntry[] = [
         true,
         'Schaubild: Deine Anwendung übergibt eine Rechnung als Java-Modell oder JSON an faktur4j, das sie berechnet, prüft und zeichnet und XML oder ein hybrides PDF schreibt',
         'Diagram: your application passes an invoice as a Java model or as JSON to faktur4j, which calculates, checks and draws it and writes XML or a hybrid PDF',
-      ),
-    ],
-  },
-  {
-    id: 'hdrshot',
-    icon: 'projects/hdrshot/icon.svg',
-    name: 'hdrshot',
-    ghost: 'HDRSHOT',
-    art: 'bars',
-    status: 'open',
-    kind: 'tool',
-    repo: 'https://github.com/snaketech-tu/hdrshot',
-    download: 'https://github.com/snaketech-tu/hdrshot/releases/latest',
-    website: 'https://snaketech-tu.github.io/hdrshot/',
-    stack: ['Rust'],
-    tagline: {
-      de: 'Werkzeug für HDR-Screenshots',
-      en: 'HDR screenshot tool',
-    },
-    description: {
-      de: 'HDR-Screenshots, die überall richtig aussehen. Konvertiert außerdem die HDR-Bilder, die du schon hast.',
-      en: 'HDR screenshots that look right everywhere. Also converts the HDR images you already have.',
-    },
-    about: {
-      de: [
-        'Ein Tastendruck im Spiel, und hdrshot speichert unter Windows einen HDR-Screenshot des Fensters: als HDR-PNG, AVIF oder Ultra-HDR-JPEG, dazu eine SDR-Kopie zum Einfügen in Discord.',
-        'Game Bar und die NVIDIA-App speichern HDR-Screenshots als JPEG XR, das kaum ein Programm öffnen kann. hdrshot behält die Helligkeit des Spiels und schreibt Formate, die Browser, Discord und Handys richtig anzeigen.',
-      ],
-      en: [
-        'Press one key in a game and hdrshot saves an HDR screenshot of its window on Windows: as HDR PNG, AVIF or Ultra HDR JPEG, with an SDR copy ready to paste into Discord.',
-        'Game Bar and the NVIDIA app save HDR screenshots as JPEG XR, which few apps can open. hdrshot keeps the brightness of the game and writes formats that browsers, Discord and phones show correctly.',
-      ],
-    },
-    features: {
-      de: [
-        'Liest JPEG XR, Gain-Map-JPEG, HEIC, OpenEXR, Radiance, HDR-PNG, HDR-AVIF und JPEG XL.',
-        'Schreibt HDR-PNG, HDR-AVIF, Ultra-HDR-JPEG sowie SDR als PNG oder JPEG.',
-        'Als Desktop-App, auf der Kommandozeile, im Browser, im Rechtsklick-Menü oder als überwachter Ordner.',
-        'Konvertiert auch vorhandene HDR-Bilder unter Windows, macOS und Linux.',
-        'Jeder Screenshot landet in einem Ordner pro Spiel, und eine Galerie listet alle nach Datum.',
-      ],
-      en: [
-        'Reads JPEG XR, gain map JPEG, HEIC, OpenEXR, Radiance, HDR PNG, HDR AVIF and JPEG XL.',
-        'Writes HDR PNG, HDR AVIF, Ultra HDR JPEG and SDR as PNG or JPEG.',
-        'As a desktop app, on the command line, in the browser, from the right-click menu or as a watch folder.',
-        'Also converts existing HDR images on Windows, macOS and Linux.',
-        'Each screenshot is saved in a folder per game, and a gallery lists them all by date.',
-      ],
-    },
-    gallery: [
-      shot(
-        'hdrshot/app',
-        560,
-        640,
-        false,
-        'Die Desktop-App hdrshot nach dem Konvertieren mehrerer Screenshots',
-        'The hdrshot desktop app after converting a batch of screenshots',
-      ),
-      shot(
-        'hdrshot/before-after',
-        1376,
-        576,
-        true,
-        'Ein Screenshot in zwei Hälften: links dunkel und grau, wie ihn eine App ohne HDR zeigt, rechts mit warmem Fackellicht, wie hdrshot ihn konvertiert',
-        'One screenshot split in two: on the left dark and gray, as an app without HDR shows it, on the right with warm torchlight, as hdrshot converts it',
       ),
     ],
   },
