@@ -100,9 +100,10 @@ export class Palette {
         group: t.palAction,
         title: t.palLang,
         run: () => {
-          // on the home page the section in view stays in view
+          // what is being read stays in view (see Place)
           void this.router.navigate([this.i18n.alternate(other)], {
             fragment: this.i18n.page().kind === 'home' ? this.nav.section() : undefined,
+            scroll: 'manual',
           });
         },
       },
@@ -222,6 +223,8 @@ export class Palette {
   }
 
   protected run(command: Command): void {
+    // closed right away: it hands the focus back, and the command may move it on
+    this.dialog().nativeElement.close();
     this.control.open.set(false);
     command.run();
   }

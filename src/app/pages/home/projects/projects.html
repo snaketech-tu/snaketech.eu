@@ -30,6 +30,21 @@
       </span>
     </div>
 
+    <!-- On phones the readout stays at the top of the screen and follows the tile in its middle. -->
+    <p class="now lb" aria-hidden="true">
+      <span class="count"
+        ><b>{{ slotOf(passing()) }}</b> / {{ total }}</span
+      >
+      @for (word of [ghostOf(passing())]; track word) {
+        <span
+          class="nowword"
+          [attr.data-text]="word"
+          animate.enter="word-in"
+          animate.leave="word-out"
+        ></span>
+      }
+    </p>
+
     <div
       class="grid"
       #grid
@@ -58,8 +73,8 @@
             @for (entry of group.items; track entry.project.id) {
               <li
                 data-reveal
-                [style.--i]="entry.index"
                 [class.aimed]="aim() === entry.index"
+                [class.passing]="passing() === entry.index"
                 [class.span-all]="isFeatured(entry.project)"
               >
                 <a
@@ -131,8 +146,8 @@
               <li
                 data-reveal
                 class="span-all"
-                [style.--i]="projects.length"
                 [class.aimed]="aim() === projects.length"
+                [class.passing]="passing() === projects.length"
               >
                 <a
                   class="pcard more"

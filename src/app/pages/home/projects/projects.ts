@@ -76,6 +76,9 @@ export class Projects {
   private readonly hovered = signal<number | null>(null);
   private readonly focused = signal<number | null>(null);
 
+  /** The tile crossing the middle of the screen, for phones, where nothing points at one. */
+  protected readonly passing = signal(0);
+
   /** The selected tile: the mouse wins while it is over the grid, else the keyboard. */
   protected readonly aim = computed(() => this.hovered() ?? this.focused());
   /** The selection frame's box, kept after the selection ends so it fades out in place. */
@@ -93,7 +96,7 @@ export class Projects {
   protected readonly ghost = computed(() => {
     const aim = this.aim();
     if (aim === null) return this.i18n.t().nProj.toUpperCase();
-    return PROJECTS[aim]?.ghost ?? 'GITHUB';
+    return this.ghostOf(aim);
   });
 
   /**
@@ -165,6 +168,18 @@ export class Projects {
       });
       resized.observe(this.grid().nativeElement);
       destroyRef.onDestroy(() => resized.disconnect());
+
+      // Between two tiles the last one stays, so the readout does not flicker at an edge.
+      const middle = new IntersectionObserver(
+        (entries) => {
+          const tile = entries.find((entry) => entry.isIntersecting)?.target;
+          const index = this.tileOf(tile ?? null);
+          if (index !== null) this.passing.set(index);
+        },
+        { rootMargin: '-50% 0px -50% 0px' },
+      );
+      this.tiles().forEach((tile) => middle.observe(tile));
+      destroyRef.onDestroy(() => middle.disconnect());
     });
   }
 
@@ -186,6 +201,11 @@ export class Projects {
   /** A tile's number as a game shows a save slot: 01, 02, ... */
   protected slotOf(index: number): string {
     return String(index + 1).padStart(2, '0');
+  }
+
+  /** A tile's name for the large outlined word. */
+  protected ghostOf(index: number): string {
+    return PROJECTS[index]?.ghost ?? 'GITHUB';
   }
 
   protected onPointer(event: PointerEvent): void {

@@ -1,10 +1,7 @@
 <section class="sec page">
   <app-backdrop [word]="project()?.ghost ?? ''" [label]="tag()" />
   <div class="container-xxl">
-    <a
-      class="back lb link-line"
-      [attr.href]="nav.href('projects')"
-      (click)="nav.go($event, 'projects')"
+    <a class="back lb link-line" [attr.href]="nav.href('projects')" (click)="nav.back($event)"
       >‹ {{ i18n.t().allProjects }} <kbd aria-hidden="true">Esc</kbd></a
     >
 

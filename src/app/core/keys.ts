@@ -11,8 +11,8 @@ const TYPING = 'input, textarea, select, [contenteditable]:not([contenteditable=
 /**
  * Keyboard control of the whole site, the way a game menu is driven:
  * - 1 to 4 jump to the home sections (from any page),
- * - Esc goes back: from a project to the grid, from any other page to the start,
- * - an arrow key in the projects section picks the first tile, the grid takes over from there.
+ * - Esc goes back: from a project to its card, from any other page to the start,
+ * - an arrow key in the projects section picks a tile on screen, the grid takes over from there.
  * Keys with Ctrl, Alt or Cmd, keys typed into a field and keys inside an open dialog (the
  * command palette, the picture viewer) are left alone. Must be started in the browser.
  *
@@ -53,12 +53,13 @@ export class Keys {
       if (event.key === 'Escape' && page !== 'home') {
         event.preventDefault();
         this.sound.play('back');
-        this.nav.go(null, page === 'project' ? 'projects' : 'home');
+        if (page === 'project') this.nav.back(null);
+        else this.nav.go(null, 'home');
         return;
       }
 
       // in the projects section with focus outside the grid (including after clicking the
-      // rail or CTA): the first horizontal arrow locks onto the first tile
+      // rail or CTA): the first horizontal arrow locks onto a tile the visitor is looking at
       const arrow = event.key === 'ArrowRight' || event.key === 'ArrowLeft';
       if (
         arrow &&
@@ -66,13 +67,24 @@ export class Keys {
         page === 'home' &&
         this.nav.section() === 'projects'
       ) {
-        const first = this.doc.querySelector<HTMLElement>('#projects .cards a');
-        if (!first) return;
+        const tile = this.tileInView();
+        if (!tile) return;
         event.preventDefault();
-        first.focus();
+        tile.focus();
       }
     };
     this.doc.addEventListener('keydown', onKey);
     destroyRef.onDestroy(() => this.doc.removeEventListener('keydown', onKey));
+  }
+
+  /** The first project tile that is fully on screen, else the one closest to the middle. */
+  private tileInView(): HTMLElement | undefined {
+    const tiles = [...this.doc.querySelectorAll<HTMLElement>('#projects .cards a')].map((el) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      const whole = top >= 0 && bottom <= innerHeight;
+      return { el, whole, off: Math.abs((top + bottom - innerHeight) / 2) };
+    });
+    const whole = tiles.find((tile) => tile.whole);
+    return (whole ?? tiles.sort((a, b) => a.off - b.off)[0])?.el;
   }
 }

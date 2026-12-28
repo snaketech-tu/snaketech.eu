@@ -1,4 +1,5 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, inject } from '@angular/core';
+import { Router, Scroll } from '@angular/router';
 import { decode } from '../../core/decode';
 import { prefersReducedMotion } from '../../core/motion';
 import { Nav, SECTIONS, SectionId } from '../../core/nav';
@@ -22,12 +23,13 @@ export class HomePage {
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef);
     const nav = inject(Nav);
+    const router = inject(Router);
     const destroyRef = inject(DestroyRef);
 
     // Scroll spy: the section crossing the middle of the screen is the active one.
     afterNextRender(() => {
       const sections = [...host.nativeElement.querySelectorAll<HTMLElement>('section[id]')];
-      this.revealOnScroll(sections, destroyRef);
+      this.revealOnScroll(host.nativeElement, router, destroyRef);
 
       const spy = new IntersectionObserver(
         (entries) => {
@@ -44,41 +46,69 @@ export class HomePage {
   }
 
   /**
-   * The parts of a section marked with data-reveal slide in when the section is first seen.
-   * Sections already on screen count as seen, so nothing that is visible ever hides.
-   * A section that comes into view later also gets `arrive`: its own entrance (the projects
-   * cascade) and its label decoding like a HUD readout.
+   * The parts marked with data-reveal slide in one by one as they come into view; `--n` is a
+   * part's turn among those that come in together. What is on screen from the start, further
+   * up than something already shown, or reached by a jump or the keyboard is simply there.
    */
-  private revealOnScroll(sections: HTMLElement[], destroyRef: DestroyRef): void {
+  private revealOnScroll(host: HTMLElement, router: Router, destroyRef: DestroyRef): void {
     if (prefersReducedMotion()) return;
     const root = document.documentElement;
+    const parts = [...host.querySelectorAll<HTMLElement>('[data-reveal]')];
+
+    const show = (part: HTMLElement) => {
+      part.classList.add('seen');
+      observer.unobserve(part);
+    };
+    const hidden = (part: HTMLElement) => !part.classList.contains('seen');
+
     // The observer's first report says what is on screen right now, without the page having
     // to measure anything itself. Only after it are the unseen parts hidden.
     let started = false;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('seen');
+        const coming = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => entry.target as HTMLElement)
+          .filter(hidden);
+        coming.forEach((part, turn) => {
           if (started) {
-            entry.target.classList.add('arrive');
-            const label = entry.target.querySelector('.shead');
+            part.style.setProperty('--n', String(turn));
+            part.classList.add('arrive');
+            // a section's label decodes like a HUD readout
+            const label = part.querySelector('.shead');
             if (label) decode(label);
           }
-          observer.unobserve(entry.target);
-        }
+          show(part);
+        });
+        const last = coming.at(-1);
+        if (last) parts.slice(0, parts.indexOf(last)).filter(hidden).forEach(show);
         if (!started) {
           started = true;
           root.classList.add('reveal');
         }
       },
-      // Requiring 10% of the viewport instead of a fraction of the section's own height keeps
-      // edge-touching sections hidden while ensuring tall mobile sections still reveal reliably.
-      { rootMargin: '0px 0px -10% 0px', threshold: 0 },
+      // a little way in, so the movement is not lost at the very edge of the screen
+      { rootMargin: '0px 0px -10% 0px' },
     );
-    sections.forEach((section) => observer.observe(section));
+    parts.forEach((part) => observer.observe(part));
+
+    const jumped = router.events.subscribe((event) => {
+      if (!(event instanceof Scroll)) return;
+      // the router scrolls right after telling everyone
+      queueMicrotask(() => {
+        const above = (part: HTMLElement) => part.getBoundingClientRect().top < innerHeight;
+        parts.filter(hidden).filter(above).forEach(show);
+      });
+    });
+    const focused = (event: FocusEvent) => {
+      const part = (event.target as Element).closest<HTMLElement>('[data-reveal]');
+      if (part && hidden(part)) show(part);
+    };
+    host.addEventListener('focusin', focused);
+
     destroyRef.onDestroy(() => {
       observer.disconnect();
+      jumped.unsubscribe();
       root.classList.remove('reveal');
     });
   }

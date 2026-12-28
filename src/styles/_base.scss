@@ -28,6 +28,11 @@ a {
   outline-offset: 3px;
 }
 
+// a heading only takes the focus when a jump leads to its section (see Place); it is no control
+:is(h1, h2):focus-visible {
+  outline: none;
+}
+
 @media (max-width: 767.98px) {
   body {
     padding-left: 0;
@@ -382,19 +387,17 @@ app-window {
 
 // ---- motion that needs JavaScript: only active once a script has asked for it ----
 
-// Parts of a home section slide in the first time the section is seen (see HomePage).
-.reveal .sec [data-reveal] {
+// Parts of a home section slide in one by one when they are first seen (see HomePage).
+.reveal [data-reveal]:not(.seen) {
   opacity: 0;
   transform: translateY(26px);
 }
 
-.reveal .sec.seen [data-reveal] {
-  opacity: 1;
-  transform: none;
+.reveal [data-reveal].arrive {
   transition:
-    opacity 0.6s ease-out,
-    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 90ms);
+    opacity 0.45s ease-out,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--n, 0) * 60ms);
 }
 
 // ---- screen change (src/app/core/screen.ts) ----

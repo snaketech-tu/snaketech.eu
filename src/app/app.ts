@@ -2,6 +2,7 @@ import { Component, DestroyRef, afterNextRender, effect, inject } from '@angular
 import { RouterOutlet } from '@angular/router';
 import { I18n } from './core/i18n';
 import { Keys } from './core/keys';
+import { Place } from './core/place';
 import { pressFeedback } from './core/press';
 import { findProject } from './core/projects';
 import { Seo, pageTitle } from './core/seo';
@@ -56,10 +57,12 @@ export class App {
     // drives the menu, and menu sounds play once the visitor turns them on.
     const destroyRef = inject(DestroyRef);
     const keys = inject(Keys);
+    const place = inject(Place);
     const sound = inject(Sound);
     afterNextRender(() => {
       pressFeedback(destroyRef);
       keys.start(destroyRef);
+      place.start(destroyRef);
       sound.start(destroyRef);
     });
   }

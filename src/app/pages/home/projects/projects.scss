@@ -1,5 +1,7 @@
 .proj {
   background: linear-gradient(180deg, var(--bg2), var(--bg));
+  // clips like the other sections, but lets the phone readout stick to the screen
+  overflow: clip;
 }
 
 .stage {
@@ -100,6 +102,60 @@ h2 {
     letter-spacing: 0;
     color: var(--azure-hi);
     margin-right: 2px;
+  }
+}
+
+// ---- phones: the readout sticks to the top while the tiles pass below it ----
+.now {
+  display: none;
+}
+
+@media (hover: none) and (max-width: 767.98px) {
+  .readout {
+    display: none;
+  }
+
+  .now {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: calc(48px + env(safe-area-inset-top, 0px));
+    margin: 0 calc(var(--bs-gutter-x) * -0.5) 18px;
+    padding: env(safe-area-inset-top, 0px) calc(var(--bs-gutter-x) * 0.5) 0;
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--rail-bg);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line2);
+  }
+
+  .nowword {
+    position: absolute;
+    right: calc(var(--bs-gutter-x) * 0.5);
+    bottom: 8px;
+    font: 800 32px / 1 var(--font-outline);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--azure-hi);
+
+    &::before {
+      content: attr(data-text);
+    }
+  }
+
+  .passing .pcard {
+    --edge: var(--azure);
+  }
+
+  .passing .slot {
+    color: var(--azure-hi);
   }
 }
 
@@ -511,23 +567,23 @@ h2 {
   }
 }
 
-// ---- the cascade: when the section comes into view (see HomePage), the tiles slot in one
-// after another along the brand's slant, their edge lights up and light sweeps across ----
-:host-context(.reveal) .arrive .cards > li {
+// ---- the cascade: as they come into view (see HomePage), the tiles slot in one after
+// another along the brand's slant, their edge lights up and light sweeps across ----
+:host-context(.reveal) .cards > li.arrive {
   transition: none;
-  animation: slot-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(140ms + var(--i, 0) * 75ms) backwards;
+  animation: slot-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n, 0) * 60ms) backwards;
 
   .pcard {
-    animation: edge-flash 0.9s ease-out calc(300ms + var(--i, 0) * 75ms) backwards;
+    animation: edge-flash 0.9s ease-out calc(140ms + var(--n, 0) * 60ms) backwards;
   }
 
   .pcard::before {
-    animation: edge-lock 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(320ms + var(--i, 0) * 75ms)
+    animation: edge-lock 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(160ms + var(--n, 0) * 60ms)
       backwards;
   }
 
   .glint::before {
-    animation: glint 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) calc(420ms + var(--i, 0) * 75ms) backwards;
+    animation: glint 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) calc(240ms + var(--n, 0) * 60ms) backwards;
   }
 }
 

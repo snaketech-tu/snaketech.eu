@@ -196,6 +196,11 @@ h1 {
   align-items: center;
   gap: 10px;
   color: var(--azure-hi);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--fg-strong);
+  }
 
   // the line, with a composited drop of light running down it again and again
   i {
