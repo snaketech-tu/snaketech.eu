@@ -118,7 +118,7 @@
                 <button
                   type="button"
                   class="zoom"
-                  [attr.aria-label]="i18n.t().zoom"
+                  [attr.aria-label]="i18n.t().zoom + ': ' + shot.alt[i18n.lang()]"
                   (click)="viewer.show(0, picture)"
                 >
                   <img
@@ -175,7 +175,7 @@
               <button
                 type="button"
                 class="thumb"
-                [attr.aria-label]="i18n.t().zoom"
+                [attr.aria-label]="i18n.t().zoom + ': ' + shot.alt[i18n.lang()]"
                 (click)="viewer.show(i, picture)"
               >
                 <img

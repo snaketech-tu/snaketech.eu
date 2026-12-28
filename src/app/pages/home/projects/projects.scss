@@ -69,7 +69,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 22px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -192,7 +192,7 @@ h2 {
   align-items: center;
   gap: 14px;
   margin: 0 0 12px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 
   &::after {
@@ -319,8 +319,8 @@ h2 {
 .slot {
   grid-area: slot;
   align-self: start;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   color: var(--muted);
   transition: color 0.2s;
 
@@ -337,8 +337,8 @@ h2 {
   align-items: center;
   gap: 7px;
   margin: 0 calc(var(--cut) - 8px) 10px 0;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -417,8 +417,8 @@ h2 {
 
 .chip {
   padding: 3px 8px 2px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   color: var(--text2);
   background: var(--soft2);
 }

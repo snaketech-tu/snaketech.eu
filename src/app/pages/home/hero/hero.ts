@@ -3,15 +3,18 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
 import { CatState, HAT_AT } from '../../../core/cat-state';
 import { I18n } from '../../../core/i18n';
+import { Keys } from '../../../core/keys';
 import { onWindow, prefersReducedMotion } from '../../../core/motion';
 import { Nav } from '../../../core/nav';
 import { Sound } from '../../../core/sound';
+import { totalDownloads } from '../../../core/stats';
 import { Toast } from '../../../core/toast';
 import { PixelCat } from '../../../shared/pixel-cat';
 
@@ -38,6 +41,11 @@ const KONAMI = [
 export class Hero {
   protected readonly i18n = inject(I18n);
   protected readonly nav = inject(Nav);
+  protected readonly keys = inject(Keys);
+
+  protected readonly downloads = computed(() =>
+    new Intl.NumberFormat(this.i18n.lang()).format(totalDownloads()),
+  );
 
   protected readonly pets = inject(CatState).pets;
   protected readonly bubble = signal('');

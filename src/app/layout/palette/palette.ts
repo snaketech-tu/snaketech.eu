@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { Appearance } from '../../core/appearance';
 import { CatState } from '../../core/cat-state';
 import { I18n } from '../../core/i18n';
+import { Keys } from '../../core/keys';
 import { onWindow } from '../../core/motion';
 import { Nav, SECTIONS } from '../../core/nav';
 import { PaletteControl } from '../../core/palette-control';
@@ -47,6 +48,7 @@ export class Palette {
   private readonly router = inject(Router);
   private readonly appearance = inject(Appearance);
   private readonly sound = inject(Sound);
+  private readonly keys = inject(Keys);
   private readonly cat = inject(CatState);
   private readonly toast = inject(Toast);
   private readonly destroyRef = inject(DestroyRef);
@@ -83,6 +85,15 @@ export class Palette {
         group: t.palAction,
         title: this.sound.enabled() ? t.palMute : t.palSound,
         run: () => this.sound.toggle(),
+      },
+      {
+        id: 'keys',
+        group: t.palAction,
+        title: this.keys.enabled() ? t.palKeysOff : t.palKeysOn,
+        run: () => {
+          this.keys.toggle();
+          this.toast.show(this.keys.enabled() ? t.keysOn : t.keysOff);
+        },
       },
       {
         id: 'lang',

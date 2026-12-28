@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Injectable, inject } from '@angular/core';
+import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { I18n } from './i18n';
 import { Nav, SECTIONS } from './nav';
 import { Sound } from './sound';
+import { store } from './store';
 
 /** Where typing goes to a field, keys are the field's, not the menu's. */
 const TYPING = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -14,6 +15,9 @@ const TYPING = 'input, textarea, select, [contenteditable]:not([contenteditable=
  * - an arrow key in the projects section picks the first tile, the grid takes over from there.
  * Keys with Ctrl, Alt or Cmd, keys typed into a field and keys inside an open dialog (the
  * command palette, the picture viewer) are left alone. Must be started in the browser.
+ *
+ * The number keys can be turned off in the command palette: speech input and unsteady hands
+ * can set off single keys by accident (WCAG 2.1.4). The choice is kept in the browser.
  */
 @Injectable({ providedIn: 'root' })
 export class Keys {
@@ -21,6 +25,16 @@ export class Keys {
   private readonly nav = inject(Nav);
   private readonly i18n = inject(I18n);
   private readonly sound = inject(Sound);
+
+  /** Whether 1 to 4 jump to the sections. Esc and the arrow keys always work. */
+  readonly enabled = signal(store.get('keys') !== 'off');
+
+  toggle(): void {
+    const on = !this.enabled();
+    this.enabled.set(on);
+    if (on) store.remove('keys');
+    else store.set('keys', 'off');
+  }
 
   start(destroyRef: DestroyRef): void {
     const onKey = (event: KeyboardEvent) => {
@@ -30,7 +44,7 @@ export class Keys {
       const page = this.i18n.page().kind;
 
       const section = SECTIONS[Number(event.key) - 1];
-      if (section && !event.shiftKey) {
+      if (section && !event.shiftKey && this.enabled()) {
         event.preventDefault();
         this.nav.go(null, section);
         return;

@@ -155,9 +155,21 @@ h1 {
   text-wrap: pretty;
 }
 
+.proof {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 16px 0 0;
+
+  b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-strong);
+  }
+}
+
 .cta {
   gap: 18px;
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 // ---- quiet status line ----
@@ -221,6 +233,11 @@ h1 {
   @media (hover: hover) and (pointer: fine) and (min-width: 992px) {
     display: inline-flex;
   }
+
+  // the visitor turned the number keys off
+  &.off {
+    display: none;
+  }
 }
 
 // ---- boot: on arrival the title screen powers up piece by piece ----
@@ -246,7 +263,8 @@ h1 {
   animation: boot-wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.12s backwards;
 }
 
-.lead-text {
+.lead-text,
+.proof {
   animation: boot-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s backwards;
 }
 

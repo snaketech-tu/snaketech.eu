@@ -98,7 +98,7 @@ kbd {
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  font: 600 10px / 1 var(--font-mono);
+  font: 600 12px / 1 var(--font-mono);
   letter-spacing: 0;
   text-transform: none;
   color: var(--fg);
@@ -305,7 +305,7 @@ kbd {
   border-top: 1px solid var(--line2);
 
   dt {
-    font: 600 11px var(--font-label);
+    font: 600 12px var(--font-label);
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
@@ -359,7 +359,7 @@ app-window {
     right: 14px;
     bottom: 12px;
     color: rgba(255, 255, 255, 0.5);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .private {
@@ -367,7 +367,7 @@ app-window {
     align-items: center;
     gap: 7px;
     color: var(--amber);
-    font-size: 10px;
+    font-size: 12px;
     white-space: nowrap;
 
     svg {

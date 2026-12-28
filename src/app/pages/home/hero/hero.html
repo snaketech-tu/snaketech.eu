@@ -106,6 +106,9 @@
         <span class="kicker lb">{{ i18n.t().kickerLeft }} <i></i> {{ i18n.t().kickerRight }}</span>
         <h1>snake<span class="dot">.</span>tech</h1>
         <p class="lead-text">{{ i18n.t().lead }}</p>
+        <p class="proof">
+          <b>{{ downloads() }}+</b> {{ i18n.t().proof }}
+        </p>
         <div class="cta d-flex flex-wrap">
           <a
             class="btn btn-primary btn-slant"
@@ -135,6 +138,8 @@
       >
     }
     <!-- button prompt: the number keys jump between the sections (Ctrl K is on the rail's search button) -->
-    <span class="keys" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> {{ i18n.t().keyJump }}</span>
+    <span class="keys" aria-hidden="true" [class.off]="!keys.enabled()"
+      ><kbd>1</kbd>–<kbd>4</kbd> {{ i18n.t().keyJump }}</span
+    >
   </div>
 </section>

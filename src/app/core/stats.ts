@@ -37,6 +37,12 @@ export function statsFor(repoUrl: string | undefined): StatFacts | null {
   return facts.release || facts.stars !== null || facts.downloads !== null ? facts : null;
 }
 
+/** Downloads of all projects together, rounded down to full hundreds. */
+export function totalDownloads(): number {
+  const sum = Object.values(repos).reduce((total, stats) => total + (stats.downloads ?? 0), 0);
+  return Math.floor(sum / 100) * 100;
+}
+
 // ---- the version number, live ----
 //
 // The numbers above are as old as the last build. A release published since then would be

@@ -99,7 +99,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Speicher im Browser',
           paragraphs: [
-            'Die Website merkt sich in deinem Browser (localStorage) das gewählte Farbschema, ob die Töne eingeschaltet sind, wie oft du die Katze gestreichelt hast und für kurze Zeit die zuletzt abgefragten Versionsnummern. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
+            'Die Website merkt sich in deinem Browser (localStorage) das gewählte Farbschema, ob die Töne eingeschaltet und die Zifferntasten ausgeschaltet sind, wie oft du die Katze gestreichelt hast und für kurze Zeit die zuletzt abgefragten Versionsnummern. Diese Werte bleiben auf deinem Gerät und werden nicht übertragen. Du kannst sie jederzeit über die Einstellungen deines Browsers löschen.',
           ],
         },
         {
@@ -147,7 +147,7 @@ export const LEGAL: Record<'legal' | 'privacy', Record<Lang, LegalDoc>> = {
         {
           heading: 'Storage in your browser',
           paragraphs: [
-            'The website remembers in your browser (localStorage) the color scheme you chose, whether sounds are on, how often you petted the cat and, for a short time, the version numbers it last asked for. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
+            'The website remembers in your browser (localStorage) the color scheme you chose, whether sounds are on, whether the number keys are off, how often you petted the cat and, for a short time, the version numbers it last asked for. These values stay on your device and are not transmitted. You can delete them at any time in your browser settings.',
           ],
         },
         {

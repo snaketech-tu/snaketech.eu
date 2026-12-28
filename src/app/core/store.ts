@@ -1,6 +1,7 @@
 /**
- * Small values kept in the browser between visits (theme, pet count, the version
- * numbers last read from GitHub). Nothing here leaves the device. All access is guarded: storage can be blocked or absent.
+ * Small values kept in the browser between visits (theme, sounds, number keys, pet count,
+ * the version numbers last read from GitHub). Nothing here leaves the device. All access is
+ * guarded: storage can be blocked or absent.
  */
 const PREFIX = 'st-';
 
