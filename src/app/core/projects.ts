@@ -553,6 +553,16 @@ const ENTRIES: readonly ProjectEntry[] = [
         'As a desktop app for Windows, macOS and Linux, or a single binary that opens the dashboard in your browser.',
       ],
     },
+    gallery: [
+      shot(
+        'stackline/overview',
+        1356,
+        857,
+        true,
+        'Übersicht in Stackline: vier von neun Services laufen, darunter die Liste der Services, die Aufmerksamkeit brauchen, und eine Zeitgrafik mit Fehlern, Warnungen und Deploys',
+        'Overview in Stackline: four of nine services healthy, below them the list of services that need attention and a time graph of errors, warnings and deploys',
+      ),
+    ],
   },
   {
     id: 'vrr-deflicker',
@@ -605,6 +615,16 @@ const ENTRIES: readonly ProjectEntry[] = [
         'Undo by exiting: the app puts the display back when a listed program loses focus, when it exits and when Windows shuts down.',
       ],
     },
+    gallery: [
+      shot(
+        'vrr-deflicker/app',
+        377,
+        718,
+        false,
+        'VRR De-Flickerer mit der Liste der Programme, darunter steamwebhelper.exe mit den Einstellungen Steady 165 Hz, Never below 82 Hz und Never below 124 Hz',
+        'VRR De-Flickerer with its list of programs, among them steamwebhelper.exe with the settings steady 165 Hz, never below 82 Hz and never below 124 Hz',
+      ),
+    ],
   },
 ];
 
